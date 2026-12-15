@@ -99,6 +99,18 @@ try {
     const flagship = page.locator('.home-flagship')
     check('home highlights the flagship product 422', await flagship.count() === 1 && (await flagship.innerText()).includes('走航式（实验室）海水营养盐自动分析仪'))
     check('home flagship links to the product and its material', await flagship.locator('a[href="/products/422"]').count() >= 1 && await flagship.locator('a[href="/spaq/materials/isea-nutrient-analyzer.docx"]').count() === 1)
+    const flagshipMedia = await flagship.locator('.home-flagship__media').evaluate(element => {
+      const style = getComputedStyle(element)
+      const image = element.querySelector('img')
+      const box = element.getBoundingClientRect()
+      const imageBox = image?.getBoundingClientRect()
+      return {
+        position: style.position,
+        overflow: style.overflow,
+        contained: Boolean(imageBox && imageBox.top >= box.top - 1 && imageBox.bottom <= box.bottom + 1 && imageBox.left >= box.left - 1 && imageBox.right <= box.right + 1),
+      }
+    })
+    check('home flagship media stays contained after a direct refresh', flagshipMedia.position === 'relative' && flagshipMedia.overflow === 'hidden' && flagshipMedia.contained, JSON.stringify(flagshipMedia))
     check('home links to the featured solution', data.links.includes('/solutions/338'))
     check('home spotlight targets the ecological warning buoy', await page.locator('.home-campus-spotlight').getAttribute('href') === '/solutions/338')
     const carousel = page.locator('.application-carousel')

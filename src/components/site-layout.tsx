@@ -16,6 +16,7 @@ import '../app/(site)/refinements.css'
 import './site-refinements.css'
 import './site-precision.css'
 import './selection-layout.css'
+import './catalog-updates.css'
 import '../app/(site)/sitandao-content.css'
 
 export const siteMetadata: Metadata = {

@@ -1,6 +1,5 @@
 import Link from 'next/link'
 import { dict, localeHref, type Locale } from '@/lib/i18n'
-import './catalog-updates.css'
 
 export function CatalogTabs({ active, locale = 'zh', inline = false }: { active: 'products' | 'solutions'; locale?: Locale; inline?: boolean }) {
   const t = dict(locale)

@@ -5,11 +5,18 @@ FROM node:22.23-bookworm-slim AS base
 # 而构建期的 tailwindcss / @tailwindcss/postcss / tsx 都在 devDependencies 里。
 ENV NEXT_TELEMETRY_DISABLED=1
 WORKDIR /app
-RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates && rm -rf /var/lib/apt/lists/*
+RUN echo "[base] install ca-certificates $(date -u +%H:%M:%S)" \
+ && apt-get update && apt-get install -y --no-install-recommends ca-certificates && rm -rf /var/lib/apt/lists/* \
+ && echo "[base] base ready $(date -u +%H:%M:%S)"
 
 FROM base AS deps
 COPY package.json package-lock.json ./
-RUN npm ci --include=dev --no-audit --no-fund
+# 国内服务器默认走镜像源；可通过 Coolify Build Arguments 覆盖为 https://registry.npmjs.org。
+ARG NPM_REGISTRY=https://registry.npmmirror.com
+RUN --mount=type=cache,target=/root/.npm \
+    echo "[deps] npm ci start $(date -u +%H:%M:%S)" \
+ && npm ci --include=dev --no-audit --no-fund --prefer-offline --registry="$NPM_REGISTRY" \
+ && echo "[deps] npm ci done $(date -u +%H:%M:%S)"
 
 FROM base AS build
 COPY --from=deps /app/node_modules ./node_modules
@@ -19,8 +26,6 @@ COPY . .
 # CMS 数据在运行期由 cacheComponents 的 'use cache' 函数拉取并缓存。
 ARG NEXT_PUBLIC_SITE_URL=https://www.spaq.com.cn
 ARG SITE_INDEXABLE=true
-ARG NEXT_PUBLIC_SCHOOL_SELECTOR=0
-ENV NEXT_PUBLIC_SCHOOL_SELECTOR=$NEXT_PUBLIC_SCHOOL_SELECTOR
 ARG NEXT_PUBLIC_PLAUSIBLE_DOMAIN
 ENV NEXT_PUBLIC_PLAUSIBLE_DOMAIN=$NEXT_PUBLIC_PLAUSIBLE_DOMAIN
 ARG PRIVACY_INFRASTRUCTURE_ZH
@@ -30,11 +35,15 @@ ENV NEXT_PUBLIC_SITE_URL=$NEXT_PUBLIC_SITE_URL \
     PRIVACY_INFRASTRUCTURE_ZH=$PRIVACY_INFRASTRUCTURE_ZH \
     PRIVACY_INFRASTRUCTURE_EN=$PRIVACY_INFRASTRUCTURE_EN \
     SELF_HOSTED_IMAGES=1
-RUN node --max-old-space-size=2560 scripts/build.mjs
+# .next/cache 挂到 BuildKit 缓存：后续构建更快，且不会被打进运行时镜像。
+RUN --mount=type=cache,target=/app/.next/cache \
+    echo "[build] next build start $(date -u +%H:%M:%S)" \
+ && node --max-old-space-size=2560 scripts/build.mjs \
+ && echo "[build] next build done $(date -u +%H:%M:%S)"
+# 运行阶段已从 deps 复制 node_modules，这里删除避免整份依赖再次进入 runner 层。
+RUN rm -rf node_modules .next/cache
 
 FROM base AS runner
-ARG NEXT_PUBLIC_SCHOOL_SELECTOR=0
-ENV NEXT_PUBLIC_SCHOOL_SELECTOR=$NEXT_PUBLIC_SCHOOL_SELECTOR
 ARG SOURCE_COMMIT
 ENV GIT_COMMIT_SHA=$SOURCE_COMMIT
 ARG NEXT_PUBLIC_SITE_URL=https://www.spaq.com.cn
@@ -45,7 +54,7 @@ ENV NODE_ENV=production PORT=3000 HOST=0.0.0.0 \
     FORCE_HTTPS=true
 COPY --from=deps /app/node_modules ./node_modules
 COPY --from=build /app ./
-RUN chmod +x /app/docker-entrypoint.sh
+RUN chmod +x /app/docker-entrypoint.sh && echo "[runner] image ready $(date -u +%H:%M:%S)"
 # 持久卷挂载点：Payload 本地上传目录（collections.ts: staticDir 'media'）
 VOLUME ["/app/media"]
 EXPOSE 3000
