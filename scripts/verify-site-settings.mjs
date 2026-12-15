@@ -41,16 +41,16 @@ async function check(path, expectedPhone, expectedEmail, html = true) {
 }
 try {
   // Warm all caches before changing settings, so the check exercises invalidation.
-  for (const route of ['/', '/contact', '/en/contact', '/products/efd-f1560', '/en/products/efd-f1560']) await fetch(`${origin}${route}`).then(response => response.text())
+  for (const route of ['/', '/contact', '/en/contact', '/products/422', '/en/products/422']) await fetch(`${origin}${route}`).then(response => response.text())
   await save({ ...saved, phone, email })
   await Promise.all([
     check('/', phone, email), check('/contact', phone, email), check('/en/contact', phone, email),
-    check('/products/efd-f1560', phone, email), check('/en/products/efd-f1560', phone, email),
+    check('/products/422', phone, email), check('/en/products/422', phone, email),
   ])
   console.log('PASS authenticated site settings immediately update cached Chinese/English contact, product pages and footer')
 } finally {
   await save(saved)
   await check('/contact', saved.phone, saved.email)
-  await check('/products/efd-f1560', saved.phone, saved.email)
+  await check('/products/422', saved.phone, saved.email)
   console.log('PASS original site settings restored and publicly verified')
 }

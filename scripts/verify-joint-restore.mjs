@@ -46,7 +46,7 @@ try {
       fs.copyFileSync(path.join(env.MEDIA_ORIGINALS_DIR, row.original_path), dest)
     }
   }
-  for (const f of ['media/sample.png','media/sample-card.png','originals/sample.png']) fs.copyFileSync('public/images/school-sample-cabinet.png', dir(f))
+  for (const f of ['media/sample.png','media/sample-card.png','originals/sample.png']) fs.copyFileSync('public/spaq/brand/hero-buoy.webp', dir(f))
   const create = ['create','--out=' + dir('out'),'--media-dir=' + dir('media'),'--originals-dir=' + dir('originals')]
   run([...create.slice(0, 2), '--media-dir=' + dir('missing'), create[3]], false)
   run(create)
@@ -106,7 +106,7 @@ try {
     assert.equal((await get('/api/inquiries?limit=1')).totalDocs, report.report.counts.inquiries)
     const product = (await get('/api/products?limit=1')).docs[0]
     assert.ok((await get('/api/admin/versions?collection=products&id=' + product.id)).versions.length)
-    assert.equal((await fetch(base + '/images/school-sample-cabinet.png')).status, 200)
+    assert.equal((await fetch(base + '/spaq/brand/hero-buoy.webp')).status, 200)
     console.log('PASS restored login, inquiries, product history, public image and original access')
   } finally {
     if (web.exitCode === null) web.kill()

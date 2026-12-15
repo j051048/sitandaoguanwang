@@ -1,54 +1,31 @@
-// Public website assets only. Never scan the CMS or the private originals directory.
-import sharp from 'sharp'
-import { createHash } from 'node:crypto'
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+// Validate the target (Standards) public data set: every referenced /spaq asset
+// must exist under public/spaq, and no legacy /images references may remain.
 import assert from 'node:assert/strict'
+import { existsSync, readFileSync, readdirSync } from 'node:fs'
+import path from 'node:path'
 
-const sources = {
-  'logo.webp': [192,320,480],
-  'school-kitchen.webp': [480,828,1080],
-  'school-oversight.webp': [480,828,1080],
-  'school-sample-cabinet.png': [192,255],
-  'school-sample-combined.png': [192,254],
-  'product-photos/agr-e10s.webp': [256,384,750],
-  'product-photos/efd-f.webp': [256,384,750],
-  'product-photos/efd-f-pro.webp': [256,384,750],
-  'product-photos/efd-f1560.webp': [256,384,750],
-  'product-photos/school-morning-check.webp': [256,384,750],
-  'product-photos/school-sample-station.webp': [256,384,750],
-  'product-photos/school-sample-cabinet.webp': [256,384,750],
-  'product-photos/school-sample-workstation.webp': [256,384,750],
-  'product-photos/school-edge-box.webp': [256,384,750],
-}
-const check = process.argv.includes('--check')
-const file = 'src/data/image-variants.json'
-const data = check ? JSON.parse(readFileSync(file)) : {}
-const hash = b => createHash('sha256').update(b).digest('hex').slice(0,16)
-if (!check) mkdirSync('public/images/resized',{recursive:true})
-for (const [name,widths] of Object.entries(sources)) {
-  const src = '/images/'+name
-  const input = readFileSync('public'+src)
-  const meta = await sharp(input).metadata()
-  if (!check) {
-    data[src] = {source:hash(input), variants:[]}
-    for (const width of widths) {
-      if (width>meta.width) continue
-      const bytes = await sharp(input).resize({width,withoutEnlargement:true}).webp({quality:88,alphaQuality:100}).toBuffer()
-      if (bytes.length>=input.length) continue
-      const id = hash(bytes)
-      writeFileSync('public/images/resized/'+id+'.webp',bytes)
-      data[src].variants.push([width,id])
+const dataDir = 'src/data/spaq'
+const publicDir = path.join('public')
+const files = readdirSync(dataDir).filter(name => name.endsWith('.json'))
+const references = new Set()
+
+function visit(value) {
+  if (typeof value === 'string') {
+    for (const match of value.matchAll(/(?:^|[\s"'(=])(\/spaq\/[A-Za-z0-9._/-]+)/g)) references.add(match[1])
+    for (const match of value.matchAll(/(?:^|[\s"'(=])(\/images\/[A-Za-z0-9._/-]+)/g)) {
+      throw new Error(`Legacy image reference must be replaced with a /spaq asset: ${match[1]}`)
     }
+    return
   }
-  assert.equal(data[src].source,hash(input),'Rebuild image variants for '+src)
-  for (const [w,id] of data[src].variants) {
-    const bytes = readFileSync('public/images/resized/'+id+'.webp')
-    const resized = await sharp(bytes).metadata()
-    assert.ok(hash(bytes)===id && bytes.length<input.length && resized.width===w && w<=meta.width)
-    assert.equal(resized.format,'webp')
-    if (meta.hasAlpha) assert.ok(resized.hasAlpha)
-  }
+  if (Array.isArray(value)) { for (const item of value) visit(item); return }
+  if (value && typeof value === 'object') for (const item of Object.values(value)) visit(item)
 }
-assert.deepEqual(Object.keys(data),Object.keys(sources).map(name=>'/images/'+name))
-if (!check) writeFileSync(file,JSON.stringify(data,null,2)+'\n')
-console.log('Validated public image variants:',Object.values(data).flatMap(d=>d.variants).length)
+
+for (const file of files) visit(JSON.parse(readFileSync(path.join(dataDir, file), 'utf8')))
+assert.ok(references.size > 0, 'No /spaq assets referenced by target content')
+for (const reference of references) {
+  const relative = reference.slice(1).split('/').every(segment => segment && segment !== '.' && segment !== '..')
+  assert.ok(relative, 'Invalid asset path: ' + reference)
+  assert.ok(existsSync(path.join(publicDir, reference)), 'Missing public asset: ' + reference)
+}
+console.log('Validated target /spaq assets:', references.size)

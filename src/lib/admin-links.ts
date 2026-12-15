@@ -1,15 +1,15 @@
 export const CONTENT_COLLECTIONS = [
   { slug: 'solutions', label: '解决方案' },
   { slug: 'products', label: '产品管理' },
-  { slug: 'cases', label: '应用案例' },
-  { slug: 'articles', label: '新闻动态' },
+  { slug: 'cases', label: '典型案例' },
+  { slug: 'articles', label: '公司新闻' },
 ] as const
 
 export const COLLECTION_DISPLAY_LABELS: Record<string, string> = {
-  articles: '新闻动态',
+  articles: '公司新闻',
   products: '产品管理',
   solutions: '解决方案',
-  cases: '应用案例',
+  cases: '典型案例',
   resources: '资料下载',
   media: '图片与文件',
   inquiries: '客户咨询',

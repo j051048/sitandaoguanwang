@@ -70,7 +70,7 @@ export function AiDraftAssistant() {
           <strong>{missing.length > 0 ? '智能写稿助手目前暂未开通' : error}</strong>
           {missing.length > 0 && (
             <>
-              <p>如需使用该功能，请联系技术负责人帮忙接入大模型；平时直接在左侧「新闻动态」手写发布即可，完全不受影响。</p>
+              <p>如需使用该功能，请联系技术负责人帮忙接入大模型；平时直接在左侧「公司新闻」手写发布即可，完全不受影响。</p>
               <details className="zhz-tech-details">
                 <summary>供技术人员查看：当前缺少的配置项</summary>
                 <ul>{missing.map(item => <li key={item}>{item}</li>)}</ul>

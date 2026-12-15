@@ -29,7 +29,7 @@ export async function verifyReminders({ origin, token, cronHeaders, sql, deliver
     assert.deepEqual(Object.keys(body).sort(), ['adminPath', 'createdAt', 'intent', 'mode', 'reference'])
     assert.doesNotMatch(JSON.stringify(body), /Private|@|Verification only|Integration verification|Disposable acceptance/i)
     assert.equal(key, body.reference)
-    assert.match(key, /^ZHZ-\d{8}-[A-F0-9]{8}$/)
+    assert.match(key, /^(?:ZHZ|SD)-\d{8}-[A-F0-9]{8}$/)
     assert.match(body.adminPath, /^\/admin\/collections\/inquiries\/\d+$/)
   }
   const reminders = () => deliveries.filter(item => item.body.kind === 'follow-up')

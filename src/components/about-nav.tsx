@@ -6,20 +6,24 @@ import { dict, localeHref, type Locale } from '@/lib/i18n'
 
 const labelsEn: Record<string, string> = {
   '/about': 'Company profile',
-  '/about/qualifications': 'Qualifications',
+  '/about/qualifications': 'Qualifications & partnerships',
+  '/research': 'Research & engineering',
+  '/support': 'Services & support',
   '/contact': 'Contact & visit',
 }
 
 export function AboutNav() {
   const path = usePathname()
   const locale: Locale = path.startsWith('/en') ? 'en' : 'zh'
-  const base = localeHref('/about', locale)
-  if (path !== base && !path.startsWith(`${base}/`)) return null
+  const items = aboutNavigation.map(item => ({ ...item, href: localeHref(item.href, locale) }))
+  const onSection = items.some(item => path === item.href || path.startsWith(`${item.href}/`))
+  if (!onSection) return null
   return (
     <nav className="about-nav" aria-label={dict(locale).aboutNav}>
       <div className="container">
-        {aboutNavigation.map(n => {
-          const href = localeHref(n.href, locale)
+        {items.map(n => {
+          const { href } = n
+          const base = localeHref('/about', locale)
           return (
             <Link
               key={href}

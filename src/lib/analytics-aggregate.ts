@@ -91,7 +91,7 @@ export async function analyticsOverview(filters: AnalyticsFilters): Promise<Anal
               count(*) FILTER (WHERE status = 'done')::int AS done,
               count(*) FILTER (WHERE outcome = 'invalid')::int AS invalid,
               avg(EXTRACT(EPOCH FROM (first_contacted_at - created_at)) / 3600) FILTER (WHERE first_contacted_at IS NOT NULL) AS avg_hours,
-              count(*) FILTER (WHERE source_page IN ('/solutions/school-food-safety/selector','/en/solutions/school-food-safety/selector'))::int AS selector_page,
+              count(*) FILTER (WHERE source_page LIKE '/solutions/%' OR source_page LIKE '/en/solutions/%')::int AS selector_page,
               count(*) FILTER (WHERE lead_id IS NOT NULL AND converted_at IS NOT NULL AND COALESCE(outcome,'') <> 'invalid')::int AS qualified,
               count(*) FILTER (WHERE source_page IS NULL OR source_page = '')::int AS unknown_source,
               count(*) FILTER (WHERE source_page = '/')::int AS direct_source,

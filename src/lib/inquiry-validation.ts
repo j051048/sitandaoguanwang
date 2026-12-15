@@ -43,11 +43,11 @@ export const inquirySchema = z.object({
 export type InquiryInput = z.infer<typeof inquirySchema>
 
 const scenarioLabels: Record<string, string> = {
-  school: '学校或幼儿园食堂',
-  'primary-secondary': '中小学食堂',
-  university: '高校食堂',
-  'central-kitchen': '中央厨房',
-  regulator: '监管部门',
+  ocean: '海洋与近岸监测',
+  water: '地表水 / 饮用水源地',
+  aquaculture: '海水养殖与养殖尾水',
+  'food-safety': '食品安全检测与监管',
+  laboratory: '实验室分析',
   other: '其他场景',
 }
 

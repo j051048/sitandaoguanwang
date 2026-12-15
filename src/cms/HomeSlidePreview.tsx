@@ -10,9 +10,6 @@ export function HomeSlidePreview() {
   const { collectionSlug } = useDocumentInfo()
   const values = useFormFields(([fields]) => ({
     title: fields.title?.value as string | undefined,
-    linkType: fields.linkType?.value,
-    intro: fields.schoolIntro?.value as string | undefined,
-    introEn: fields.schoolIntroEn?.value as string | undefined,
     image: fields.image?.value as MediaValue,
   }))
   const rawImage = values.image
@@ -44,11 +41,6 @@ export function HomeSlidePreview() {
         <figcaption><b>手机 · 整宽 16:10</b><small>先保证人脸、设备屏幕和操作台完整，再判断留白。</small></figcaption>
       </figure>
     </div>
-    {values.linkType === 'school' && <details>
-      <summary>预览校园专题简介（中英文）</summary>
-      <p>{values.intro?.trim() || '中文沿用默认简介'}</p>
-      <p lang="en">{values.introEn?.trim() || 'Default English introduction'}</p>
-    </details>}
     <p className="zhz-slide-preview__title">{values.title || '轮播标题会显示在这里'}</p>
   </section>
 }

@@ -19,12 +19,12 @@ test('counts today and this month using Beijing time', () => {
 
 test('groups by mode and source with the busiest first', () => {
   const metrics = adminMetrics([
-    { createdAt: '2026-12-12T01:00:00.000Z', mode: 'demo', sourcePage: '/solutions/school-food-safety' },
-    { createdAt: '2026-12-12T02:00:00.000Z', mode: 'demo', sourcePage: '/products/efd-f1560' },
-    { createdAt: '2026-12-12T03:00:00.000Z', mode: 'quote', sourcePage: '/solutions/school-food-safety' },
+    { createdAt: '2026-12-12T01:00:00.000Z', mode: 'demo', sourcePage: '/solutions/338' },
+    { createdAt: '2026-12-12T02:00:00.000Z', mode: 'demo', sourcePage: '/products/422' },
+    { createdAt: '2026-12-12T03:00:00.000Z', mode: 'quote', sourcePage: '/solutions/338' },
   ], now)
   assert.deepEqual(metrics.byMode[0], { mode: 'demo', count: 2 })
-  assert.deepEqual(metrics.bySource[0], { source: '/solutions/school-food-safety', count: 2 })
+  assert.deepEqual(metrics.bySource[0], { source: '/solutions/338', count: 2 })
 })
 
 test('averages only valid first-follow gaps', () => {

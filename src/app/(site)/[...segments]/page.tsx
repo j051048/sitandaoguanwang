@@ -4,7 +4,6 @@ import { getDetail, getCatalogSummary, imageOf, productImageOf } from '@/lib/cat
 import { categories } from '@/lib/constants'
 import { dict, localeHref, splitLocale, type Locale } from '@/lib/i18n'
 import { localizeArticle, localizeCase, localizeProduct, localizeSolution } from '@/lib/content-i18n'
-import { productMetaEn } from '@/data/content-en/product-meta'
 import { seoOf } from '@/lib/seo-fields'
 import { pageMetadata } from '@/lib/metadata'
 import { ProductsPage, ProductPage, ComparePage, type Query } from '@/components/pages/catalog-pages'
@@ -13,18 +12,18 @@ import { AboutPage, QualificationsPage, ResearchPage, SupportPage, ContactPage, 
 
 type Props = { params: Promise<{ segments: string[] }>; searchParams: Promise<Query> }
 const indexTitles: Record<string, [string, string]> = {
-  products: ['产品中心', '海洋生态监测、水质在线监测与食品安全检测仪器。'], solutions: ['解决方案', '海洋监测与观测、海水养殖监测、地表水监测、地下水水质安全监控、餐饮智慧管理与食品安全智能管理。'],
-  cases: ['应用案例', '斯坦道科技公开应用案例。'], insights: ['新闻洞察', '斯坦道公司动态、产品应用与行业资讯。'],
+  products: ['产品中心', '海洋生态监测、入海口在线监测与食品安全检测仪器。'], solutions: ['解决方案', '海洋监测与观测、餐饮智慧管理与食品安全智能管理解决方案。'],
+  cases: ['典型案例', '斯坦道科技公开典型案例。'], insights: ['公司新闻', '斯坦道公司动态、产品应用与行业资讯。'],
   qualifications: ['资质与合作', '公司公开资质、荣誉与合作伙伴。'],
   about: ['关于我们', '厦门斯坦道科学仪器股份有限公司，海洋生态监测与食品安全检测解决方案提供商。'], research: ['技术与研发', '原位监测传感器、营养盐分析仪、走航分析仪器与生态监测浮标等核心技术。'],
   support: ['服务与资料', '服务网点、技术支持与产品资料下载。'], contact: ['联系我们', '联系斯坦道，交流监测与检测需求、方案与技术服务。'], privacy: ['隐私声明', '了解咨询信息的收集、使用与个人信息请求方式。'], search: ['站内搜索', '搜索产品、解决方案、案例与新闻。'], compare: ['产品比较', '对照产品公开信息，确认适用配置。'],
 }
 /** 英文栏目页标题；详情页沿用资料原文，避免机器翻译失真。 */
 const indexTitlesEn: typeof indexTitles = {
-  products: ['Products', 'Marine ecological monitoring, water-quality monitoring and food-safety testing instruments.'],
-  solutions: ['Solutions', 'Marine monitoring and observation, aquaculture monitoring, surface-water and groundwater monitoring, catering intelligence and food-safety management.'],
-  cases: ['Case studies', 'Published applications of Standards solutions.'],
-  insights: ['News', 'Company news, product applications and industry updates from Standards.'],
+  products: ['Products', 'Marine ecological monitoring, estuary monitoring and food-safety testing instruments.'],
+  solutions: ['Solutions', 'Ocean monitoring and observation, smart catering management and food-safety management solutions.'],
+  cases: ['Case Studies', 'Published case studies of Standards solutions.'],
+  insights: ['Company news', 'Company news, product applications and industry updates from Standards.'],
   qualifications: ['Qualifications & partnerships', 'Published qualifications, honours and partner institutions.'],
   about: ['About us', 'Xiamen Standards Scientific Instruments Co., Ltd. — marine ecological monitoring and food-safety testing solutions.'],
   research: ['Research & engineering', 'In-situ monitoring sensors, nutrient analysers, underway analysers and ecological monitoring buoys.'],
@@ -89,7 +88,7 @@ export async function generateMetadata({ params }: Props) {
     : result.type === 'solution' ? localizeSolution(result.doc, locale)
       : result.type === 'case' ? localizeCase(result.doc, locale)
         : localizeArticle(result.doc, locale)
-  const description = result.type === 'product' && locale === 'en' ? productMetaEn[result.doc.slug] || doc.description : doc.description
+  const description = doc.description
   const cover = result.type === 'product' ? productImageOf(result.doc) || undefined : imageOf(doc)
   const seo = seoOf(doc as Parameters<typeof seoOf>[0], locale)
   return { ...pageMetadata(seo.title ?? doc.title, seo.description ?? description, pathname, cover, locale, languages), ...robots }
@@ -101,7 +100,7 @@ async function SearchParamsRoute({ query, render }: { query: Promise<Query>; ren
 }
 
 function QueryFallback({ locale }: { locale: Locale }) {
-  return <section className="section"><div className="container"><p className="lead">{dict(locale).loading}</p></div></section>
+  return <section className="section" style={{ minHeight: '100svh' }}><div className="container"><p className="lead">{dict(locale).loading}</p></div></section>
 }
 
 function withQuery(render: (value: Query) => React.ReactNode, query: Promise<Query>, locale: Locale) {

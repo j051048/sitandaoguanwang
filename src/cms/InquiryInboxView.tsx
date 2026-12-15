@@ -35,7 +35,7 @@ const TABS = [
 ] as const
 
 const STATUS_LABEL = { new: '待跟进', working: '跟进中', done: '已完成' }
-const INTENT_LABEL: Record<string, string> = { solution: '行业解决方案', product: '产品选型与配置', support: '技术支持' }
+const INTENT_LABEL: Record<string, string> = { solution: '解决方案', product: '产品选型与配置', support: '技术支持' }
 
 async function adminToken() {
   const response = await fetch('/api/users/me', { credentials: 'include', cache: 'no-store' })

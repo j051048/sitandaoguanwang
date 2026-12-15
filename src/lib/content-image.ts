@@ -2,8 +2,8 @@ import { mediaURL } from './media-url'
 
 const imageExtension = /\.(?:jpe?g|png|webp|gif|avif)$/i
 const imageMimeType = /^image\/(?:jpeg|png|webp|gif|avif)$/i
-const importedImageRoots = ['/images/', '/spaq/'] as const
-const importedPathError = '请填写 /images/ 或 /spaq/ 下的图片路径（jpg、jpeg、png、webp、gif 或 avif），不要填写外部链接、查询参数或相对路径。'
+const importedImageRoots = ['/spaq/'] as const
+const importedPathError = '请填写 /spaq/ 下的图片路径（jpg、jpeg、png、webp、gif 或 avif），不要填写外部链接、查询参数或相对路径。'
 
 function isImportedImagePath(value: unknown): value is string {
   if (typeof value !== 'string' || !imageExtension.test(value)) return false
@@ -53,7 +53,7 @@ export function cardImageURL(image: unknown, origin: string) {
   return uploadedImageURL({ ...card, updatedAt: media.updatedAt }, origin)
 }
 
-export function safeImageOf(doc: { image?: unknown; imagePath?: string | null }, siteOrigin?: string, fallback = '/images/hero.webp'): string {
+export function safeImageOf(doc: { image?: unknown; imagePath?: string | null }, siteOrigin?: string, fallback = '/spaq/brand/hero-buoy.webp'): string {
   return uploadedImageURL(doc.image, siteOrigin) || (isImportedImagePath(doc.imagePath) ? doc.imagePath : fallback)
 }
 
@@ -61,8 +61,5 @@ export function safeProductImageOf(doc: { slug: string; image?: unknown; imagePa
   const uploaded = uploadedImageURL(doc.image, siteOrigin)
   if (uploaded) return uploaded
   const path = doc.imagePath
-  // Upgrade legacy archived paths to the verified official equipment photos.
-  if (doc.slug === 'efd-f' && path === '/images/efd-f.webp') return '/images/product-photos/efd-f.webp'
-  if (doc.slug === 'efd-f-pro' && path === '/images/efd-f-pro.webp') return '/images/product-photos/efd-f-pro.webp'
   return isImportedImagePath(path) ? path : ''
 }

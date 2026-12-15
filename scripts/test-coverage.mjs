@@ -23,9 +23,6 @@ const CORE_MODULES = [
   'src/lib/operational-log.ts',
   'src/lib/inquiry-modes.ts',
   'src/lib/inquiry-validation.ts',
-  'src/lib/school-selector/input.ts',
-  'src/lib/school-selector/schema.ts',
-  'src/lib/school-selector/submission.ts',
 ]
 
 const reportOnly = process.argv.includes('--report-only')

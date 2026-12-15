@@ -151,8 +151,8 @@ try {
   await run(['--import', 'tsx', 'scripts/seed.ts'], 'seed')
   await run(['--import', 'tsx', 'scripts/verify-backend-cms.ts'], 'cms')
   report('PASS seed, authentication, CMS permissions and publish/withdraw checks')
-  await run(['--import', 'tsx', 'scripts/verify-product-sync.ts'], 'parameter-sync')
-  report('PASS parameter synchronization dry-run, restricted apply and repeat-run safety')
+  await run(['--import', 'tsx', 'scripts/verify-content.ts'], 'content')
+  report('PASS target content counts, categories and local asset references')
   if (process.argv.includes('--cms-only')) process.exitCode = 0
   else {
     writeFileSync(flags('env.json'), JSON.stringify(testEnv, null, 2), { mode: 0o600 })
@@ -194,10 +194,10 @@ try {
     assert.equal((await submit(first, '192.0.2.99')).status, 200)
     assert.equal((await submit({ ...first, message: 'A different requirement under the same request identity.' })).status, 409)
     for (const [intent, subject, sourcePage] of [
-      ['solution', '学校平台演示｜AI 阳光智慧食堂', '/solutions/school-food-safety'],
-      ['solution', '现有设备接入评估｜校园食堂', '/solutions/school-food-safety'],
-      ['product', 'FD-F1150｜校园食堂场景', '/products/efd-f1150'],
-      ['product', 'FD-F1150', '/products/efd-f1150'],
+      ['solution', '海洋生态预警监测浮标', '/solutions/338'],
+      ['solution', '海上平台防灾减灾综合观测系统', '/solutions/385'],
+      ['product', '走航式（实验室）海水营养盐自动分析仪', '/products/422'],
+      ['product', '海水原位多参数分析仪', '/products/42'],
     ]) {
       const sample = { ...input(), intent, subject, sourcePage }
       const result = await submit(sample)
@@ -206,7 +206,7 @@ try {
       const stored = await sql.query('SELECT intent, subject, source_page FROM inquiries WHERE reference=$1', [result.body.reference])
       assert.deepEqual(stored.rows, [{ intent, subject, source_page: sourcePage }])
     }
-    report('PASS demo, existing equipment, school model and general product inquiry receipts')
+    report('PASS solution and product inquiry receipts')
     assert.equal((await submit(input())).status, 429)
     assert.equal((await submit(input(), '192.0.2.2')).status, 201)
     const concurrent = input()

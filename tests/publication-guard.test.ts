@@ -26,7 +26,7 @@ test('staff can publish articles and take published content offline directly wit
 
   await assert.doesNotReject(() => productBeforeChange({
     data: { _status: 'draft' },
-    originalDoc: { id: 1, _status: 'published', imagePath: '/images/efd-f-pro.webp' },
+    originalDoc: { id: 1, _status: 'published', imagePath: '/spaq/media/efd-f-pro.webp' },
     req: { user: { id: 2, role: 'admin' }, url: '/api/products/1' },
     operation: 'update',
   }))
@@ -59,7 +59,7 @@ test('scheduled publication applies the same product cover check as manual publi
   )
   await assert.doesNotReject(() => productBeforeChange({
     data: { _status: 'published' },
-    originalDoc: { ...completeProduct, _status: 'draft', image: null, imagePath: '/images/efd-f-pro.webp', reviewFingerprint: reviewFingerprint('products', { ...completeProduct, imagePath: '/images/efd-f-pro.webp' }) },
+    originalDoc: { ...completeProduct, _status: 'draft', image: null, imagePath: '/spaq/media/efd-f-pro.webp', reviewFingerprint: reviewFingerprint('products', { ...completeProduct, imagePath: '/spaq/media/efd-f-pro.webp' }) },
     req: { user: { role: 'admin' } },
     operation: 'update',
     context: { scheduledPublish: true, scheduleVersion: completeProduct.updatedAt },

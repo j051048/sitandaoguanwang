@@ -12,7 +12,7 @@ test('中英对照折叠后保留输入，连续两次自动保存后仍可读�
   const headers = { Authorization: 'JWT ' + (await login.json()).token }
   const response = await page.request.post('/api/products?draft=true', {
     headers, data: { title: '双语校验稿', description: '本品仅供隔离环境验证编辑流程。', slug: 'translation-' + randomUUID(),
-      category: 'rapid-testing', model: 'QA-02', evidence: '验收用例', imagePath: '/images/efd-f-pro.webp', _status: 'draft' },
+      category: 'food-safety', model: 'QA-02', evidence: '验收用例', imagePath: '/spaq/brand/hero-buoy.webp', _status: 'draft' },
   })
   expect(response.ok()).toBeTruthy()
   const id = (await response.json()).doc.id
@@ -56,12 +56,12 @@ test('参数逐行英文覆盖整页替换稿，缺译时英文页给出提示',
       title: '参数译文校验稿',
       description: '本品仅供隔离环境验证参数译文与缺译提示。',
       slug,
-      category: 'rapid-testing',
+      category: 'food-safety',
       model: 'QA-03',
       coverAlt: '产品外观校验', coverAltEn: 'Verified equipment photo',
       seoTitleEn: 'Validated bilingual product', seoDescriptionEn: 'Verified bilingual description',
       evidence: '验收用例',
-      imagePath: '/images/efd-f-pro.webp',
+      imagePath: '/spaq/brand/hero-buoy.webp',
       parameters: [{ label: '量程', value: '0-10 mg/kg', labelEn: 'Testing range', valueEn: '0-10 mg/kg' }],
       _status: 'published',
     },

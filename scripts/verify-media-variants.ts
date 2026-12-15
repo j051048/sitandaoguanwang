@@ -29,16 +29,16 @@ try {
   const {token}=await cms.login({collection:'users',data:{email:user.email,password:process.env.SEED_ADMIN_PASSWORD!}})
   const headers={Authorization:'JWT '+token}
   const file=async (name:string)=>{
-    const data=await readFile('public/images/'+name+'.webp')
+    const data=await readFile('public/spaq/brand/'+name+'.webp')
     return {name:'qa-variant.webp',mimetype:'image/webp',size:data.length,data}
   }
-  const upload = await cms.create({collection:'media', data:{alt:'临时图片测试',rights:'隔离环境回归测试'},file:await file('school-kitchen'),user,overrideAccess:false})
+  const upload = await cms.create({collection:'media', data:{alt:'临时图片测试',rights:'隔离环境回归测试'},file:await file('hero-buoy'),user,overrideAccess:false})
   const id=upload.id
   const first=cardImageURL(upload,origin)
   assert.ok(first && first.includes('?v='), 'expected a smaller versioned card')
   const original=origin+'/api/media/original/'+id
   assert.equal((await fetch(original)).status,401)
-  const replacement=await file('school-oversight')
+  const replacement=await file('footer-logo-dark')
   const expected=Buffer.from(replacement.data)
   // Some Windows sandboxes reject realpath even in a disposable directory.
   // Also exercise replacement on a new volume without deleting any existing file.
@@ -66,7 +66,7 @@ try {
   }})
   assert.equal(published._status,'published')
   const previousFile=await readFile(uploadConfig.staticDir+'/'+updated.filename)
-  await assert.rejects(cms.update({collection:'media',id,user,overrideAccess:false,data:{},file:await file('school-kitchen')}),/引用|使用/)
+  await assert.rejects(cms.update({collection:'media',id,user,overrideAccess:false,data:{},file:await file('hero-buoy')}),/引用|使用/)
   assert.ok((await readFile(uploadConfig.staticDir+'/'+updated.filename)).equals(previousFile))
   await assert.rejects(cms.update({collection:'media',id,user,overrideAccess:false,data:{deletedAt:new Date().toISOString()}}),/引用|使用/)
   const current = await cms.findByID({collection:'media',id,depth:0})

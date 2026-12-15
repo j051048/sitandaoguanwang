@@ -32,8 +32,8 @@ test('送审、改稿、定时发布与历史恢复都绑定当前版本', async
   const editor = await staff('editor')
   const reviewer = await staff('reviewer')
   const data = {
-    title: '验收测试产品', slug: 'qa-' + randomUUID(), model: 'V-01', category: 'rapid-testing',
-    description: '测试生产构建使用的产品介绍，仅用于验收。', imagePath: '/images/efd-f-pro.webp',
+    title: '验收测试产品', slug: 'qa-' + randomUUID(), model: 'V-01', category: 'food-safety',
+    description: '测试生产构建使用的产品介绍，仅用于验收。', imagePath: '/spaq/brand/hero-buoy.webp',
     sections: [{ heading: '测试', text: '初稿内容' }], _status: 'draft',
   }
   const { doc } = await ok(await admin.post('/api/products?draft=true', { data }))
@@ -165,17 +165,14 @@ test('送审、改稿、定时发布与历史恢复都绑定当前版本', async
   }
 })
 
-test('320 像素校园入口、指南与角色按钮完整可见', async ({ page }, info) => {
+test('320 像素解决方案与支持页面完整可见', async ({ page }, info) => {
   test.skip(info.project.name.includes('mobile'), '此处独立设置窄屏宽度')
   await page.setViewportSize({ width: 320, height: 800 })
   for (const language of ['', '/en']) {
-    for (const path of ['/solutions/school-food-safety', '/support/school-kitchen']) {
+    for (const path of ['/solutions/338', '/support']) {
       await page.goto(language + path)
       await expect(page.locator('main h1')).toBeVisible()
       expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth), language + path).toBe(0)
-      expect(await page.locator('.school-day-tabs button, .school-guide .text-link, .school-guide-link').evaluateAll(
-        nodes => nodes.every(node => node.getBoundingClientRect().right <= innerWidth),
-      )).toBeTruthy()
     }
   }
 })

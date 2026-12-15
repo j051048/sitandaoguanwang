@@ -1,12 +1,9 @@
 'use client'
 
 import type { ImageLoaderProps } from 'next/image'
-import manifest from '../data/image-variants.json'
 
-// Only exact, reviewed static assets. Preserve versioned uploads and unknown URLs verbatim.
+// 自建部署不再依赖旧站的预生成图片变体：所有 /spaq 静态资源与上传图直接使用原地址。
 export default function imageLoader({ src, width }: ImageLoaderProps) {
-  const entry = manifest[src as keyof typeof manifest]
-  const variant = entry?.variants?.find(([w]) => Number(w) >= width)
-    ?? (src.startsWith('/images/school-sample-') ? entry?.variants?.at(-1) : undefined)
-  return variant ? '/images/resized/' + variant[1] + '.webp' : src
+  void width
+  return src
 }

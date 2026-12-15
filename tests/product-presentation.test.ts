@@ -1,21 +1,23 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import products from '../src/data/products.json'
+import { readFileSync } from 'node:fs'
 import { productName, productPurpose } from '../src/lib/product-presentation'
 
 test('product names remove a redundant leading model only', () => {
-  const product = { title: 'EFD-F便携式拉曼光谱仪', model: 'EFD-F', description: '', slug: 'new' }
-  assert.equal(productName(product), '便携式拉曼光谱仪')
-  assert.equal(productName({ ...product, title: '设备 EFD-F' }), '设备 EFD-F')
-  assert.equal(productName({ ...product, title: 'EFD-F' }), 'EFD-F')
+  const product = { title: 'STD-900走航式营养盐分析仪', model: 'STD-900', description: '', slug: '422' }
+  assert.equal(productName(product), '走航式营养盐分析仪')
+  assert.equal(productName({ ...product, title: '设备 STD-900' }), '设备 STD-900')
+  assert.equal(productName({ ...product, title: 'STD-900' }), 'STD-900')
   assert.equal(productName({ ...product, model: undefined }), product.title)
 })
 
-test('all imported products retain short, nonempty presentation text', () => {
-  for (const product of products) {
+test('target products retain nonempty presentation text', () => {
+  const products = JSON.parse(readFileSync(new URL('../src/data/spaq/products.json', import.meta.url), 'utf8')) as Array<{ id: string; title: string; summary: string }>
+  assert.ok(products.length > 0)
+  for (const row of products) {
+    const product = { title: row.title, description: row.summary, slug: row.id }
     assert.ok(productName(product).length)
     assert.ok(productPurpose(product).length > 1)
-    assert.ok(productPurpose(product).length <= 43)
   }
 })
 

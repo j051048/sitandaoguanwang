@@ -26,14 +26,14 @@ test('public pages and resources work with merged Cloudflare groups, without exp
   assert.match(content, /Sitemap: https:\/\/www\.spaq\.com\.cn\/sitemap\.xml/)
   const { allowed } = parseRobots(edge + content)
   for (const bot of ['baiduspider', 'Bytespider', 'KimiBot', 'Googlebot', 'OAI-SearchBot', 'Claude-SearchBot', 'Bingbot']) {
-    for (const path of ['/', '/en', '/solutions/school-food-safety', '/support', '/en/products', '/products/422', '/spaq/media/209cdda27fa299.webp', '/_next/static/app.js', '/sitemap.xml']) {
+    for (const path of ['/', '/en', '/solutions/338', '/support', '/en/products', '/products/422', '/spaq/media/209cdda27fa299.webp', '/_next/static/app.js', '/sitemap.xml']) {
       assert.equal(allowed(bot, path), true, bot + ' ' + path)
     }
     for (const path of ['/admin', '/admin/login', '/api', '/api/inquiry', '/preview/articles/1', '/search?q=food', '/en/compare']) {
       assert.equal(allowed(bot, path), false, bot + ' ' + path)
     }
   }
-  for (const bot of ['GPTBot', 'ClaudeBot', 'CCBot', 'Google-Extended']) assert.equal(allowed(bot, '/solutions/school-food-safety'), false)
+  for (const bot of ['GPTBot', 'ClaudeBot', 'CCBot', 'Google-Extended']) assert.equal(allowed(bot, '/solutions/338'), false)
   assert.equal(allowed('KimiBot', '/unlisted'), false)
 })
 

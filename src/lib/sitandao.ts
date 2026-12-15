@@ -208,8 +208,7 @@ for (const solution of solutions) {
 const categoryGroup: Record<string, string> = {
   walk: 'ocean',
   'in-situ': 'ocean',
-  aquaculture: 'aquaculture',
-  estuary: 'surface-water',
+  estuary: 'ocean',
   'food-safety': 'food-safety',
 }
 
@@ -240,7 +239,7 @@ const products: SitandaoProduct[] = targetProducts.map((item, index) => {
     gallery: item.gallery || [],
     sourceUrl: item.sourceUrl,
     availability: 'consult',
-    featured: index === 0 || ['42', '331', '431', '378', '373', '371', '366'].includes(item.id),
+    featured: index === 0 || ['422', '42', '378', '373', '371', '366'].includes(item.id),
     sortOrder: index,
     solutions: solutionIdsByGroup.get(categoryGroup[item.category] || 'ocean') || [],
     applications: [{ text: item.categoryLabel || categoryLabel.get(item.category) || '行业应用' }],
@@ -272,7 +271,7 @@ const cases: SitandaoCase[] = targetCases.map((item, index) => ({
   gallery: (item.gallery || []).map(image => ({ imagePath: image.src, caption: '' })),
   sourceUrl: item.sourceUrl,
   authorization: '官网公开案例资料',
-  solutions: solutionIdsByGroup.get(item.groupSlug === 'water' ? 'surface-water' : item.groupSlug) || [],
+  solutions: solutionIdsByGroup.get(item.groupSlug) || [],
   products: [],
   sortOrder: index,
   _status: 'published',
@@ -375,7 +374,7 @@ export const sitandaoHistory = [
   { period: '2019', text: '在长江流域建设超过100个微型水站；水体富营养化研究，开发剖面监测系统。' },
   { period: '2020', text: '开发黄河高浊度专用水质监测系统；开发入海口高盐度专用水质监测系统。' },
   { period: '2021', text: '第二次转型，开发数字环保；迈向“9+X”、溯源、通量等环境监测大方向。' },
-  { period: '2022', text: '开发海水养殖尾水、农业面源污染通量、感潮河段等自动监测新技术。' },
+  { period: '2022', text: '开发走航式营养盐自动分析、入海口生态监测等自动监测新技术。' },
 ]
 
 export const sitandaoHonors = [

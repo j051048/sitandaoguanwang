@@ -13,12 +13,11 @@ export const RUM_TARGETS: Record<RumMetric, { good: number; target: number; unit
 }
 
 const ROUTE_PREFIXES = [
-  '/products/category',
   '/products',
   '/solutions',
   '/support',
   '/cases',
-  '/news',
+  '/insights',
   '/contact',
   '/about',
   '/search',

@@ -41,12 +41,12 @@ test('四类英文内容使用人工译文并保持中文与现有翻译回退�
   }
 })
 
-test('首页轮播检查中英文路径和校园锚点，站外地址与未发布关系会被拦下', async () => {
+test('首页轮播检查中英文路径和页面锚点，站外地址与未发布关系会被拦下', async () => {
   const req = { payload: { count: async () => ({ totalDocs: 0 }) } } as unknown as PayloadRequest
-  for (const url of ['/en/support/school-kitchen#testing', '/solutions/school-food-safety#school-day-ledger', '/contact?mode=demo#inquiry-form']) {
+  for (const url of ['/en/support#downloads', '/products/category/in-situ', '/contact?mode=demo#inquiry-form']) {
     await assert.doesNotReject(checkHighlightLink(url, req))
   }
-  for (const url of ['//invalid.example', '/en/support/school-kitchen#missing', '/missing', '/products/unpublished']) {
+  for (const url of ['//invalid.example', '/en/contact#missing', '/missing', '/products/unpublished']) {
     await assert.rejects(checkHighlightLink(url, req))
   }
 })

@@ -55,9 +55,9 @@ export function ContactBand({ title, description, eyebrow, buttonText, href, loc
   return <section className="contact-band"><div className="container"><div><Eyebrow>{label}</Eyebrow><h2>{heading}</h2><p>{copy}</p></div><Button asChild><Link href={href || localeHref('/contact', locale)}>{buttonText || (en ? 'Talk to us' : '与我们交流')} <ArrowUpRight size={18} /></Link></Button></div></section>
 }
 type CardDoc = { id: number; title: string; slug: string; description: string; category?: string | null; categoryLabel?: string | null; model?: string | null; image?: unknown; imagePath?: string | null }
-export function ProductCard({ product: raw, locale = 'zh', school = false }: { product: CardDoc; locale?: Locale; school?: boolean }) {
+export function ProductCard({ product: raw, locale = 'zh' }: { product: CardDoc; locale?: Locale }) {
   const product = localizeProduct(raw, locale)
-  const href = localeHref(`/products/${product.slug}`, locale) + (school ? '?context=school' : '')
+  const href = localeHref(`/products/${product.slug}`, locale)
   const en = locale === 'en'
   const meta = categories.find(item => item.slug === product.category)
   const kindLabel = product.categoryLabel || (en ? meta?.nameEn : meta?.name) || displayModel(product, locale)
@@ -65,13 +65,14 @@ export function ProductCard({ product: raw, locale = 'zh', school = false }: { p
     <article className="product-card concise-product">
       <Link href={href} className="product-image" aria-label={en ? `View ${product.title}` : `查看${product.title}`}>
         <ProductCardImage src={productCardImageOf(product)} title={product.title} placeholder={en ? 'Photo pending verification' : '设备实拍待核实'} sizes="(max-width: 700px) 50vw, (max-width: 1280px) 30vw, 340px" />
+        {product.slug === '422' && <span className="product-card-flag">{en ? 'Flagship product' : '重点产品'}</span>}
       </Link>
       <div className="product-card-body">
         <div className="product-card-title">
           <h3><Link href={href}>{productName(product)}</Link></h3>
           <span className="product-model">{kindLabel}</span>
         </div>
-        <p>{productPurpose(product, locale)}</p>
+        <p>{productPurpose(product)}</p>
         <div className="product-card-footer">
           <Link className="product-card-details" href={href}>
             {en ? 'View details' : '查看详情'} <ArrowRight size={15} aria-hidden="true" />

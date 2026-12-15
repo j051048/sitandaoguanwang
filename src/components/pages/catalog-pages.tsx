@@ -6,13 +6,14 @@ import { getCatalog, imageOf, productImageOf } from '@/lib/catalog'
 import { categories, siteURL } from '@/lib/constants'
 import { dict, localeHref, type Locale } from '@/lib/i18n'
 import { localizeCase, localizeProduct, localizeSolution } from '@/lib/content-i18n'
-import { productName } from '@/lib/product-presentation'
+import { flagshipProductSlug, productName, recommendedProductOrder } from '@/lib/product-presentation'
 import { modelOf, productKindOf } from '@/lib/product-kind'
 import { bilingualSearchText, matchesSearch } from '@/lib/bilingual-search'
 import { inquirySubject } from '@/lib/inquiry-subject'
 import { ProductCardImage } from '../product-card-image'
 import { JsonLd } from '../json-ld'
 import { productJsonLd } from '@/lib/structured-data'
+import { missingTranslationNote } from '@/lib/seo-fields'
 import { ProductComparison } from '../product-comparison'
 import '../product-tools.css'
 import { Breadcrumbs, Empty, PageHeading, ProductCard, SectionHeading } from '../site'
@@ -20,6 +21,7 @@ import { PendingSubmit } from '../pending-submit'
 import { ProductDetailNav, ProductInquiryLink } from '../product-detail-nav'
 import { Button } from '../ui/button'
 import { RichContent, uniqueGalleryImages } from '../rich-content'
+import { CatalogTabs } from '../catalog-tabs'
 import type { Product } from '@/payload-types'
 import type { SitandaoCase, SitandaoProduct, SitandaoSolution } from '@/lib/sitandao'
 
@@ -41,10 +43,6 @@ function catName(slug: string, locale: Locale) {
   return (locale === 'en' ? found?.nameEn : found?.name) || slug
 }
 
-function recommendedSort<T extends { featured?: boolean | null; sortOrder?: number | null }>(a: T, b: T) {
-  return Number(Boolean(b.featured)) - Number(Boolean(a.featured)) || (a.sortOrder ?? 0) - (b.sortOrder ?? 0)
-}
-
 function relationIds(relations?: (number | { id: number })[] | null) {
   return (relations || []).map(relation => typeof relation === 'number' ? relation : relation.id)
 }
@@ -63,10 +61,10 @@ export async function ProductsPage({ category, query, locale = 'zh' }: { categor
   const categoryDescription = selectedCategory ? (locale === 'en' ? selectedCategory.descriptionEn : selectedCategory.description) : t.productsDescription
   const initialProducts = products
     .filter(product => !category || product.category === category)
-    .sort(recommendedSort)
+    .sort(recommendedProductOrder)
     .slice(0, 9)
   const benchItems = !category
-    ? products.filter(product => product.featured).sort(recommendedSort).slice(0, 3)
+    ? products.filter(product => product.featured || product.slug === flagshipProductSlug).sort(recommendedProductOrder).slice(0, 3)
     : []
 
   return <>
@@ -86,6 +84,7 @@ export async function ProductsPage({ category, query, locale = 'zh' }: { categor
         </div>
       ) : undefined}
     />
+    <CatalogTabs active="products" locale={locale} />
     <section className="section catalog-section"><div className="container filter-layout">
       <aside className="filter-sidebar"><h2>{t.categories}</h2><div className="category-scroll-wrapper"><nav className="category-list" aria-label={t.categories}>
         <Link href={localeHref('/products', locale)} className={!category ? 'active' : ''} aria-current={!category ? 'page' : undefined}>{t.allProducts} <span>{products.length}</span></Link>
@@ -118,7 +117,7 @@ async function CatalogResults({ base, category, query, products, locale }: { bas
   const candidates = products.filter(product => !category || product.category === category)
   let result = candidates.filter(product => matchesSearch(product.searchText, term))
   if (sortValue === 'name') result = [...result].sort((a, b) => a.title.localeCompare(b.title, locale === 'en' ? 'en' : 'zh-CN'))
-  else result = [...result].sort(recommendedSort)
+  else result = [...result].sort(recommendedProductOrder)
   const perPage = 9
   const totalPages = Math.max(1, Math.ceil(result.length / perPage))
   const page = Math.min(totalPages, Math.max(1, Number.parseInt(value(params, 'page')) || 1))
@@ -164,7 +163,7 @@ export async function ProductPage({ product: raw, locale = 'zh' }: { product: Pr
   const cases = catalogData.cases.map(item => localizeCase(item, locale)) as unknown as SitandaoCase[]
   const related = products
     .filter(other => other.id !== p.id && other.category === p.category)
-    .sort(recommendedSort)
+    .sort(recommendedProductOrder)
     .slice(0, 3)
   const solutionIds = relationIds(p.solutions)
   const relatedSolutions = solutions.filter(solution => solutionIds.includes(solution.id)).slice(0, 3)
@@ -175,20 +174,22 @@ export async function ProductPage({ product: raw, locale = 'zh' }: { product: Pr
   const specRequestHref = `${localeHref('/contact', locale)}?intent=product&mode=quote&subject=${encodeURIComponent((en ? 'Product information request: ' : '索取产品资料：') + p.title)}&from=${encodeURIComponent(localeHref(`/products/${p.slug}`, locale))}#inquiry-form`
   const categoryLabel = p.categoryLabel || catName(p.category, locale)
   const detailsLabel = en ? 'Product details' : '产品详情'
+  const translationNote = missingTranslationNote(locale, Number((p as { parametersMissing?: number }).parametersMissing || 0))
 
   return <div className="product-detail-simple">
     <JsonLd data={productJsonLd(p as unknown as Product, siteURL(), localeHref(`/products/${p.slug}`, locale))} />
     <section className="detail-top" id="overview"><div className="container">
       <Breadcrumbs locale={locale} items={[{ label: t.productsTitle, href: localeHref('/products', locale) }, { label: categoryLabel, href: localeHref(`/products/category/${p.category}`, locale) }, { label: p.title }]} />
+      <CatalogTabs active="products" locale={locale} inline />
       <div className="product-detail-grid">
-        <div className="product-detail-image"><ProductCardImage src={cover} title={p.coverAlt || p.title} placeholder={en ? 'Photo pending verification' : '设备实拍待核实'} priority sizes="(max-width:700px) 100vw, 50vw" /></div>
+        <div className="product-detail-image"><ProductCardImage src={cover} title={((en ? p.coverAltEn : p.coverAlt)?.trim()) || p.title} placeholder={en ? 'Photo pending verification' : '设备实拍待核实'} priority sizes="(max-width:700px) 100vw, 50vw" /></div>
         <div className="detail-copy">
           <h1>{productName(p)}</h1>
           <span className="detail-model">{categoryLabel}</span>
           {p.price && <span className="detail-price">{p.price}</span>}
           <p className="detail-lead">{p.description}</p>
           <div className="button-row">
-            <ProductInquiryLink contactHref={contactHref} schoolHref={contactHref} askLabel={t.askProduct} />
+            <ProductInquiryLink contactHref={contactHref} askLabel={t.askProduct} />
             <Button asChild variant="outline"><Link href={localeHref(`/compare?product=${p.slug}`, locale)}>{t.compareSimilar} <Scale size={17} /></Link></Button>
             <Button asChild variant="outline"><a href="#cases">{t.productCases} </a></Button>
           </div>
@@ -204,7 +205,6 @@ export async function ProductPage({ product: raw, locale = 'zh' }: { product: Pr
       casesLabel={t.productCases}
       askLabel={t.askProduct}
       contactHref={contactHref}
-      schoolHref={contactHref}
     />
     {p.introHtml && <section className="section light-section" id="introduction"><div className="container detail-content">
       <h2 className="section-subtitle">{t.productIntro}</h2>
@@ -213,6 +213,7 @@ export async function ProductPage({ product: raw, locale = 'zh' }: { product: Pr
     <section className="section" id="parameters"><div className="container detail-content">
       <h2 className="section-subtitle">{detailsLabel}</h2>
       <RichContent html={p.contentHtml} />
+      {translationNote && <p className="sd-source-note" role="note">{translationNote}</p>}
       {gallery.length > 0 && <div className="sd-gallery">{gallery.map((image, index) => <figure key={`${image.src}-${index}`}><img src={image.src} alt={image.label || `${p.title} 产品图片`} loading="lazy" decoding="async" />{image.label && <figcaption>{image.label}</figcaption>}</figure>)}</div>}
       {p.sourceUrl && <p className="sd-source-note">{en ? 'Source: ' : '资料来源：'}<a href={p.sourceUrl} target="_blank" rel="noreferrer">{en ? 'official website' : '公司官网'}</a></p>}
       <div className="spec-consult-banner">
@@ -231,7 +232,7 @@ export async function ProductPage({ product: raw, locale = 'zh' }: { product: Pr
           return <article key={item.id} className="product-case-card">
             <Link href={caseHref} className="product-case-card__media">
               <Image src={imageOf(item)} alt={item.title} fill sizes="(max-width: 760px) 100vw, 33vw" />
-              <span className="product-case-card__badge">{item.group || (en ? 'Project' : '应用案例')}</span>
+              <span className="product-case-card__badge">{item.group || (en ? 'Project' : '典型案例')}</span>
             </Link>
             <div className="product-case-card__body">
               <p className="product-case-card__loc"><MapPin size={13} aria-hidden="true" /><span>{item.location}</span></p>

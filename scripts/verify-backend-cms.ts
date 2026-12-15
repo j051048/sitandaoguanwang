@@ -71,7 +71,7 @@ try {
       title: `Verification ${collection}`,
       slug: `verification-${collection}`,
       description: 'Disposable verification content', evidence: 'Isolated acceptance fixture',
-      ...(collection === 'products' ? { model: 'VERIFY', category: 'walk' as const, imagePath: '/images/efd-f-pro.webp' } : {}),
+      ...(collection === 'products' ? { model: 'VERIFY', category: 'walk' as const, imagePath: '/spaq/media/859ab7684cc205.webp' } : {}),
       ...(collection === 'cases' ? { authorization: 'Internal verification only' } : {}),
       ...(collection === 'articles' ? { category: 'company' as const, publishedDate: '2026-10-15T00:00:00.000Z' } : {}),
     }

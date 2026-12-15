@@ -42,7 +42,6 @@
 .sd-rich img,
 .sd-rich .spaq-richtext-img {
   display: block;
-  width: auto;
   max-width: 100%;
   height: auto;
   margin: 20px auto;

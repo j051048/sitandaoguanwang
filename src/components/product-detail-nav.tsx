@@ -1,8 +1,7 @@
 'use client'
 
-import { Suspense, useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import Link from 'next/link'
-import { useSearchParams } from 'next/navigation'
 import { ArrowUpRight } from 'lucide-react'
 
 type SectionId = 'introduction' | 'parameters' | 'cases'
@@ -14,27 +13,15 @@ type Props = {
   casesLabel: string
   askLabel: string
   contactHref: string
-  schoolHref: string
 }
 
-// Only the query observer suspends. Streaming must never replace a focused CTA.
-function ObserveContext({ onChange }: { onChange: (school: boolean) => void }) {
-  const school = useSearchParams().get('context') === 'school'
-  useEffect(() => { onChange(school) }, [school, onChange])
-  return null
-}
-
-export function ProductInquiryLink({ contactHref, schoolHref, askLabel, stuck }: Pick<Props, 'contactHref' | 'schoolHref' | 'askLabel'> & { stuck?: boolean }) {
-  const [school, setSchool] = useState(false)
-  return <>
-    <Suspense fallback={null}><ObserveContext onChange={setSchool} /></Suspense>
-    <Link href={school ? schoolHref : contactHref}
-      className={stuck === undefined ? 'button button-primary' : 'detail-nav-cta' + (stuck ? ' is-visible' : '')}
-      tabIndex={stuck === false ? -1 : undefined} aria-hidden={stuck === false || undefined}>
-      <span>{askLabel}</span>
-      <ArrowUpRight size={stuck === undefined ? 18 : 15} aria-hidden="true" />
-    </Link>
-  </>
+export function ProductInquiryLink({ contactHref, askLabel, stuck }: Pick<Props, 'contactHref' | 'askLabel'> & { stuck?: boolean }) {
+  return <Link href={contactHref}
+    className={stuck === undefined ? 'button button-primary' : 'detail-nav-cta' + (stuck ? ' is-visible' : '')}
+    tabIndex={stuck === false ? -1 : undefined} aria-hidden={stuck === false || undefined}>
+    <span>{askLabel}</span>
+    <ArrowUpRight size={stuck === undefined ? 18 : 15} aria-hidden="true" />
+  </Link>
 }
 
 /**
@@ -42,7 +29,7 @@ export function ProductInquiryLink({ contactHref, schoolHref, askLabel, stuck }:
  * - <nav> 放置“产品介绍 / 规格概览 / 应用案例”三个平铺章节锚点
  * - 滚动自动高亮当前阅读章节，越过首屏咨询按钮后右侧柔和浮现快捷咨询入口
  */
-export function ProductDetailNav({ navLabel, introLabel, parametersLabel, casesLabel, askLabel, contactHref, schoolHref }: Props) {
+export function ProductDetailNav({ navLabel, introLabel, parametersLabel, casesLabel, askLabel, contactHref }: Props) {
   const [active, setActive] = useState<SectionId | null>(null)
   const [stuck, setStuck] = useState(false)
 
@@ -83,7 +70,7 @@ export function ProductDetailNav({ navLabel, introLabel, parametersLabel, casesL
           <a href="#parameters" aria-current={active === 'parameters' ? 'location' : undefined}>{parametersLabel}</a>
           <a href="#cases" aria-current={active === 'cases' ? 'location' : undefined}>{casesLabel}</a>
         </nav>
-        <ProductInquiryLink {...{ askLabel, contactHref, schoolHref, stuck }} />
+        <ProductInquiryLink {...{ askLabel, contactHref, stuck }} />
       </div>
     </div>
   )

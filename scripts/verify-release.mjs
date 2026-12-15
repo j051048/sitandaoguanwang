@@ -21,6 +21,11 @@ async function fetchStatus(path) {
   return { status: response.status, text: await response.text() }
 }
 
+async function redirectOf(path) {
+  const response = await fetch(base + path, { redirect: 'manual' })
+  return { status: response.status, location: response.headers.get('location') || '' }
+}
+
 async function pageCheck(browser, path, viewport, assertions) {
   console.log('Checking', new URL(base + path).pathname, viewport.width)
   const context = await browser.newContext({ viewport })
@@ -37,6 +42,7 @@ async function pageCheck(browser, path, viewport, assertions) {
   const data = await page.evaluate(() => {
     const images = [...document.querySelectorAll('img')].map(img => ({
       src: img.getAttribute('src') || '',
+      currentSrc: img.currentSrc || '',
       complete: img.complete,
       width: img.naturalWidth,
     }))
@@ -49,10 +55,11 @@ async function pageCheck(browser, path, viewport, assertions) {
         lang: link.getAttribute('hreflang'),
         href: link.getAttribute('href'),
       })),
-      text: document.body.innerText.slice(0, 4000),
+      text: document.body.innerText.slice(0, 6000),
       scrollWidth: document.documentElement.scrollWidth,
       innerWidth,
       brokenImages: images.filter(img => img.src && (!img.complete || img.width === 0)),
+      legacyImages: images.filter(img => /\/images\/|zhz-tech|flydao/i.test(img.src + ' ' + img.currentSrc)),
       links: [...document.querySelectorAll('a[href]')].map(a => a.getAttribute('href')),
       headings: [...document.querySelectorAll('h1, h2')].map(h => h.textContent?.trim() || ''),
     }
@@ -64,6 +71,9 @@ async function pageCheck(browser, path, viewport, assertions) {
   check(`${path} has no page error`, errors.length === 0, errors.join(' | '))
   check(`${path} no horizontal overflow`, data.scrollWidth <= data.innerWidth + 1, `${data.scrollWidth}/${data.innerWidth}`)
   check(`${path} has no broken content images`, data.brokenImages.length === 0, data.brokenImages.map(i => i.src).join(' | '))
+  check(`${path} has no legacy image paths`, data.legacyImages.length === 0, data.legacyImages.map(i => i.src).join(' | '))
+  const retiredLinks = data.links.filter(link => /^\/(?:en\/)?(?:solutions\/school-food-safety|support\/school-kitchen)(?:[/?#]|$)/.test(link))
+  check(`${path} links to no retired school routes`, retiredLinks.length === 0, retiredLinks.join(' | '))
   if (assertions) await assertions({ page, data, check, status })
   await context.close()
   return data
@@ -81,123 +91,160 @@ try {
     const expected = process.env.SMOKE_COMMIT?.slice(0, 12)
     check('published build has a traceable revision', /^[0-9a-f]{7,12}$/i.test(version) && (!expected || expected === version), version)
   }
-  // Public routes and content.
-  const home = await pageCheck(browser, '/', { width: 1440, height: 900 }, async ({ page, data }) => {
-    check('home links to the school topic', data.links.includes('/solutions/school-food-safety'))
+
+  await pageCheck(browser, '/', { width: 1440, height: 900 }, async ({ page, data }) => {
+    check('home H1 states the company positioning', data.h1.includes('让中国的水更清') && data.h1.includes('海更蓝'), data.h1)
+    const navLabels = (await page.locator('.desktop-nav > a').allInnerTexts()).map(text => text.trim())
+    check('desktop navigation has the five top-level entries', JSON.stringify(navLabels) === JSON.stringify(['首页', '产品中心', '典型案例', '公司新闻', '关于我们']), navLabels.join(' / '))
+    const flagship = page.locator('.home-flagship')
+    check('home highlights the flagship product 422', await flagship.count() === 1 && (await flagship.innerText()).includes('走航式（实验室）海水营养盐自动分析仪'))
+    check('home flagship links to the product and its material', await flagship.locator('a[href="/products/422"]').count() >= 1 && await flagship.locator('a[href="/spaq/materials/isea-nutrient-analyzer.docx"]').count() === 1)
+    check('home links to the featured solution', data.links.includes('/solutions/338'))
+    check('home spotlight targets the ecological warning buoy', await page.locator('.home-campus-spotlight').getAttribute('href') === '/solutions/338')
     const carousel = page.locator('.application-carousel')
-    const title = carousel.locator('.application-slide h3')
-    const next = carousel.locator('.application-next')
-    check('one slide or explicit empty state', await title.count() === 1 || await carousel.locator('.home-case-empty').count() === 1)
-    if (process.env.SMOKE_STATIC !== 'true') check('published homepage has a featured slide', await title.count() === 1)
-    if (process.env.SMOKE_EXPECT_DEFAULTS === 'true') {
-      check('first slide links to school', await carousel.locator('a[href*="school-food-safety"]').count() === 1)
-      check('defaults have a next arrow', await next.count() === 1)
-    }
-    if (await next.count() && await title.count() === 1) {
-      const first = await title.innerText()
-      await next.click()
-      await page.waitForFunction(previous => document.querySelector('.application-slide h3')?.textContent !== previous, first)
-      await next.press('ArrowLeft')
-      check('keyboard returns to first slide', await title.innerText() === first)
-    }
-    const homeSchool = page.locator('a[href="/solutions/school-food-safety"]:visible').first()
-    await Promise.all([page.waitForURL('**/solutions/school-food-safety'), homeSchool.click()])
-    check('home school entry reaches the topic', new URL(page.url()).pathname === '/solutions/school-food-safety', page.url())
+    check('home has the featured applications carousel', await carousel.count() === 1)
+    const dots = carousel.locator('.application-dot')
+    check('home carousel has four slides', await dots.count() === 4, String(await dots.count()))
+    check('home carousel starts on the first slide', await carousel.locator('.application-dot[aria-current="true"]').count() === 1)
+    const title = page.locator('.application-slide h3')
+    const firstSlide = await title.innerText()
+    check('home carousel renders a slide heading', Boolean(firstSlide), firstSlide)
+    await carousel.locator('.application-next').click()
+    await page.waitForFunction(previous => document.querySelector('.application-slide h3')?.textContent !== previous, firstSlide)
+    const secondSlide = await title.innerText()
+    check('home carousel next button advances the slide', secondSlide !== firstSlide, secondSlide)
+    check('home carousel keeps one active indicator', await carousel.locator('.application-dot[aria-current="true"]').count() === 1)
+    await carousel.locator('.application-next').press('ArrowLeft')
+    await page.waitForFunction(previous => document.querySelector('.application-slide h3')?.textContent === previous, firstSlide)
+    check('home carousel arrow key returns to the first slide', await title.innerText() === firstSlide)
+
+    const tabs = page.locator('.product-tab-list [role="tab"]')
+    check('home product tabs have two options', await tabs.count() === 2, String(await tabs.count()))
+    check('home product tabs render two panels', await page.locator('[role="tabpanel"]').count() === 2)
+    check('home product tabs start with the first selected', await tabs.nth(0).getAttribute('aria-selected') === 'true')
+    check('home product tabs show products in the active panel', await page.locator('[role="tabpanel"]:not([hidden]) .product-card').count() >= 1)
+    await tabs.nth(1).click()
+    check('home product tabs switch selection', await tabs.nth(1).getAttribute('aria-selected') === 'true' && await tabs.nth(0).getAttribute('aria-selected') === 'false')
+    check('home product tabs expose the second panel', await page.locator('[role="tabpanel"]:not([hidden]) .product-card').count() >= 1 && await page.locator('[role="tabpanel"][hidden]').count() === 1)
+
+    const spotlight = page.locator('.home-campus-spotlight')
+    await Promise.all([page.waitForURL('**/solutions/338'), spotlight.click()])
+    check('home spotlight reaches the solution page', new URL(page.url()).pathname === '/solutions/338', page.url())
   })
 
+  const enHome = await pageCheck(browser, '/en', { width: 1440, height: 900 }, async ({ data }) => {
+    check('English home has English H1', /clearer waters/i.test(data.h1), data.h1)
+    check('English home links to English products', data.links.includes('/en/products'))
+    const alternatePath = link => { try { return new URL(link.href, base).pathname } catch { return '' } }
+    check('English home has language alternates', data.alternates.some(a => a.lang === 'zh-CN' && alternatePath(a) === '/') && data.alternates.some(a => a.lang === 'en' && alternatePath(a) === '/en'))
+  })
+  check('English home has English lang', enHome.htmlLang === 'en', enHome.htmlLang)
 
-  const school = await pageCheck(browser, '/solutions/school-food-safety', { width: 1440, height: 900 }, async ({ page, data }) => {
-    check('school page names the platform', data.h1.includes('食安档案'), data.h1)
-    check('school page links to the operating guide', data.links.includes('/support/school-kitchen'))
-    check('school page has eight capability cards', (data.text.match(/基础信息|食材溯源|人员晨检|食材检测|智能留样|明厨亮灶|营养膳食|监管自查/g) || []).length >= 8)
-    await page.locator('.school-hero__actions a[href="#school-equipment"]').click()
-    check('equipment anchor', page.url().endsWith('#school-equipment'))
-    check('equipment options', await page.locator('#device-test a').count() > 0)
-    const sampleButtons = page.locator('#sample-selection .cc-pick button')
-    const configurations = []
-    for (let index = 0; index < await sampleButtons.count(); index += 1) {
-      await sampleButtons.nth(index).click()
-      const link = page.locator('#sample-selection .cc-preview .cc-actions a[href*="intent=product"]').first()
-      const href = await link.getAttribute('href')
-      if (href) configurations.push(new URL(href, base).searchParams)
-    }
-    check('three sample options lead to distinct school inquiries', configurations.length === 3 &&
-      configurations.every(q => q.get('context') === 'school' && q.get('intent') === 'product' && q.get('subject')) &&
-      new Set(configurations.map(q => q.get('subject'))).size === 3)
-    check('school directory contains five equipment groups', await page.locator('#school-directory details').count() === 5)
-    const guideLink = page.locator('a[href="/support/school-kitchen"]:visible').first()
-    await Promise.all([page.waitForURL('**/support/school-kitchen'), guideLink.click()])
-    check('school guide entry reaches the guide', new URL(page.url()).pathname === '/support/school-kitchen', page.url())
+  await pageCheck(browser, '/products', { width: 1440, height: 900 }, async ({ page, data }) => {
+    check('product index reports the target catalogue size', data.text.includes('共 28 款产品'), data.text.match(/共 \d+ 款产品/)?.[0] || '')
+    check('product index links to the four target categories', ['walk', 'in-situ', 'estuary', 'food-safety'].every(slug => data.links.includes(`/products/category/${slug}`)) && !data.links.includes('/products/category/aquaculture'))
+    check('product index offers the products/solutions switch', await page.locator('.catalog-mode-tabs a[href="/products"]').getAttribute('aria-current') === 'page' && await page.locator('.catalog-mode-tabs a[href="/solutions"]').count() === 1)
+    check('product index puts product 422 first with a flagship badge', await page.locator('.product-grid .product-card').first().locator('a[href="/products/422"]').count() >= 1 && await page.locator('.product-grid .product-card').first().locator('.product-card-flag').count() === 1)
+    check('product index paginates the catalogue', await page.locator('.pagination a').count() >= 3 && data.links.some(href => href === '/products?page=2'))
+    check('product index renders a full page of product cards', await page.locator('.product-grid .product-card').count() === 9, String(await page.locator('.product-grid .product-card').count()))
   })
 
-  const guide = await pageCheck(browser, '/support/school-kitchen', { width: 390, height: 844 }, async ({ data }) => {
-    for (const topic of ['快检结果', '留样', '食谱', '巡更']) {
-      check(`guide covers ${topic}`, data.text.includes(topic), topic)
-    }
-    check('guide has four workflow questions', data.headings.filter(h => h.endsWith('？')).length >= 4, data.headings.join(' | '))
-  })
-  check('guide has Chinese lang', guide.htmlLang === 'zh-CN', guide.htmlLang)
-
-  const enSchool = await pageCheck(browser, '/en/solutions/school-food-safety', { width: 390, height: 844 }, async ({ data }) => {
-    check('English school page has English H1', /one school lunch/i.test(data.h1), data.h1)
-    check('English school page links to English guide', data.links.includes('/en/support/school-kitchen'))
-    check('English school page has hreflang zh', data.alternates.some(a => a.lang === 'zh-CN'))
-  })
-  check('English school page has English lang', enSchool.htmlLang === 'en', enSchool.htmlLang)
-
-  await pageCheck(browser, '/en/support/school-kitchen', { width: 390, height: 844 }, async ({ data }) => {
-    check('English guide covers testing', /test/i.test(data.text))
-    check('English guide covers retention', /sample/i.test(data.text))
+  await pageCheck(browser, '/products/category/food-safety', { width: 1440, height: 900 }, async ({ data }) => {
+    check('food-safety category reports 17 products', data.text.includes('共 17 款产品'), data.text.match(/共 \d+ 款产品/)?.[0] || '')
+    check('food-safety category H1 names the category', data.h1.includes('食品安全检测仪器'), data.h1)
   })
 
-  await pageCheck(browser, '/products', { width: 1440, height: 900 }, async ({ data }) => {
-    check('product index exposes the school equipment entry', data.text.includes('校园食堂配套设备'), 'school kit')
-    check('school equipment entry links to the topic', data.links.some(link => link.includes('/solutions/school-food-safety')))
+  await pageCheck(browser, '/products/422', { width: 1440, height: 900 }, async ({ data }) => {
+    check('product 422 has the target title', data.h1 === '走航式（实验室）海水营养盐自动分析仪', data.h1)
+    check('product 422 has a prefilled quote link', data.links.some(href => {
+      if (!href.startsWith('/contact?')) return false
+      const query = new URL(href, base).searchParams
+      return query.get('intent') === 'product' && query.get('mode') === 'quote' && Boolean(query.get('subject'))
+    }))
+    check('product 422 links to comparison', data.links.includes('/compare?product=422'))
   })
 
-  const demo = school.links.find(url => url.includes('/contact?intent=solution') && url.includes('context=school'))
-  check('school demo has context', Boolean(demo))
-  if (demo) await pageCheck(browser, demo, { width: 375, height: 812 }, async ({ page }) => {
+  await pageCheck(browser, '/solutions', { width: 1440, height: 900 }, async ({ page, data }) => {
+    check('solutions index lists all 12 target solutions', await page.locator('.industry-item').count() === 12, String(await page.locator('.industry-item').count()))
+    check('solutions index offers the products/solutions switch', await page.locator('.catalog-mode-tabs a[href="/solutions"]').getAttribute('aria-current') === 'page' && await page.locator('.catalog-mode-tabs a[href="/products"]').count() === 1)
+    for (const retired of ['aquaculture', 'surface-water', 'groundwater']) check(`solutions index has no ${retired} group`, await page.locator(`#${retired}`).count() === 0)
+    check('solutions index keeps ocean as a grouped anchor', await page.locator('#ocean.solution-group').count() === 1 && (await page.locator('#ocean').innerText()).includes('海洋监测与观测'))
+    check('solutions index links to the featured buoy solution', data.links.includes('/solutions/338'))
+  })
+
+  await pageCheck(browser, '/solutions/338', { width: 1440, height: 900 }, async ({ data }) => {
+    check('solution 338 has the target title', data.h1 === '海洋生态预警监测浮标', data.h1)
+    check('solution 338 has a prefilled consultation link', data.links.some(href => href.startsWith('/contact?subject=') && href.includes('#inquiry-form')))
+  })
+
+  await pageCheck(browser, '/cases/200', { width: 1440, height: 900 }, async ({ data }) => {
+    check('case 200 has the target title', data.h1 === '澳门生态监测预警浮标', data.h1)
+  })
+
+  await pageCheck(browser, '/insights/436', { width: 1440, height: 900 }, async ({ data }) => {
+    check('insight 436 has the target title', data.h1.includes('科研仪器逐梦深蓝'), data.h1)
+  })
+
+  const contactPath = '/contact?intent=product&mode=quote&subject=' + encodeURIComponent('走航式（实验室）海水营养盐自动分析仪') + '#inquiry-form'
+  await pageCheck(browser, contactPath, { width: 1440, height: 900 }, async ({ page, data }) => {
+    check('contact page renders the enquiry anchor', await page.locator('#inquiry-form').count() === 1)
     if (process.env.SMOKE_STATIC === 'true') {
-      check('preview offers direct contact', await page.locator('#inquiry-form a').count() > 0)
-      return
+      check('static preview explains that online enquiries are unavailable', await page.locator('.inquiry-unavailable').count() === 1)
+    } else {
+      check('live contact page renders the enquiry form', await page.locator('form.inquiry-form').count() === 1)
+      check('contact form preserves the product subject', data.text.includes('正在咨询：走航式（实验室）海水营养盐自动分析仪'))
     }
-    check('school form receives subject', (await page.locator('#inquiry-subject').inputValue()).includes('学校平台演示'))
-    check('solution intent', await page.locator('#inquiry-intent').inputValue() === 'solution')
+    check('contact page exposes the published address', data.text.includes('厦门市思明区软件园二期望海路23号'), '')
   })
 
-  const model = school.links.find(href => href.startsWith('/products/') && href.includes('context=school'))
-  if (model) {
-    for (const href of [model, model.split('?')[0]]) {
-      await pageCheck(browser, href, { width: 375, height: 812 }, async ({ data }) => {
-        const actions = data.links.filter(link => link.startsWith('/contact?intent=product'))
-        check('model actions preserve entry intent ' + href, actions.length > 0 && actions.every(link =>
-          new URL(link, base).searchParams.get('context') === (href === model ? 'school' : null)))
-      })
-    }
-  }
-  for (const [term, target] of [['学校食安平台', '/solutions/school-food-safety'], ['巡更漏检', '/support/school-kitchen'], ['patrol', '/en/support/school-kitchen']]) {
-    const page = await browser.newPage()
-    await page.goto(base + (target.startsWith('/en/') ? '/en' : '') + '/search?q=' + encodeURIComponent(term))
+  await pageCheck(browser, '/search?q=' + encodeURIComponent('走航式'), { width: 1440, height: 900 }, async ({ page, data }) => {
     const first = page.locator('.search-results a').first()
-    check('top search result for ' + term, await first.count() > 0 && await first.getAttribute('href') === target)
-    await page.close()
+    check('site search returns a matching product first', await first.count() === 1 && await first.getAttribute('href') === '/products/422', await first.getAttribute('href').catch(() => ''))
+    check('search page is reachable without legacy links', data.links.includes('/products'), '')
+  })
+
+  for (const [from, target] of [
+    ['/index.aspx', '/'],
+    ['/Water/list.aspx', '/products/category/walk'],
+    ['/Water/info.aspx?itemid=422', '/products/422'],
+    ['/fish/info.aspx?itemid=331', '/products'],
+    ['/waterquality/info.aspx?itemid=431', '/products/category/estuary'],
+    ['/products/331', '/products'],
+    ['/solutions/345', '/solutions'],
+    ['/cases/393', '/cases'],
+    ['/products/category/aquaculture', '/products'],
+    ['/solutions/school-food-safety', '/solutions/346'],
+    ['/solutions/school-food-safety/selector', '/solutions/346'],
+    ['/support/school-kitchen', '/support'],
+    ['/en/solutions/school-food-safety', '/en/solutions/346'],
+    ['/en/support/school-kitchen', '/en/support'],
+  ]) {
+    const redirect = await redirectOf(from)
+    const location = redirect.location ? new URL(redirect.location, base) : null
+    check(`legacy route ${from} permanently redirects to ${target}`,
+      (redirect.status === 301 || redirect.status === 308) && location?.pathname === target,
+      `${redirect.status} ${redirect.location}`)
   }
-  // SEO and release surface.
+
+  const landed = await fetchStatus('/solutions/346')
+  check('retired school URL lands on the published food-safety solution', landed.status === 200 && landed.text.includes('校园（物联网+明厨亮灶）食安风险监管'), `status ${landed.status}`)
+
   const sitemap = await fetchStatus('/sitemap.xml')
   check('sitemap returns 200', sitemap.status === 200, `status ${sitemap.status}`)
-  check('sitemap includes the school topic', sitemap.text.includes('/solutions/school-food-safety'))
-  check('sitemap includes the school guide', sitemap.text.includes('/support/school-kitchen'))
-  check('sitemap includes English school topic', sitemap.text.includes('/en/solutions/school-food-safety'))
+  for (const route of ['/products/422', '/products/category/food-safety', '/solutions/338', '/cases/200', '/insights/436', '/en/solutions/338']) {
+    check('sitemap includes ' + route, sitemap.text.includes(route))
+  }
+  for (const route of ['/solutions/school-food-safety', '/support/school-kitchen', '/images/']) {
+    check('sitemap excludes legacy ' + route, !sitemap.text.includes(route))
+  }
 
-  check('English guide in sitemap', sitemap.text.includes('/en/support/school-kitchen'))
   const robots = await fetchStatus('/robots.txt')
   check('robots.txt returns 200', robots.status === 200, `status ${robots.status}`)
   const indexable = process.env.SMOKE_EXPECT_INDEXABLE !== 'false'
   const rules = robotsRootRules(robots.text)
   const { allowed } = parseRobots(robots.text)
   const entries = Array.from(sitemap.text.matchAll(/<loc>([^<]+)<\/loc>/g), m => new URL(m[1]))
-  const official = 'https://zhz.flydao.top'
+  const official = 'https://www.spaq.com.cn'
   if (indexable && (new URL(base).origin === official || process.env.NEXT_PUBLIC_SITE_URL === official)) {
     check('sitemap uses only official URLs', entries.length > 0 && entries.every(u => u.origin === official))
     check('robots names official sitemap', robots.text.includes('Sitemap: ' + official + '/sitemap.xml'))

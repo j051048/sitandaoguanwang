@@ -26,12 +26,12 @@ export async function GET(request: Request) {
       ],
     },
     {
-      title: locale === 'en' ? 'Water-quality monitoring' : '水环境与在线监测',
-      subtitle: locale === 'en' ? 'Surface water, groundwater, estuary and aquaculture monitoring' : '地表水、地下水、入海河口与养殖水体在线监测',
-      href: localeHref('/solutions#surface-water', locale),
+      title: locale === 'en' ? 'Estuary monitoring' : '入海口与近岸监测',
+      subtitle: locale === 'en' ? 'Estuary water-quality monitoring systems and online sensors' : '入海口水质监测系统与在线传感器',
+      href: localeHref('/solutions#ocean', locale),
       keywords: [
-        '水环境', '水质监测', '地表水', '地下水', '入海口', '饮用水', '湖库', '养殖尾水', '在线监测', '水站',
-        'water quality', 'surface water', 'groundwater', 'estuary', 'aquaculture', 'online monitoring',
+        '入海口', '入海河口', '近岸', '河海联动', '在线监测', '传感器', '水站',
+        'estuary', 'nearshore', 'coastal monitoring', 'online monitoring', 'sensor',
       ],
     },
     {

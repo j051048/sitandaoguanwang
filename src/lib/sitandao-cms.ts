@@ -36,7 +36,7 @@ function toImageList(
 export function mapProduct(doc: Product): SitandaoProduct {
   const siteOrigin = origin()
   const category = String(doc.category)
-  const cover = safeProductImageOf(doc, siteOrigin) || '/images/hero.webp'
+  const cover = safeProductImageOf(doc, siteOrigin) || '/spaq/brand/hero-buoy.webp'
   const subcategory = doc.subcategory
     ? { lcid: subcategoryLcid.get(doc.subcategory) || 0, label: doc.subcategory }
     : null
@@ -60,7 +60,7 @@ export function mapProduct(doc: Product): SitandaoProduct {
 
 export function mapSolution(doc: Solution): SitandaoSolution {
   const siteOrigin = origin()
-  const cover = safeImageOf(doc, siteOrigin, '/images/hero.webp')
+  const cover = safeImageOf(doc, siteOrigin, '/spaq/brand/hero-buoy.webp')
   return {
     ...doc,
     group: solutionGroupLabel.get(doc.groupSlug) || doc.groupSlug,
@@ -76,7 +76,7 @@ export function mapSolution(doc: Solution): SitandaoSolution {
 
 export function mapCase(doc: Case): SitandaoCase {
   const siteOrigin = origin()
-  const cover = safeImageOf(doc, siteOrigin, '/images/hero.webp')
+  const cover = safeImageOf(doc, siteOrigin, '/spaq/brand/hero-buoy.webp')
   const gallery = toImageList(doc.gallery as { image?: unknown; imagePath?: string | null; label?: string | null }[])
   return {
     ...doc,
@@ -95,7 +95,7 @@ export function mapCase(doc: Case): SitandaoCase {
 
 export function mapArticle(doc: Article): SitandaoArticle {
   const siteOrigin = origin()
-  const cover = safeImageOf(doc, siteOrigin, '/images/hero.webp')
+  const cover = safeImageOf(doc, siteOrigin, '/spaq/brand/hero-buoy.webp')
   return {
     ...doc,
     date: doc.publishedDate.slice(0, 10),

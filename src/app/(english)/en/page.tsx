@@ -4,7 +4,7 @@ import { getCatalog, getHomeHighlights, getSettings } from '@/lib/catalog'
 import { getHomePageContent } from '@/lib/page-content'
 import { settingsForLocale } from '@/lib/settings-presentation'
 import { pageMetadata } from '@/lib/metadata'
-import { HomeApplications, HomeHero } from '@/components/home-intro'
+import { HomeApplications, HomeFlagship, HomeHero } from '@/components/home-intro'
 import { HomeCapabilities } from '@/components/home-capabilities'
 import { ContactBand } from '@/components/site'
 export async function generateMetadata() {
@@ -16,14 +16,16 @@ export async function generateMetadata() {
 }
 
 export default async function EnglishOverviewPage() {
-  const [, settingsData, homeHighlights, home] = await Promise.all([getCatalog(), getSettings(), getHomeHighlights(), getHomePageContent()])
+  const [catalog, settingsData, homeHighlights, home] = await Promise.all([getCatalog(), getSettings(), getHomeHighlights(), getHomePageContent()])
   const settings = settingsForLocale(settingsData, 'en')
+  const flagship = catalog.products.find(product => product.slug === '422')
   return (
     <div lang="en" className="home-simple">
       <HomeHero locale="en" content={home} />
       <div className="container">
         <p className="translation-note">Product, solution and case content is currently shown in Chinese; our team can provide English documentation and quotations on request.</p>
       </div>
+      {flagship && <HomeFlagship product={flagship} locale="en" />}
       <HomeApplications highlights={homeHighlights.items} locale="en" content={home} />
       <HomeCapabilities locale="en" content={home} />
 

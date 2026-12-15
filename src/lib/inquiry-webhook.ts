@@ -9,7 +9,7 @@ type Due = Header & { status: 'new' | 'working'; followUpAt: Date }
 function metadata(row: Header) {
   if (!Number.isSafeInteger(row.id) || row.id <= 0) throw new Error('Invalid inquiry ID')
   return {
-    reference: /^ZHZ-\d{8}-[A-F0-9]{8}$/.test(row.reference) ? row.reference : `ZHZ-ID-${row.id}`,
+    reference: /^(?:ZHZ|SD)-\d{8}-[A-F0-9]{8}$/.test(row.reference) ? row.reference : `ZHZ-ID-${row.id}`,
     mode: normalizeInquiryMode(row.mode),
     adminPath: `/admin/collections/inquiries/${row.id}`,
   }

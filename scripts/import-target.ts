@@ -1,7 +1,7 @@
 import { getPayload } from 'payload'
 import { Client } from 'pg'
 import config from '../src/payload.config'
-import { cleanupLegacyContent } from './content-migration'
+import { cleanupLegacyContent, TARGET_HIGHLIGHT_SLUGS_LIST, TARGET_SLUGS } from './content-migration'
 import productsData from '../src/data/spaq/products.json'
 import solutionsData from '../src/data/spaq/solutions.json'
 import casesData from '../src/data/spaq/cases.json'
@@ -90,16 +90,64 @@ if (!existingUsers.totalDocs) {
 }
 const solutionByGroup = new Map<string, number[]>()
 const created: Record<string, number> = {}
+const retired: Record<string, number> = {}
+const syncedPageCopy: string[] = []
 
 const existingSolutions = await payload.find({
   collection: 'solutions', limit: 500, pagination: false, overrideAccess: true, draft: true,
 })
-for (const doc of existingSolutions.docs) {
+const existingProducts = await payload.find({
+  collection: 'products', limit: 500, pagination: false, overrideAccess: true, draft: true,
+})
+const existingCases = await payload.find({
+  collection: 'cases', limit: 500, pagination: false, overrideAccess: true, draft: true,
+})
+const existingArticles = await payload.find({
+  collection: 'articles', limit: 500, pagination: false, overrideAccess: true, draft: true,
+})
+const existingResources = await payload.find({
+  collection: 'resources', limit: 500, pagination: false, overrideAccess: true, draft: true,
+})
+const existingHighlights = await payload.find({
+  collection: 'home-highlights', limit: 50, pagination: false, overrideAccess: true, draft: true,
+})
+
+const isRetiredTargetDoc = (slug: string | null | undefined, target: string[]) =>
+  Boolean(slug && /^[0-9]+$/.test(slug) && !target.includes(slug))
+
+async function removeRetiredTargetDocs<T extends { id: number | string; slug?: string | null }>(
+  collection: 'solutions' | 'products' | 'cases' | 'articles',
+  docs: T[],
+  target: string[],
+): Promise<T[]> {
+  for (const doc of docs) {
+    if (!isRetiredTargetDoc(doc.slug, target)) continue
+    await payload.delete({ collection, id: doc.id, overrideAccess: true })
+    retired[collection] = (retired[collection] || 0) + 1
+  }
+  return docs.filter(doc => !isRetiredTargetDoc(doc.slug, target))
+}
+
+const retainedSolutions = await removeRetiredTargetDocs('solutions', existingSolutions.docs, TARGET_SLUGS.solutions)
+const retainedProducts = await removeRetiredTargetDocs('products', existingProducts.docs, TARGET_SLUGS.products)
+const retainedCases = await removeRetiredTargetDocs('cases', existingCases.docs, TARGET_SLUGS.cases)
+const retainedArticles = await removeRetiredTargetDocs('articles', existingArticles.docs, TARGET_SLUGS.articles)
+for (const doc of existingHighlights.docs) {
+  const isTargetHighlight = Boolean(doc.slug && /^home-banner-\d+$/.test(doc.slug))
+  if (!isTargetHighlight || TARGET_HIGHLIGHT_SLUGS_LIST.includes(doc.slug!)) continue
+  await payload.delete({ collection: 'home-highlights', id: doc.id, overrideAccess: true })
+  retired['home-highlights'] = (retired['home-highlights'] || 0) + 1
+}
+const retainedHighlights = existingHighlights.docs.filter(doc =>
+  !(doc.slug && /^home-banner-\d+$/.test(doc.slug) && !TARGET_HIGHLIGHT_SLUGS_LIST.includes(doc.slug)),
+)
+
+for (const doc of retainedSolutions) {
   solutionByGroup.set(doc.groupSlug, [...(solutionByGroup.get(doc.groupSlug) || []), doc.id])
 }
 
 for (const [index, item] of solutions.entries()) {
-  const found = existingSolutions.docs.find(doc => doc.slug === item.id)
+  const found = retainedSolutions.find(doc => doc.slug === item.id)
   if (found) {
     created.solutions = (created.solutions || 0) + 1
     continue
@@ -119,13 +167,21 @@ for (const [index, item] of solutions.entries()) {
 }
 
 const categoryGroups: Record<Product['category'], string> = {
-  walk: 'ocean', 'in-situ': 'ocean', aquaculture: 'aquaculture', estuary: 'surface-water', 'food-safety': 'food-safety',
+  walk: 'ocean', 'in-situ': 'ocean', estuary: 'ocean', 'food-safety': 'food-safety',
 }
-const existingProducts = await payload.find({
-  collection: 'products', limit: 500, pagination: false, overrideAccess: true, draft: true,
-})
+const featuredProductIds = new Set(['422', '42', '378', '373', '371', '366'])
 for (const [index, item] of products.entries()) {
-  if (existingProducts.docs.some(doc => doc.slug === item.id)) {
+  const featured = index === 0 || featuredProductIds.has(item.id)
+  const found = retainedProducts.find(doc => doc.slug === item.id)
+  if (found) {
+    await payload.update({
+      collection: 'products', id: found.id, context: { seed: true }, overrideAccess: true,
+      data: {
+        solutions: solutionByGroup.get(categoryGroups[item.category]) || [],
+        sortOrder: index,
+        featured,
+      },
+    })
     created.products = (created.products || 0) + 1
     continue
   }
@@ -139,22 +195,18 @@ for (const [index, item] of products.entries()) {
       imagePath: item.cover, coverAlt: item.title, introHtml: item.introHtml, contentHtml: item.contentHtml,
       gallery: gallery(item.gallery), sourceUrl: item.sourceUrl || undefined,
       solutions: solutionByGroup.get(categoryGroups[item.category]) || [], sortOrder: index,
-      featured: index === 0 || ['42', '331', '431', '378', '373', '371', '366'].includes(item.id),
+      featured,
       reviewStatus: 'approved', _status: 'published',
     },
   })
   created.products = (created.products || 0) + 1
 }
 
-const existingCases = await payload.find({
-  collection: 'cases', limit: 500, pagination: false, overrideAccess: true, draft: true,
-})
 for (const [index, item] of cases.entries()) {
-  if (existingCases.docs.some(doc => doc.slug === item.id)) {
+  if (retainedCases.some(doc => doc.slug === item.id)) {
     created.cases = (created.cases || 0) + 1
     continue
   }
-  const solutionGroup = item.groupSlug === 'water' ? 'surface-water' : item.groupSlug
   await payload.create({
     collection: 'cases', context: { seed: true }, overrideAccess: true,
     data: {
@@ -162,18 +214,15 @@ for (const [index, item] of cases.entries()) {
       groupSlug: item.groupSlug, date: item.date, kind: 'application', location: item.group,
       imagePath: item.cover, coverAlt: item.title, contentHtml: item.contentHtml,
       gallery: item.gallery.map(image => ({ imagePath: image.src, caption: image.label || null })),
-      solutions: solutionByGroup.get(solutionGroup) || [], authorization: '厦门斯坦道官网公开案例资料',
+      solutions: solutionByGroup.get(item.groupSlug) || [], authorization: '厦门斯坦道官网公开案例资料',
       sourceUrl: item.sourceUrl || undefined, sortOrder: index, reviewStatus: 'approved', _status: 'published',
     },
   })
   created.cases = (created.cases || 0) + 1
 }
 
-const existingArticles = await payload.find({
-  collection: 'articles', limit: 500, pagination: false, overrideAccess: true, draft: true,
-})
 for (const [index, item] of articles.entries()) {
-  if (existingArticles.docs.some(doc => doc.slug === item.id)) {
+  if (retainedArticles.some(doc => doc.slug === item.id)) {
     created.articles = (created.articles || 0) + 1
     continue
   }
@@ -189,9 +238,6 @@ for (const [index, item] of articles.entries()) {
   created.articles = (created.articles || 0) + 1
 }
 
-const existingResources = await payload.find({
-  collection: 'resources', limit: 500, pagination: false, overrideAccess: true, draft: true,
-})
 for (const [index, item] of documents.entries()) {
   if (existingResources.docs.some(doc => doc.slug === item.slug)) {
     created.resources = (created.resources || 0) + 1
@@ -210,15 +256,8 @@ for (const [index, item] of documents.entries()) {
   created.resources = (created.resources || 0) + 1
 }
 
-const existingHighlights = await payload.find({
-  collection: 'home-highlights', limit: 50, pagination: false, overrideAccess: true, draft: true,
-})
 for (const [index, banner] of banners.entries()) {
   const slug = `home-banner-${index + 1}`
-  if (existingHighlights.docs.some(doc => doc.slug === slug)) {
-    created['home-highlights'] = (created['home-highlights'] || 0) + 1
-    continue
-  }
   const href = banner.href
   const product = products.find(item => `/products/${item.id}` === href)
   const categorySlug = href.startsWith('/products/category/') ? href.split('/').pop() : ''
@@ -230,7 +269,12 @@ for (const [index, banner] of banners.entries()) {
     imageAlt: banner.alt, sortOrder: index, sourceUrl: 'https://www.spaq.com.cn/',
     reviewStatus: 'approved', _status: 'published',
   }
-  await payload.create({ collection: 'home-highlights', context: { seed: true }, overrideAccess: true, data })
+  const found = retainedHighlights.find(doc => doc.slug === slug)
+  if (found) {
+    await payload.update({ collection: 'home-highlights', id: found.id, context: { seed: true }, overrideAccess: true, data })
+  } else {
+    await payload.create({ collection: 'home-highlights', context: { seed: true }, overrideAccess: true, data })
+  }
   created['home-highlights'] = (created['home-highlights'] || 0) + 1
 }
 
@@ -342,10 +386,65 @@ if (!existingLegal?.termsTitle) {
   seededPageContent.push('legal-pages')
 }
 
+// 已部署站点保存过的页面文案不会因为代码里默认值更新而自动变化。
+// 只替换仍带旧业务范围/旧栏目名的字段，避免覆盖编辑自行改过的其他内容。
+const LEGACY_PAGE_COPY = /海水养殖|养殖尾水|养殖水体|地表水|地下水|湖库|饮用水源|水环境|surface-water|groundwater|aquaculture|surface water|water quality|water-quality|water environment|drinking water|应用案例/i
+const copyValue = (value: unknown) => JSON.stringify(value ?? '')
+
+const homePatch: Record<string, unknown> = {}
+if (existingHome?.heroTitleZh) {
+  const fields = [
+    'seoDescription', 'heroDescriptionZh', 'heroDescriptionEn',
+    'capabilitiesIntroZh', 'capabilitiesIntroEn', 'milestones',
+    'casesTitleZh', 'casesTitleEn', 'aboutCopyZh', 'aboutCopyEn',
+  ] as const
+  for (const field of fields) {
+    if (LEGACY_PAGE_COPY.test(copyValue(existingHome[field]))) homePatch[field] = homePageDefaults[field]
+  }
+}
+if (Object.keys(homePatch).length) {
+  await payload.updateGlobal({
+    slug: 'home-page', overrideAccess: true, context: { seed: true },
+    data: homePatch as Parameters<typeof payload.updateGlobal>[0]['data'],
+  })
+  syncedPageCopy.push('home-page')
+}
+
+const aboutPatch: Record<string, unknown> = {}
+if (existingAbout?.profileHeadingZh) {
+  const fields = ['coreDescriptionZh', 'coreDescriptionEn', 'historyDescriptionZh', 'historyDescriptionEn', 'capabilities'] as const
+  for (const field of fields) {
+    if (LEGACY_PAGE_COPY.test(copyValue(existingAbout[field]))) aboutPatch[field] = aboutPageDefaults[field]
+  }
+}
+if (Object.keys(aboutPatch).length) {
+  await payload.updateGlobal({
+    slug: 'about-page', overrideAccess: true, context: { seed: true },
+    data: aboutPatch as Parameters<typeof payload.updateGlobal>[0]['data'],
+  })
+  syncedPageCopy.push('about-page')
+}
+
+const researchPatch: Record<string, unknown> = {}
+if (existingResearch?.directionsTitleZh) {
+  if (LEGACY_PAGE_COPY.test(copyValue(existingResearch.directions))) {
+    researchPatch.directions = researchPageDefaults.directions
+  }
+}
+if (Object.keys(researchPatch).length) {
+  await payload.updateGlobal({
+    slug: 'research-page', overrideAccess: true, context: { seed: true },
+    data: researchPatch as Parameters<typeof payload.updateGlobal>[0]['data'],
+  })
+  syncedPageCopy.push('research-page')
+}
+
 console.log(JSON.stringify({
   stamp, created,
   legacyCleanup,
+  retired,
   seededPageContent,
+  syncedPageCopy,
   siteSettings: 'updated',
   sample: { solution: created.solutions, product: created.products, case: created.cases, article: created.articles },
 }, null, 2))

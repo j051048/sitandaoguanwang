@@ -65,6 +65,6 @@ test('products require the public fields and a cover image before publication', 
     () => assertPublication({ role: 'admin', status: 'published', ...completeProduct }),
     (error: unknown) => error instanceof PublicationError && error.status === 400 && error.errors[0]?.path === 'image',
   )
-  assert.doesNotThrow(() => assertPublication({ role: 'admin', status: 'published', ...completeProduct, imagePath: '/images/efd-f-pro.webp' }))
+  assert.doesNotThrow(() => assertPublication({ role: 'admin', status: 'published', ...completeProduct, imagePath: '/spaq/media/efd-f-pro.webp' }))
   assert.deepEqual(publicationProblems({ collection: 'articles' }).map(p => p.path), ['title', 'description', 'evidence'])
 })

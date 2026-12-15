@@ -3,16 +3,11 @@ import assert from 'node:assert/strict'
 import imageLoader from '../src/lib/self-hosted-loader'
 import { cardImageURL } from '../src/lib/content-image'
 
-test('the public image manifest preserves unknown paths and keeps alpha variants bounded', () => {
-  const src = '/images/school-kitchen.webp'
-  assert.match(imageLoader({src,width:390}), /^\/images\/resized\/[a-f0-9]+\.webp$/)
-  assert.notEqual(imageLoader({src,width:390}), imageLoader({src,width:780}))
-  assert.equal(imageLoader({src,width:1920}),src)
-  for (const url of ['/api/media/file/example.webp?v=123', src+'?v=3', '/images/unknown.webp']) {
+test('the image loader serves original /spaq and upload paths without legacy variants', () => {
+  const src = '/spaq/media/example.webp'
+  for (const url of [src, '/api/media/file/example.webp?v=123', src+'?v=3', '/spaq/brand/header-logo.webp']) {
     assert.equal(imageLoader({src:url,width:480}),url)
   }
-  const cabinet = '/images/school-sample-cabinet.png'
-  assert.match(imageLoader({src:cabinet,width:828}), /resized.*webp$/)
 })
 
 test('CMS card must be smaller, preserve the outline and change cache key on replacement', () => {

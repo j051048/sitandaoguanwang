@@ -30,6 +30,12 @@ test('异常历史编号和分类不得进入通知内容和幂等键', () => {
   assert.throws(() => newInquiryNotice({ ...item, id: NaN }))
 })
 
+test('新站 SD 编号作为通知幂等键，同时兼容旧 ZHZ 编号', () => {
+  const current = { ...item, reference: 'SD-20261215-1234ABCD' }
+  assert.equal(newInquiryNotice(current).key, current.reference)
+  assert.equal(followUpNotice(current).body.items[0].reference, current.reference)
+})
+
 test('回访重试、同一时刻跨时区和跟进进度变化均保持同一幂等键，改期或换客户则不同', () => {
   const { key } = followUpNotice(item)
   assert.equal(key, followUpNotice({ ...item, status: 'new', followUpAt: new Date('2026-12-12T00:30:00Z') }).key)
@@ -38,7 +44,7 @@ test('回访重试、同一时刻跨时区和跟进进度变化均保持同一�
 })
 
 test('咨询场景可读并保留自由输入', () => {
-  assert.equal(scenarioText('central-kitchen'), '中央厨房')
+  assert.equal(scenarioText('food-safety'), '食品安全检测与监管')
   assert.equal(scenarioText('自建食堂'), '自建食堂')
   assert.equal(scenarioText('constructor'), 'constructor')
   assert.equal(scenarioText(null), '')

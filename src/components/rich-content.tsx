@@ -1,11 +1,13 @@
+import { withImageDimensions } from '@/lib/rich-content-image'
+
 /**
  * Render the trusted, pre-built HTML captured from the official public site.
  * The catalogue is static (no arbitrary user input), so the markup is rendered
- * as-is apart from an extra guard against script tags.
+ * as-is apart from script tags and intrinsic image dimensions.
  */
 export function RichContent({ html, className, lang = 'zh-CN' }: { html?: string | null; className?: string; lang?: string }) {
   if (!html || !html.trim()) return null
-  const safe = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '')
+  const safe = withImageDimensions(html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, ''))
   return <div lang={lang} className={`sd-rich${className ? ` ${className}` : ''}`} dangerouslySetInnerHTML={{ __html: safe }} />
 }
 

@@ -261,7 +261,7 @@ export function QuickSearch({ locale }: { locale: Locale }) {
 
               {results.cases.length > 0 && (
                 <div className="quick-search-group">
-                  <h2>{en ? 'Cases' : '应用案例'}</h2>
+                  <h2>{en ? 'Case studies' : '典型案例'}</h2>
                   {results.cases.map((item) => {
                     const idx = nextIndex()
                     return (

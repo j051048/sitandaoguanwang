@@ -30,7 +30,7 @@ type QueueItem = Doc & { collection: CollectionKey }
 
 const SOURCES: { key: CollectionKey; label: string; href: string }[] = [
   { key: 'products', label: '产品', href: '/admin/collections/products' },
-  { key: 'articles', label: '新闻洞察', href: '/admin/collections/articles' },
+  { key: 'articles', label: '公司新闻', href: '/admin/collections/articles' },
   { key: 'solutions', label: '解决方案', href: '/admin/collections/solutions' },
   { key: 'cases', label: '应用实践', href: '/admin/collections/cases' },
 

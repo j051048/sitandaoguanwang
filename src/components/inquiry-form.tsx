@@ -4,8 +4,6 @@ import Link from 'next/link'
 import { ArrowUpRight, CheckCircle2, LoaderCircle } from 'lucide-react'
 import { Button } from './ui/button'
 import { createInquiryRequestId, inquiryModeNeedsName, normalizeInquiryMode, type InquiryMode } from '@/lib/inquiry-modes'
-import type { Attachment } from '@/lib/school-selector/input'
-import { trackEvent } from './analytics-events'
 import { dict, localeHref, type Locale } from '@/lib/i18n'
 
 type FieldKey = 'name' | 'contact' | 'message' | 'consent' | 'intent' | 'subject' | 'scenario' | 'deviceNote'
@@ -66,7 +64,7 @@ function modeCopy(mode: InquiryMode, en: boolean): ModeCopy {
   return { title: '', intro: '', next: '' }
 }
 
-export function InquiryForm({ selector, requireReview, onSelectionChange, onSelectorSuccess, subject = '', intent = 'solution', mode = 'general', locale = 'zh', phone, email, available, sourcePage, schoolContext = false }: { selector?: Attachment; requireReview?: boolean; onSelectionChange?: () => void; onSelectorSuccess?: (complete:boolean) => void; subject?: string; intent?: string; mode?: string; locale?: Locale; phone: string; email: string; available: boolean; sourcePage?: string; schoolContext?: boolean }) {
+export function InquiryForm({ subject = '', intent = 'solution', mode = 'general', locale = 'zh', phone, email, available, sourcePage }: { subject?: string; intent?: string; mode?: string; locale?: Locale; phone: string; email: string; available: boolean; sourcePage?: string }) {
   const t = dict(locale)
   const en = locale === 'en'
   const activeMode = normalizeInquiryMode(mode)
@@ -79,8 +77,6 @@ export function InquiryForm({ selector, requireReview, onSelectionChange, onSele
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({})
   const [attempted, setAttempted] = useState(false)
   const [reference, setReference] = useState('')
-  const started = useRef(false)
-  const successTracked = useRef(false)
   const submitting = useRef(false)
   const requestId = useRef('')
   const formRef = useRef<HTMLFormElement>(null)
@@ -102,7 +98,7 @@ export function InquiryForm({ selector, requireReview, onSelectionChange, onSele
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    if (submitting.current || busy || !available || requireReview) return
+    if (submitting.current || busy || !available) return
     submitting.current = true
     setBusy(true)
     let dispatched = false
@@ -134,16 +130,11 @@ export function InquiryForm({ selector, requireReview, onSelectionChange, onSele
       setAttempted(true)
       timer = setTimeout(() => controller.abort(), 30000)
       dispatched = true
-      const response = await fetch('/api/inquiry', { signal: controller.signal, method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...parsed.data, selector }) })
+      const response = await fetch('/api/inquiry', { signal: controller.signal, method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(parsed.data) })
       const data = await response.json().catch(() => null) as { code?: string; reference?: string; error?: string; fieldErrors?: Record<string, string[]> } | null
       if (!response.ok) {
         if (response.status === 409) {
           requestId.current = ''
-          if (data?.code === 'REVIEW_SELECTION') {
-            onSelectionChange?.()
-            setError(en ? 'The recommendations changed. Review them before resubmitting.' : '建议有更新，请重新核对后再提交。')
-            return
-          }
           setError(en ? 'This enquiry was already submitted. Please click submit again to send a new enquiry.' : data?.error || '此请求已提交，请再次点击提交以发起新的需求。')
           return
         }
@@ -162,8 +153,6 @@ export function InquiryForm({ selector, requireReview, onSelectionChange, onSele
       }
       if (!data?.reference) { setError(t.formErrorGeneric); return }
       setReference(data.reference)
-      onSelectorSuccess?.(true)
-      if (schoolContext && !successTracked.current) { successTracked.current = true; trackEvent('school_inquiry_success') }
     } catch {
       setAttempted(true)
       setError(dispatched
@@ -177,7 +166,7 @@ export function InquiryForm({ selector, requireReview, onSelectionChange, onSele
   }
 
   if (!available) return <div id="inquiry-form" className="inquiry-unavailable" role="status"><h2>{en ? 'Online enquiries are temporarily unavailable' : '在线咨询暂不可用'}</h2><p>{en ? 'Please contact us directly or try again later.' : '您可通过以下方式联系我们，或稍后重试。'}</p>{phone && <a href={`tel:${phone}`}>{phone}</a>}{email && <a href={`mailto:${email}`}>{email}</a>}</div>
-  if (reference) return <div id="inquiry-form" className="form-success" role="status"><CheckCircle2 size={36} /><h2 ref={successRef} tabIndex={-1}>{t.formSuccessTitle}</h2><p>{t.formSuccessRef}<code>{reference}</code></p>{copy.next && <p>{copy.next}</p>}<p>{t.formSuccessBody}{phone ? <> {en ? 'If you need to add details, call ' : '如需补充信息，请致电 '}<a href={`tel:${phone}`}>{phone}</a>{en ? ' and quote the reference; there is no need to submit again.' : ' 并告知编号，无需重复提交。'}</> : <> {en ? 'If you need to add details, contact us through this page and quote the reference; there is no need to submit again.' : '如需补充信息，请通过本页联系方式告知编号，无需重复提交。'}</>}</p><Button variant="outline" onClick={() => { setReference(''); onSelectorSuccess?.(false); requestId.current = ''; started.current = false; successTracked.current = false }}>{t.formSuccessAgain}</Button></div>
+  if (reference) return <div id="inquiry-form" className="form-success" role="status"><CheckCircle2 size={36} /><h2 ref={successRef} tabIndex={-1}>{t.formSuccessTitle}</h2><p>{t.formSuccessRef}<code>{reference}</code></p>{copy.next && <p>{copy.next}</p>}<p>{t.formSuccessBody}{phone ? <> {en ? 'If you need to add details, call ' : '如需补充信息，请致电 '}<a href={`tel:${phone}`}>{phone}</a>{en ? ' and quote the reference; there is no need to submit again.' : ' 并告知编号，无需重复提交。'}</> : <> {en ? 'If you need to add details, contact us through this page and quote the reference; there is no need to submit again.' : '如需补充信息，请通过本页联系方式告知编号，无需重复提交。'}</>}</p><Button variant="outline" onClick={() => { setReference(''); requestId.current = '' }}>{t.formSuccessAgain}</Button></div>
 
   const field = (key: FieldKey) => {
     const message = fieldErrors[key]
@@ -189,7 +178,7 @@ export function InquiryForm({ selector, requireReview, onSelectionChange, onSele
     }
   }
 
-  return <form ref={formRef} id="inquiry-form" className="inquiry-form" method="post" noValidate onSubmit={submit} onFocusCapture={() => { if (schoolContext && !started.current) { started.current = true; trackEvent('school_inquiry_start') } }}>
+  return <form ref={formRef} id="inquiry-form" className="inquiry-form" method="post" noValidate onSubmit={submit}>
     <h2>{copy.title || t.formTitle}</h2>
     <p className="form-intro">{copy.intro || t.formIntro}</p>
     {activeMode !== 'general' && <p className="inquiry-mode-note">{en ? 'I need: ' : '本次咨询：'}<strong>{copy.title}</strong></p>}
@@ -221,11 +210,9 @@ export function InquiryForm({ selector, requireReview, onSelectionChange, onSele
       {activeMode === 'plan' && <label htmlFor="inquiry-scenario" className="wide">{en ? 'Use scenario' : '使用场景'} *
         <select id="inquiry-scenario" name="scenario" aria-label={en ? 'Use scenario *' : '使用场景 *'} aria-invalid={field('scenario').invalid} aria-describedby={field('scenario').describedBy} defaultValue="" required>
           <option value="">{en ? 'Choose a scenario' : '请选择使用场景'}</option>
-          <option value="school">{en ? 'School or preschool kitchen' : '学校或幼儿园食堂'}</option>
-          <option value="primary-secondary">{en ? 'Primary / secondary school canteen' : '中小学食堂'}</option>
-          <option value="university">{en ? 'University canteen' : '高校食堂'}</option>
-          <option value="central-kitchen">{en ? 'Central kitchen / student meal delivery' : '中央厨房 / 学生餐配送'}</option>
-          <option value="regulator">{en ? 'Education bureau / market regulator' : '教育局 / 监管部门'}</option>
+          <option value="ocean">{en ? 'Ocean and coastal monitoring' : '海洋与近岸监测'}</option>
+          <option value="food-safety">{en ? 'Food-safety testing and supervision' : '食品安全检测与监管'}</option>
+          <option value="laboratory">{en ? 'Laboratory analysis' : '实验室分析'}</option>
           <option value="other">{en ? 'Other (describe in the notes)' : '其他场景（请在补充说明里写）'}</option>
         </select>
         {field('scenario').error}
@@ -253,6 +240,6 @@ export function InquiryForm({ selector, requireReview, onSelectionChange, onSele
       <span>{t.formConsentBefore}<Link href={localeHref('/privacy', locale)} target="_blank">{t.formConsentLink}</Link>{t.formConsentAfter}</span>
     </label>
     {field('consent').error}
-    <Button type="submit" disabled={!ready || busy || requireReview} aria-busy={busy}>{busy ? <><LoaderCircle size={17} className="animate-spin" />{t.formSubmitting}</> : <>{error && attempted ? t.formRetry : t.formSubmit} <ArrowUpRight size={17} /></>}</Button>
+    <Button type="submit" disabled={!ready || busy} aria-busy={busy}>{busy ? <><LoaderCircle size={17} className="animate-spin" />{t.formSubmitting}</> : <>{error && attempted ? t.formRetry : t.formSubmit} <ArrowUpRight size={17} /></>}</Button>
   </form>
 }

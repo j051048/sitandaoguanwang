@@ -3,11 +3,12 @@ import Image from 'next/image'
 import { ArrowUpRight, Award, BadgeCheck, ShieldCheck } from 'lucide-react'
 import { getCatalog, getHomeHighlights, getSettings } from '@/lib/catalog'
 import { getHomePageContent } from '@/lib/page-content'
-import { HomeApplications, HomeHero } from '@/components/home-intro'
+import { HomeApplications, HomeFlagship, HomeHero } from '@/components/home-intro'
 import { HomeCapabilities } from '@/components/home-capabilities'
 import { ContactBand, ProductCard, SectionHeading, StoryCard } from '@/components/site'
 import { ProductTabs } from '@/components/product-tabs'
 import { pageMetadata } from '@/lib/metadata'
+import { recommendedProductOrder } from '@/lib/product-presentation'
 
 export async function generateMetadata() {
   const home = await getHomePageContent()
@@ -17,18 +18,19 @@ export async function generateMetadata() {
   }
 }
 
-const marineCategories = ['walk', 'in-situ', 'aquaculture', 'estuary']
+const marineCategories = ['walk', 'in-situ', 'estuary']
 
 export default async function Home() {
   const { products, cases } = await getCatalog()
   const [settings, homeHighlights, home] = await Promise.all([getSettings(), getHomeHighlights(), getHomePageContent()])
-  const featuredFirst = (a: typeof products[number], b: typeof products[number]) => Number(Boolean(b.featured)) - Number(Boolean(a.featured))
-  const equipment = products.filter(p => marineCategories.includes(String(p.category))).sort(featuredFirst).slice(0, 4)
-  const testing = products.filter(p => String(p.category) === 'food-safety').sort(featuredFirst).slice(0, 4)
+  const flagship = products.find(p => p.slug === '422')
+  const equipment = products.filter(p => marineCategories.includes(String(p.category))).sort(recommendedProductOrder).slice(0, 4)
+  const testing = products.filter(p => String(p.category) === 'food-safety').sort(recommendedProductOrder).slice(0, 4)
   const stories = home.featuredCaseSlugs.flatMap(slug => cases.filter(c => c.slug === slug && c.kind === 'application'))
   const phone = settings.salesPhone || settings.phone
   return <div className="home-simple">
     <HomeHero locale="zh" content={home} />
+    {flagship && <HomeFlagship product={flagship} locale="zh" />}
     <HomeApplications highlights={homeHighlights.items} locale="zh" content={home} />
     <HomeCapabilities locale="zh" content={home} />
     <section className="section light-section" aria-labelledby="products-title"><div className="container"><SectionHeading title={home.productsTitleZh} id="products-title" href="/products" linkText={home.productsLinkZh} /><ProductTabs labels={['海洋监测装备', '食品安全检测']} equipment={<div className="product-grid featured-products">{equipment.map(p => <ProductCard key={p.id} product={p} />)}</div>} platforms={<div className="product-grid featured-products">{testing.map(p => <ProductCard key={p.id} product={p} />)}</div>} /></div></section>

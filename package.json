@@ -1,5 +1,5 @@
 {
-  "name": "zhz-tech-website",
+  "name": "standards-website",
   "version": "1.0.0",
   "private": true,
   "type": "module",
@@ -24,9 +24,7 @@
     "migrate:create": "payload migrate:create",
     "verify:content": "tsx scripts/verify-content.ts",
     "verify:backend": "node scripts/verify-backend.mjs",
-    "sync:parameters": "tsx --env-file=.env.local scripts/sync-product-parameters.ts",
     "verify:release": "node scripts/verify-release.mjs",
-    "probe:monitor": "node scripts/probe-monitor.mjs",
     "backup:media": "node scripts/media-backup.mjs",
     "backup:bundle": "tsx scripts/backup-bundle.ts",
     "test:coverage": "node scripts/test-coverage.mjs"

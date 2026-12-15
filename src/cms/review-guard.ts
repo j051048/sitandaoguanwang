@@ -1,8 +1,6 @@
 import { APIError, type PayloadRequest } from 'payload'
 import { matchesReview, reviewFingerprint } from '../lib/review-version'
 import { categories } from '../lib/constants'
-import { schoolDaySteps } from '../data/school-day'
-import { selectorEnabled, selectorPath } from '../lib/school-selector/input'
 import { canPublish } from '../lib/workflow'
 
 type Row = Record<string, any>
@@ -107,12 +105,9 @@ export async function checkReferences(doc: Row, req: PayloadRequest) {
 }
 
 const staticPaths = new Set(['/', '/products', '/solutions', '/cases', '/insights', '/research', '/about', '/about/qualifications',
-  '/support', '/privacy', '/terms', '/contact', '/search', '/compare', '/solutions/school-food-safety', '/support/school-kitchen'])
+  '/support', '/privacy', '/terms', '/contact', '/search', '/compare'])
 const anchors = new Map([
   ['/contact', ['inquiry-form']],
-  ['/solutions/school-food-safety', ['workflow', 'capabilities', 'school-equipment', 'school-day', 'sample-selection',
-    'school-questions', ...schoolDaySteps.map(step => 'school-day-' + step.id)]],
-  ['/support/school-kitchen', ['testing', 'retention', 'menu', 'patrol']],
 ])
 
 // Validate known destinations locally. Never make a server request to an editor-supplied URL.
@@ -125,7 +120,7 @@ export async function checkHighlightLink(href: string, req: PayloadRequest) {
   if (url.hash && known && !known.includes(url.hash.slice(1))) {
     throw new APIError('此页面没有对应的跳转位置，请核对 # 后的名称或删除该片段。', 400, undefined, true)
   }
-  if (staticPaths.has(path) || (selectorEnabled && path === selectorPath)) return
+  if (staticPaths.has(path)) return
   if (categories.some(category => path === '/products/category/' + category.slug)) return
   const match = /^\/(products|solutions|cases|insights)\/([a-z0-9-]+)$/.exec(path)
   if (!match) throw invalid()

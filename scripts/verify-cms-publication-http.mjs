@@ -77,7 +77,7 @@ token = login.body.token
 try {
   const created = await json('/api/articles?draft=true', { method: 'POST', authenticated: true, data: {
     title, slug, description, evidence: 'Isolated HTTP fixture',
-    _status: 'draft', sections: [{ heading: 'Verification content', text: bodyMarker }],
+    _status: 'draft', contentHtml: `<p>${bodyMarker}</p>`,
   } })
   assert.equal(created.status, 201, 'Creating an incomplete draft must succeed')
   articleID = created.body.doc?.id

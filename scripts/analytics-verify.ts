@@ -25,7 +25,7 @@ async function main() {
     for (let i = 0; i < 525; i += 1) {
       const created = new Date(now - (i % 120) * 86400000)
       const mode = ['general', 'demo', 'quote', 'device', 'plan'][i % 5]
-      const source = i % 7 === 0 ? null : ['/', '/products', '/solutions/school-food-safety', '/solutions/school-food-safety/selector', '/support/school-kitchen'][i % 5]
+      const source = i % 7 === 0 ? null : ['/', '/products', '/solutions', '/solutions/338', '/support'][i % 5]
       const status = i % 9 === 0 ? 'done' : i % 4 === 0 ? 'working' : 'new'
       const outcome = i % 11 === 0 ? 'invalid' : null
       const contact = i % 3 === 0 ? 'check-shared@example.com' : `check-${i}@example.com`
@@ -80,9 +80,9 @@ async function main() {
       `SELECT count(*)::int AS n FROM inquiries WHERE created_at >= now() - interval '90 days' AND mode = 'demo'`,
     )
     checks['filterMode'] = filtered.total === Number(expectedDemo.rows[0].n)
-    const selector = await analyticsOverview(parseAnalyticsFilters({ days: '90', sourcePage: '/solutions/school-food-safety/selector' }))
+    const selector = await analyticsOverview(parseAnalyticsFilters({ days: '90', sourcePage: '/solutions/338' }))
     const expectedSelector = await client.query<{ n: string }>(
-      `SELECT count(*)::int AS n FROM inquiries WHERE created_at >= now() - interval '90 days' AND source_page = '/solutions/school-food-safety/selector'`,
+      `SELECT count(*)::int AS n FROM inquiries WHERE created_at >= now() - interval '90 days' AND source_page = '/solutions/338'`,
     )
     checks['filterSource'] = selector.total === Number(expectedSelector.rows[0].n)
     const bad = await analyticsOverview(parseAnalyticsFilters({ days: 'abc' as string, mode: 'x;DROP TABLE inquiries' }))

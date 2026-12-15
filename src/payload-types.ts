@@ -372,7 +372,7 @@ export interface Solution {
   /**
    * 官网解决方案列表按这个分组展示。
    */
-  groupSlug: 'ocean' | 'aquaculture' | 'surface-water' | 'groundwater' | 'catering' | 'food-safety';
+  groupSlug: 'ocean' | 'catering' | 'food-safety';
   subtitle?: string | null;
   audience?: string | null;
   /**
@@ -506,7 +506,7 @@ export interface Product {
    */
   lastEditedBy?: (number | null) | User;
   model?: string | null;
-  category: 'walk' | 'in-situ' | 'aquaculture' | 'estuary' | 'food-safety';
+  category: 'walk' | 'in-situ' | 'estuary' | 'food-safety';
   /**
    * 留空时按分类推断（服务与软件平台除外默认为硬件）。软件平台不展示型号与版本。
    */
@@ -660,7 +660,7 @@ export interface Case {
    * 每次保存时系统自动记录。
    */
   lastEditedBy?: (number | null) | User;
-  groupSlug: 'ocean' | 'aquaculture' | 'water' | 'catering' | 'food-safety';
+  groupSlug: 'ocean' | 'catering' | 'food-safety';
   date?: string | null;
   kind?: ('application' | 'research') | null;
   location?: string | null;

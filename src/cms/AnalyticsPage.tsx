@@ -27,7 +27,7 @@ function list(rows: { key: string; count: number }[], empty: string) {
 const RANGES = [{ days: '7', label: '近 7 天' }, { days: '30', label: '近 30 天' }, { days: '90', label: '近 90 天' }]
 const MODES = ['', 'general', 'demo', 'quote', 'device', 'plan']
 const MODE_LABELS: Record<string, string> = { '': '全部入口', general: '通用咨询', demo: '预约演示', quote: '询价', device: '设备接入', plan: '留样方案' }
-const SOURCE_PAGES = ['', '/', '/solutions/school-food-safety', '/solutions/school-food-safety/selector', '/support/school-kitchen', '/products', '/contact']
+const SOURCE_PAGES = ['', '/', '/products', '/solutions', '/cases', '/insights', '/support', '/about', '/contact']
 
 /**
  * D06：经营数据改为权限受控的数据库聚合。
@@ -91,13 +91,13 @@ export async function AnalyticsPage({
 
       <div className="zhz-analytics__grid">
         <section className="zhz-analytics__panel">
-          <h2>选型与转化</h2>
+          <h2>方案与转化</h2>
           <ul>
-            <li><span>选型页咨询</span><strong>{data.selectorPage}</strong></li>
+            <li><span>解决方案页咨询</span><strong>{data.selectorPage}</strong></li>
             <li><span>人工转为线索（排除无效）</span><strong>{data.qualified}</strong></li>
             <li><span>重复联系方式（只统计不合并）</span><strong>{data.duplicateContacts}</strong></li>
           </ul>
-          <p>选型完成率与有效咨询率需要会话归因，当前数据不足，暂不展示比例。</p>
+          <p>方案达成率与有效咨询率需要会话归因，当前数据不足，暂不展示比例。</p>
         </section>
         <section className="zhz-analytics__panel">
           <h2>咨询入口</h2>

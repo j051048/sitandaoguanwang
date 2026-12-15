@@ -27,14 +27,14 @@ export function Footer({ settings, locale }: { settings: SiteSettings; locale: L
             </div>
             <div>
               <h3>Explore</h3>
+              <Link href={href('/')}>Home</Link>
               {navigationEn.map(n => <Link key={n.href} href={href(n.href)}>{n.label}</Link>)}
+              <Link href={href('/solutions')}>Solutions</Link>
             </div>
             <div>
               <h3>Services &amp; Support</h3>
               <Link href={href('/support')}>Service &amp; Support</Link>
               <Link href={`${href('/contact')}?intent=support`}>Technical Support</Link>
-              <Link href={href('/cases')}>Case Studies</Link>
-              <Link href={href('/insights')}>Company News</Link>
               <Link href={href('/privacy')}>Privacy Policy</Link>
               <Link href={href('/terms')}>Terms &amp; Conditions</Link>
             </div>
@@ -68,11 +68,14 @@ export function Footer({ settings, locale }: { settings: SiteSettings; locale: L
           </div>
           <div>
             <h3>快捷入口</h3>
-            <Link href="/solutions">解决方案</Link>
+            <Link href="/">首页</Link>
             <Link href="/products">产品中心</Link>
-            <Link href="/cases">应用案例</Link>
-            <Link href="/insights">新闻洞察</Link>
-            <Link href="/support">专业服务与资料</Link>
+            <Link href="/solutions">解决方案</Link>
+            <Link href="/cases">典型案例</Link>
+            <Link href="/insights">公司新闻</Link>
+            <Link href="/about">关于我们</Link>
+            <Link href="/research">技术与研发</Link>
+            <Link href="/support">服务与支持</Link>
           </div>
           <div className="footer-contact">
             <h3><Link href="/contact">联系我们</Link></h3>

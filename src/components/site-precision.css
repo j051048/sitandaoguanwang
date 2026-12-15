@@ -1,4 +1,4 @@
-/* 厦门中合众科技有限公司官网 — 精密仪器冷白精工美学层
+/* 厦门斯坦道科学仪器股份有限公司官网 — 精密仪器冷白精工美学层
  * 设计理念：统一品牌令牌、光学仪器展台光影、克制机械阻尼微动效、转化体验增强
  * 严格保留既有 E2E 结构契约、800 字首页密度与 A4 打印样式
  */
@@ -434,7 +434,7 @@ textarea:focus {
   box-shadow: var(--shadow-sm);
 }
 
-/* 首页「关于中合众」质感增强 */
+/* 首页「关于斯坦道」质感增强 */
 .home-about {
   background: linear-gradient(180deg, #F4F7FB 0%, #EEF4FB 100%);
   border-top: 1px solid var(--line);

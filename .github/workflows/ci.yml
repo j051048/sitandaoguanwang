@@ -92,7 +92,6 @@ jobs:
       - name: Verify fresh and upgraded schema, CMS, browser flows, release and P1 on loopback
         env:
           SELF_HOSTED_IMAGES: '1'
-          NEXT_PUBLIC_SCHOOL_SELECTOR: '1'
           SCHEDULED_PUBLISH_ENABLED: 'true'
           ZHZ_VERIFY_BUILD: '1'
           GIT_COMMIT_SHA: ${{ github.sha }}

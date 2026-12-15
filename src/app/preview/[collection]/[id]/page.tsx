@@ -8,10 +8,10 @@ import { PreviewCanvas, type PreviewDoc } from '@/cms/PreviewCanvas'
 export const instant = false
 
 const COLLECTIONS: Record<string, string> = {
-  articles: '新闻动态',
+  articles: '公司新闻',
   products: '产品管理',
   solutions: '解决方案',
-  cases: '应用案例',
+  cases: '典型案例',
   resources: '资料下载',
 }
 

@@ -12,7 +12,7 @@ const legacySectionRedirects = [
   { source: '/index.aspx', destination: '/', permanent: true },
   { source: '/Water/list.aspx', destination: '/products/category/walk', permanent: true },
   { source: '/sea1/list.aspx', destination: '/products/category/in-situ', permanent: true },
-  { source: '/fish/list.aspx', destination: '/products/category/aquaculture', permanent: true },
+  { source: '/fish/list.aspx', destination: '/products', permanent: true },
   { source: '/waterquality/list.aspx', destination: '/products/category/estuary', permanent: true },
   { source: '/FoodSafety/list.aspx', destination: '/products/category/food-safety', permanent: true },
   { source: '/companynews/list.aspx', destination: '/insights', permanent: true },
@@ -30,7 +30,7 @@ const legacySectionRedirects = [
   { source: '/search/search.aspx', destination: '/search', permanent: true },
   { source: '/Water/info.aspx', destination: '/products/category/walk', permanent: true },
   { source: '/sea1/info.aspx', destination: '/products/category/in-situ', permanent: true },
-  { source: '/fish/info.aspx', destination: '/products/category/aquaculture', permanent: true },
+  { source: '/fish/info.aspx', destination: '/products', permanent: true },
   { source: '/waterquality/info.aspx', destination: '/products/category/estuary', permanent: true },
   { source: '/FoodSafety/info.aspx', destination: '/products/category/food-safety', permanent: true },
   { source: '/solutions/info.aspx', destination: '/solutions', permanent: true },
@@ -40,8 +40,6 @@ const legacySectionRedirects = [
 
 const caseGroupByLcid = {
   45: 'ocean',
-  63: 'aquaculture',
-  44: 'water',
   64: 'catering',
   5: 'food-safety',
 }
@@ -82,10 +80,30 @@ const legacyDetailRedirects = [
   })),
 ]
 
+// 2026-12 下架业务板块的产品/方案/案例：新站详情链接与分类入口统一跳回上级列表。
+const retiredContentRedirects = [
+  ...['331', '329', '330', '328', '327', '326', '322', '431', '296', '11'].flatMap(id => [
+    { source: `/products/${id}`, destination: '/products', permanent: true },
+    { source: `/en/products/${id}`, destination: '/en/products', permanent: true },
+  ]),
+  { source: '/products/category/aquaculture', destination: '/products', permanent: true },
+  { source: '/en/products/category/aquaculture', destination: '/en/products', permanent: true },
+  ...['345', '343', '334', '335', '339', '333', '332', '337'].flatMap(id => [
+    { source: `/solutions/${id}`, destination: '/solutions', permanent: true },
+    { source: `/en/solutions/${id}`, destination: '/en/solutions', permanent: true },
+  ]),
+  ...['393', '394', '349', '348', '284', '289', '290', '288', '283', '23', '293', '292', '291', '321', '287', '286', '285', '24', '201'].flatMap(id => [
+    { source: `/cases/${id}`, destination: '/cases', permanent: true },
+    { source: `/en/cases/${id}`, destination: '/en/cases', permanent: true },
+  ]),
+]
+
 // 基座中不再服务的旧校园专属页面：把旧地址导向新的内容入口。
 const retiredBaseRedirects = [
+  { source: '/solutions/school-food-safety', destination: '/solutions/346', permanent: true },
   { source: '/solutions/school-food-safety/selector', destination: '/solutions/346', permanent: true },
   { source: '/support/school-kitchen', destination: '/support', permanent: true },
+  { source: '/en/solutions/school-food-safety', destination: '/en/solutions/346', permanent: true },
   { source: '/en/solutions/school-food-safety/selector', destination: '/en/solutions/346', permanent: true },
   { source: '/en/support/school-kitchen', destination: '/en/support', permanent: true },
 ]
@@ -131,6 +149,7 @@ const config = {
     return [
       ...legacyCaseGroupRedirects,
       ...legacyDetailRedirects,
+      ...retiredContentRedirects,
       ...legacySectionRedirects,
       ...retiredBaseRedirects,
     ]
@@ -146,12 +165,6 @@ const config = {
           { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
           { key: 'Strict-Transport-Security', value: 'max-age=31536000; includeSubDomains; preload' },
           ...(process.env.SITE_INDEXABLE === 'true' ? [] : [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }]),
-        ],
-      },
-      {
-        source: '/images/:path*',
-        headers: [
-          { key: 'Cache-Control', value: 'public, max-age=31536000, immutable' },
         ],
       },
       {

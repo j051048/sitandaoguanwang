@@ -16,12 +16,10 @@ import { siteURL } from '@/lib/constants'
 import { sitandaoCaseGroups, sitandaoSolutionGroups } from '@/lib/sitandao'
 import type { SitandaoArticle, SitandaoCase, SitandaoSolution } from '@/lib/sitandao'
 import { RichContent, uniqueGalleryImages } from '../rich-content'
+import { CatalogTabs } from '../catalog-tabs'
 
 const groupIcons: Record<string, string> = {
   ocean: 'Activity',
-  aquaculture: 'Sprout',
-  'surface-water': 'ScanLine',
-  groundwater: 'FlaskConical',
   catering: 'UtensilsCrossed',
   'food-safety': 'ShieldCheck',
 }
@@ -55,6 +53,7 @@ export async function SolutionsPage({ locale = 'zh' }: { locale?: Locale }) {
   })
 
   return <><PageHeading locale={locale} title={t.solutionsTitle} description={t.solutionsDescription} />
+    <CatalogTabs active="solutions" locale={locale} />
     <section className="section"><div className="container">
       {slides.length > 0 && <SolutionCinemaCarousel
         slides={slides}
@@ -93,6 +92,7 @@ export async function SolutionPage({ solution: raw, locale = 'zh' }: { solution:
 
   return <><JsonLd data={solutionJsonLd(s, siteURL(), localeHref(`/solutions/${s.slug}`, locale))} /><div className="solution-simple">
     <section className="container"><Breadcrumbs locale={locale} items={[{ label: t.solutionsTitle, href: localeHref('/solutions', locale) }, { label: s.title }]} />
+      <CatalogTabs active="solutions" locale={locale} inline />
       <div className="solution-detail-hero">
         <div>
           <p className="eyebrow">{s.group}</p>
@@ -143,7 +143,7 @@ export async function StoriesPage({ type, query, locale = 'zh' }: { type: 'cases
     <section className="section"><div className="container">
       <h2 className="sr-only">{isCases ? t.caseList : t.contentList}</h2>
       <nav className="content-tabs" aria-label={t.contentTabs}>{tabs.map(([key, title]) => <Link key={key} href={`${localeHref(`/${type}`, locale)}${key ? `?${isCases ? 'group' : 'type'}=${key}` : ''}`} aria-current={(filter || '') === key ? 'page' : undefined}>{title}</Link>)}</nav>
-      <div className="results-bar"><span>{isCases ? (locale === 'en' ? `${docs.length} case studies` : `共 ${docs.length} 个案例`) : (locale === 'en' ? `${docs.length} insights` : `共 ${docs.length} 篇资讯`)}</span></div>
+      <div className="results-bar"><span>{isCases ? (locale === 'en' ? `${docs.length} case studies` : `共 ${docs.length} 个案例`) : (locale === 'en' ? `${docs.length} company news` : `共 ${docs.length} 篇公司新闻`)}</span></div>
       {docs.length ? <div className={isCases ? 'story-grid case-grid' : 'story-grid'}>{docs.map(item => <StoryCard key={item.id} doc={item} type={type} compact={false} locale={locale} />)}</div> : <Empty locale={locale} title={t.contentEmptyTitle} text={t.contentEmptyHint} />}
     </div></section></>
 }
@@ -166,7 +166,7 @@ export async function StoryPage({ doc: rawDoc, type, locale = 'zh' }: { doc: Art
   const date = isCases ? doc.date : doc.date
   const dateLabel = date ? new Date(`${date}T00:00:00.000Z`).toLocaleDateString(locale === 'en' ? 'en-GB' : 'zh-CN') : ''
   const meta = isCases
-    ? `${t.articleBy} · ${caseDoc?.group || (locale === 'en' ? 'Project' : '应用案例')}${dateLabel ? ` · ${dateLabel}` : ''}`
+    ? `${t.articleBy} · ${caseDoc?.group || (locale === 'en' ? 'Project' : '典型案例')}${dateLabel ? ` · ${dateLabel}` : ''}`
     : `${t.articleBy} · ${dateLabel}`
 
   return <><JsonLd data={articleJsonLd(doc as unknown as Article, siteURL(), localeHref(`/${type}/${doc.slug}`, locale), isCases ? t.casesTitle : t.insightsTitle)} /><section className="section" style={{ paddingTop: 0 }}><div className="container article-layout">
@@ -183,7 +183,7 @@ export async function StoryPage({ doc: rawDoc, type, locale = 'zh' }: { doc: Art
     {doc.sourceUrl && <p className="source-note">{t.sourceNotePrefix}<a href={doc.sourceUrl} target="_blank" rel="noreferrer">{t.sourceNoteLink}</a>{t.sourceNoteSuffix}</p>}
     {related.length > 0 && <><h2 className="section-subtitle">{t.relatedSolutionHeading}</h2><div className="related-links">{related.map(solution => <Link key={solution.id} href={localeHref(`/solutions/${solution.slug}`, locale)}>{solution.title}<ArrowUpRight size={17} /></Link>)}</div></>}
     {isCases && <p className="source-note case-boundary">{locale === 'en' ? 'Case studies are compiled from public project information. Specific configuration, scope and outcomes are subject to the contract and on-site acceptance.' : '案例内容依据项目公开资料整理；具体配置、交付范围与实施效果以合同及现场验收为准。'}</p>}
-    <div className="button-row" style={{ marginTop: 38 }}><Button variant="outline" asChild><Link href={listHref}>{locale === 'en' ? 'Back to list' : isCases ? '返回全部案例' : '返回全部资讯'}</Link></Button><Button asChild><Link href={`${localeHref('/contact', locale)}?subject=${encodeURIComponent(doc.title)}#inquiry-form`}>{locale === 'en' ? 'Talk to our team' : '咨询相关方案'} <ArrowUpRight size={17} /></Link></Button></div>
+    <div className="button-row" style={{ marginTop: 38 }}><Button variant="outline" asChild><Link href={listHref}>{locale === 'en' ? 'Back to list' : isCases ? '返回全部案例' : '返回全部公司新闻'}</Link></Button><Button asChild><Link href={`${localeHref('/contact', locale)}?subject=${encodeURIComponent(doc.title)}#inquiry-form`}>{locale === 'en' ? 'Talk to our team' : '咨询相关方案'} <ArrowUpRight size={17} /></Link></Button></div>
   </div></section></>
 }
 
@@ -193,7 +193,7 @@ export async function SearchPage({ query, locale = 'zh' }: { query: Query; local
   const term = value(query, 'q').trim().slice(0, 100)
   const types = locale === 'en'
     ? { product: 'Product', solution: 'Solution', case: 'Case study', article: 'Insight' }
-    : { product: '产品', solution: '解决方案', case: '应用案例', article: '新闻资讯' }
+    : { product: '产品', solution: '解决方案', case: '典型案例', article: '公司新闻' }
   const data = [
     ...products.map(item => ({ ...localizeProduct(item, locale), searchText: bilingualSearchText(item, localizeProduct(item, 'en')), type: types.product, href: localeHref(`/products/${item.slug}`, locale) })),
     ...solutions.map(item => ({ ...localizeSolution(item, locale), searchText: bilingualSearchText(item, localizeSolution(item, 'en')), type: types.solution, href: localeHref(`/solutions/${item.slug}`, locale) })),
@@ -208,8 +208,8 @@ export async function SearchPage({ query, locale = 'zh' }: { query: Query; local
     })
     : []
   const hot = locale === 'en'
-    ? ['nutrient analyzer', 'ocean buoy', 'aquaculture monitoring', 'food safety testing']
-    : ['营养盐分析仪', '海洋生态浮标', '水产养殖监测', '食品安全检测']
+    ? ['nutrient analyzer', 'ocean buoy', 'estuary monitoring', 'food safety testing']
+    : ['营养盐分析仪', '海洋生态浮标', '入海口监测', '食品安全检测']
 
   return <><PageHeading locale={locale} label="SEARCH" title={t.searchTitle} description={t.searchDescription} /><section className="section"><div className="container">
     <form action={localeHref('/search', locale)} className="search-form"><div className="search-input"><Search size={19} /><input name="q" defaultValue={term} placeholder={t.searchPlaceholder} aria-label={t.searchAria} maxLength={100} required /></div><Button type="submit">{t.searchButton} <Search size={17} /></Button></form>

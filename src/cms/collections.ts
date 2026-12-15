@@ -633,9 +633,6 @@ export const Solutions = content(
       defaultValue: 'ocean',
       options: [
         { label: '海洋监测与观测', value: 'ocean' },
-        { label: '海水养殖监测', value: 'aquaculture' },
-        { label: '地表水监测', value: 'surface-water' },
-        { label: '地下水水质安全监控', value: 'groundwater' },
         { label: '餐饮智慧管理', value: 'catering' },
         { label: '食品安全智能管理', value: 'food-safety' },
       ],
@@ -710,7 +707,6 @@ export const Products = content(
           options: [
             { label: '走航海洋生态监测仪', value: 'walk' },
             { label: '原位海洋监测装备', value: 'in-situ' },
-            { label: '海水养殖监测仪器', value: 'aquaculture' },
             { label: '入海口在线监测仪', value: 'estuary' },
             { label: '食品安全检测仪器', value: 'food-safety' },
           ],
@@ -770,7 +766,7 @@ export const Products = content(
     { name: 'introHtml', label: '产品简介正文', type: 'textarea', admin: { rows: 7, description: '产品详情页顶部的产品简介，可使用 HTML 保留原站排版。' } },
     { name: 'principle', label: '检测原理（选填）', type: 'text', admin: { placeholder: '例如：拉曼光谱法、分光光度法 + 胶体金免疫层析' } },
     namedItems('features', '产品亮点', '一条亮点', '例如：手提箱式一体化设计，适合户外应急快检'),
-    namedItems('applications', '典型应用场景', '一个场景', '例如：饮用水源地监测、近岸海域生态预警'),
+    namedItems('applications', '典型应用场景', '一个场景', '例如：入海口生态监测、近岸海域生态预警'),
     {
       name: 'parameters',
       label: '技术参数表',
@@ -814,8 +810,8 @@ export const Products = content(
 
 export const Cases = content(
   'cases',
-  '应用案例',
-  '应用案例',
+  '典型案例',
+  '典型案例',
   [
     {
       type: 'row',
@@ -828,8 +824,6 @@ export const Cases = content(
           defaultValue: 'ocean',
           options: [
             { label: '海洋生态与防灾减灾', value: 'ocean' },
-            { label: '海水养殖监测', value: 'aquaculture' },
-            { label: '水生态环境监测', value: 'water' },
             { label: '餐饮智慧管理', value: 'catering' },
             { label: '食品安全智能管理', value: 'food-safety' },
           ],
@@ -901,8 +895,8 @@ export const Cases = content(
 
 export const Articles = content(
   'articles',
-  '新闻动态',
-  '新闻动态',
+  '公司新闻',
+  '公司新闻',
   [
     { type: 'ui', name: 'publishedPreview', admin: { position: 'sidebar', components: { Field: '/cms/PublishedVersionPreview#PublishedVersionPreview' } } },
     {

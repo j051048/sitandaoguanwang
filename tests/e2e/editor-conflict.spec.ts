@@ -21,7 +21,7 @@ test('两名内勤保留本页输入，核对期间再次变更必须重新确�
   const b = await open(email)
   try {
     const result = await a.request.post('/api/products?draft=true', { headers: a.headers, data: {
-      title: '验收草稿', slug: 'qa-' + randomUUID(), category: 'rapid-testing', description: '隔离测试用产品说明', model: 'T01', _status: 'draft',
+      title: '验收草稿', slug: 'qa-' + randomUUID(), category: 'food-safety', description: '隔离测试用产品说明', model: 'T01', _status: 'draft',
     } })
     const { doc } = await result.json()
     const api = '/api/products/' + doc.id

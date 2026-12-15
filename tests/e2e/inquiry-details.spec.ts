@@ -23,12 +23,12 @@ test('设备接入和场景咨询没有补充留言时，收件箱与跟进单�
     return (await response.json()).reference as string
   }
   const device = await submit({ mode: 'device', deviceNote: equipment })
-  const plan = await submit({ mode: 'plan', scenario: 'central-kitchen' })
+  const plan = await submit({ mode: 'plan', scenario: 'food-safety' })
   const login = await page.request.post('/api/users/login', {
     data: { email: env.SEED_ADMIN_EMAIL, password: env.SEED_ADMIN_PASSWORD },
   })
   expect(login.ok()).toBeTruthy()
-  for (const [ref, text] of [[device, equipment], [plan, '中央厨房']]) {
+  for (const [ref, text] of [[device, equipment], [plan, '食品安全检测与监管']]) {
     await page.goto('/admin/inquiries', { waitUntil: 'domcontentloaded' })
     const search = page.getByPlaceholder('搜索编号、姓名、单位或需求').filter({ visible: true })
     await expect(search).toHaveCount(1)

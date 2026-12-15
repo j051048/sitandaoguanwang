@@ -1,11 +1,12 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import { ArrowRight, ArrowUpRight } from 'lucide-react'
-import { imageOf } from '@/lib/catalog'
+import { ArrowRight, ArrowUpRight, Download, FileText } from 'lucide-react'
+import { imageOf, productCardImageOf } from '@/lib/catalog'
 import { industryMeta, industryMetaEn, industrySlugs } from '@/lib/constants'
 import { localeHref, type Locale } from '@/lib/i18n'
 import { homePageDefaults, type HomePageContent } from '@/content/page-content'
 import type { HomeHighlight, Product, Solution } from '@/payload-types'
+import { targetDocuments } from '@/lib/sitandao'
 import { Button } from './ui/button'
 import { ApplicationCarousel } from './application-carousel'
 import { SolutionIcon } from './site'
@@ -61,6 +62,65 @@ export function HomeHero({ locale, content = homePageDefaults }: { locale: Local
           </span>
           <ArrowUpRight size={16} aria-hidden="true" />
         </Link>
+      </div>
+    </section>
+  )
+}
+
+export function HomeFlagship({ product, locale }: { product: Product; locale: Locale }) {
+  const en = locale === 'en'
+  const document = targetDocuments.find(item => item.slug === 'isea-nutrient-analyzer')
+  const points = en
+    ? ['5 nutrient parameters in one run', 'Underway and laboratory use', 'Automatic filtration and QC']
+    : ['5 项营养盐参数同步检测', '走航与实验室双场景', '自动过滤与质控']
+  return (
+    <section className="section home-flagship" aria-labelledby="home-flagship-title">
+      <div className="container">
+        <div className="home-flagship__card">
+          <div className="home-flagship__copy">
+            <p className="home-flagship__eyebrow">
+              <span className="home-flagship__badge">{en ? 'FLAGSHIP PRODUCT' : '重点产品'}</span>
+              <span className="home-flagship__model">iSEA · STD 900</span>
+            </p>
+            <h2 id="home-flagship-title"><span lang={en ? 'zh-CN' : undefined}>{product.title}</span></h2>
+            <p className="home-flagship__lead">
+              {en
+                ? 'iSEA STD 900 measures five seawater nutrient parameters simultaneously for research vessels, coastal and estuary underway monitoring, and laboratory analysis.'
+                : product.description}
+            </p>
+            <ul className="home-flagship__points">
+              {points.map(point => <li key={point}>{point}</li>)}
+            </ul>
+            <div className="home-flagship__actions">
+              <Button asChild>
+                <Link href={localeHref(`/products/${product.slug}`, locale)}>
+                  {en ? 'View product details' : '查看产品详情'} <ArrowRight size={17} />
+                </Link>
+              </Button>
+              {document && (
+                <Button variant="outline" asChild>
+                  <a href={document.file} download>
+                    {en ? 'Download brochure' : '下载产品资料'} <Download size={17} />
+                  </a>
+                </Button>
+              )}
+            </div>
+            {document && (
+              <p className="home-flagship__meta">
+                <FileText size={14} aria-hidden="true" />
+                <span>{en ? `Product brochure · ${document.fileLabel} · DOCX` : `产品资料 · ${document.fileLabel} · DOCX`}</span>
+              </p>
+            )}
+          </div>
+          <figure className="home-flagship__media">
+            <Image
+              src={productCardImageOf(product)}
+              alt={product.title}
+              fill
+              sizes="(max-width: 900px) 100vw, 46vw"
+            />
+          </figure>
+        </div>
       </div>
     </section>
   )

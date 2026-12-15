@@ -24,7 +24,7 @@ test('device entry lets the customer skip the name but requires the existing-equ
 })
 
 test('plan entry requires a scenario and accepts an optional name', () => {
-  assert.equal(inquirySchema.safeParse({ ...base, mode: 'plan', scenario: 'primary-secondary' }).success, true)
+  assert.equal(inquirySchema.safeParse({ ...base, mode: 'plan', scenario: 'food-safety' }).success, true)
   assert.equal(inquirySchema.safeParse({ ...base, mode: 'plan', name: '林工' }).success, false)
 })
 
@@ -36,10 +36,10 @@ test('unknown modes fall back to general instead of rejecting the request', () =
 })
 
 test('summary is a short system note that never copies the customer message', () => {
-  const summary = inquirySummary({ mode: 'device', subject: '留样柜', scenario: 'central-kitchen', deviceNote: '已有冷藏柜' })
+  const summary = inquirySummary({ mode: 'device', subject: '留样柜', scenario: 'food-safety', deviceNote: '已有冷藏柜' })
   assert.ok(summary.length <= 500)
   assert.match(summary, /已有设备接入/)
   assert.match(summary, /留样柜/)
-  assert.match(summary, /中央厨房/)
+  assert.match(summary, /食品安全检测与监管/)
   assert.doesNotMatch(summary, /13800138000/)
 })

@@ -94,13 +94,14 @@ try {
     assert.deepEqual([result.thisMonth,result.today,result.total],[counts.month,counts.today,Math.min(days,13)])
     console.log('PASS D06', days, result.total, result.thisMonth, result.today)
   }
-  const product = { title:'验收软件', slug:key, category:'digital-platforms', productKind:'software', model:'',
-    description:'用于测试软件平台无型号发布与审核流程', imagePath:'/images/efd-f-pro.webp', evidence:'隔离验收资料', _status:'published' }
+  const product = { title:'验收软件', slug:key, category:'in-situ', productKind:'software', model:'',
+    description:'用于测试软件平台无型号发布与审核流程', imagePath:'/spaq/media/859ab7684cc205.webp', evidence:'隔离验收资料', _status:'published' }
   async function create(data: object) {
     const options = post(data)
     return fetch(base+'/api/products', { ...options, headers:{ ...options.headers, ...headers } })
   }
-  assert.equal((await create({ ...product, productKind:'hardware', category:'rapid-testing' })).status,400)
+  // Products may publish without a registered model on both hardware and software records.
+  assert.equal((await create({ ...product, slug:key+'hw', productKind:'hardware', category:'food-safety' })).status,201)
   const published = await create(product)
   assert.equal(published.status,201)
   const live = (await published.json()).doc
@@ -124,10 +125,9 @@ try {
     assert((await tick.json()).published.some((row:{id:number})=>row.id===live.id))
     console.log('PASS D02 software review and scheduled publishing')
   }
-  console.log('PASS D02 blank model blocked on hardware, allowed on software')
+  console.log('PASS D02 blank model allowed on hardware and software')
 } finally {
   await closeAnalyticsPool()
   db.release()
   await pool.end()
 }
-
