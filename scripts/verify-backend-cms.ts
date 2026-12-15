@@ -71,9 +71,9 @@ try {
       title: `Verification ${collection}`,
       slug: `verification-${collection}`,
       description: 'Disposable verification content', evidence: 'Isolated acceptance fixture',
-      ...(collection === 'products' ? { model: 'VERIFY', category: 'laboratory' as const, imagePath: '/images/efd-f-pro.webp' } : {}),
+      ...(collection === 'products' ? { model: 'VERIFY', category: 'walk' as const, imagePath: '/images/efd-f-pro.webp' } : {}),
       ...(collection === 'cases' ? { authorization: 'Internal verification only' } : {}),
-      ...(collection === 'articles' ? { category: 'technology' as const, publishedDate: '2026-10-15T00:00:00.000Z' } : {}),
+      ...(collection === 'articles' ? { category: 'company' as const, publishedDate: '2026-10-15T00:00:00.000Z' } : {}),
     }
     const draft = await cms.create({ collection, user: secondAdmin, overrideAccess: false, data: { ...data, _status: 'draft' } })
     const publicContent = () => cms.find({ collection, overrideAccess: false, where: { slug: { equals: draft.slug } } })

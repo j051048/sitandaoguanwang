@@ -16,6 +16,7 @@ import * as productKind from './20261213_150000_product_kind'
 import * as seoAndParameterEn from './20261213_160000_seo_and_parameter_en'
 import * as inquiryIndexes from './20261213_130000_inquiry_indexes'
 import * as analyticsIndexes from './20261213_170000_analytics_indexes'
+import * as standardsCmsContent from './20261215_110942_standards_cms_content'
 export const migrations = [
   {
     up: migration_20260928_010046_initial.up,
@@ -59,4 +60,5 @@ export const migrations = [
   { up: inquiryIndexes.up, down: inquiryIndexes.down, name: '20261213_130000_inquiry_indexes' },
   { up: analyticsIndexes.up, down: analyticsIndexes.down, name: '20261213_170000_analytics_indexes' },
   { up: coverAlt.up, down: coverAlt.down, name: '20261213_180000_cover_alt' },
+  { up: standardsCmsContent.up, down: standardsCmsContent.down, name: '20261215_110942_standards_cms_content' },
 ]

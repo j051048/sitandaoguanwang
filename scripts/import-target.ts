@@ -56,6 +56,22 @@ const gallery = (images: TargetImage[]) => images.map(image => ({ imagePath: ima
 const stamp = '2026-12-15T00:00:00.000Z'
 const evidence = '根据厦门斯坦道科学仪器股份有限公司官网公开资料整理。'
 const payload = await getPayload({ config })
+const existingUsers = await payload.find({ collection: 'users', limit: 1, overrideAccess: true })
+if (!existingUsers.totalDocs) {
+  if (!process.env.SEED_ADMIN_EMAIL || !process.env.SEED_ADMIN_PASSWORD || process.env.SEED_ADMIN_PASSWORD.length < 14) {
+    throw new Error('Set SEED_ADMIN_EMAIL and SEED_ADMIN_PASSWORD (14+ characters).')
+  }
+  await payload.create({
+    collection: 'users',
+    overrideAccess: true,
+    data: {
+      name: '网站管理员',
+      email: process.env.SEED_ADMIN_EMAIL,
+      password: process.env.SEED_ADMIN_PASSWORD,
+      role: 'admin',
+    },
+  })
+}
 const solutionByGroup = new Map<string, number[]>()
 const created: Record<string, number> = {}
 
