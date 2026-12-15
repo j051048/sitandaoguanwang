@@ -1,5 +1,7 @@
 import { getPayload } from 'payload'
+import { Client } from 'pg'
 import config from '../src/payload.config'
+import { cleanupLegacyContent } from './content-migration'
 import productsData from '../src/data/spaq/products.json'
 import solutionsData from '../src/data/spaq/solutions.json'
 import casesData from '../src/data/spaq/cases.json'
@@ -55,7 +57,21 @@ function splitPrice(title: string) {
 const gallery = (images: TargetImage[]) => images.map(image => ({ imagePath: image.src, label: image.label || null }))
 const stamp = '2026-12-15T00:00:00.000Z'
 const evidence = '根据厦门斯坦道科学仪器股份有限公司官网公开资料整理。'
+if (!process.env.DATABASE_URL) throw new Error('DATABASE_URL is required for the content import.')
+
 const payload = await getPayload({ config })
+
+// 旧站/旧 CMS 遗留文档必须在导入前清理，否则它们会继续被 Payload 读出来。
+// 迁移时间之前的文档视为旧站内容；迁移后新建/自动导入的文档不受影响。
+const cleanupClient = new Client({ connectionString: process.env.DATABASE_URL })
+await cleanupClient.connect()
+let legacyCleanup: Record<string, number>
+try {
+  legacyCleanup = await cleanupLegacyContent(cleanupClient)
+} finally {
+  await cleanupClient.end()
+}
+
 const existingUsers = await payload.find({ collection: 'users', limit: 1, overrideAccess: true })
 if (!existingUsers.totalDocs) {
   if (!process.env.SEED_ADMIN_EMAIL || !process.env.SEED_ADMIN_PASSWORD || process.env.SEED_ADMIN_PASSWORD.length < 14) {
@@ -328,6 +344,7 @@ if (!existingLegal?.termsTitle) {
 
 console.log(JSON.stringify({
   stamp, created,
+  legacyCleanup,
   seededPageContent,
   siteSettings: 'updated',
   sample: { solution: created.solutions, product: created.products, case: created.cases, article: created.articles },
