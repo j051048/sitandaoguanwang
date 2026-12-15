@@ -18,20 +18,22 @@ export default function CasesPage() {
       <div className="spq-page-content">
         <div className="spq-container">
           <h1 className="spq-sr-only">典型案例</h1>
-          <Suspense fallback={<p className="spq-empty">正在加载案例…</p>}>
-            <CaseBrowser
-              groups={spaqCaseGroups}
-              items={spaqCases.map(item => ({
-                id: item.id,
-                title: item.title,
-                group: item.group,
-                groupSlug: item.groupSlug,
-                date: item.date,
-                summary: item.summary,
-                coverThumb: item.coverThumb,
-              }))}
-            />
-          </Suspense>
+          <div className="spq-suspense-slot">
+            <Suspense fallback={<p className="spq-empty">正在加载案例…</p>}>
+              <CaseBrowser
+                groups={spaqCaseGroups}
+                items={spaqCases.map(item => ({
+                  id: item.id,
+                  title: item.title,
+                  group: item.group,
+                  groupSlug: item.groupSlug,
+                  date: item.date,
+                  summary: item.summary,
+                  coverThumb: item.coverThumb,
+                }))}
+              />
+            </Suspense>
+          </div>
         </div>
       </div>
     </>

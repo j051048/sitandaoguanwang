@@ -45,13 +45,13 @@ const query = new URLSearchParams({ 'where[slug][equals]': slug, depth: '0' })
 const articlesPath = `/api/articles?${query}`
 let token
 let articleID
-async function request(path, { method = 'GET', data, authenticated = false } = {}) {
+async function request(path, { method = 'GET', data, authenticated = false, redirect = 'error' } = {}) {
   const headers = { ...(data === undefined ? {} : { 'Content-Type': 'application/json' }) }
   if (authenticated) {
     assert.ok(token, 'Authentication is required for this verification mutation')
     headers.Authorization = `JWT ${token}`
   }
-  return fetch(`${origin}${path}`, { method, headers, body: data === undefined ? undefined : JSON.stringify(data), redirect: 'error', signal: AbortSignal.timeout(30_000) })
+  return fetch(`${origin}${path}`, { method, headers, body: data === undefined ? undefined : JSON.stringify(data), redirect, signal: AbortSignal.timeout(30_000) })
 }
 async function json(path, options) {
   const response = await request(path, options)
@@ -65,8 +65,8 @@ async function publicArticles() {
   return response.body
 }
 async function page(path) {
-  const response = await request(path)
-  return { status: response.status, html: await response.text() }
+  const response = await request(path, { redirect: 'follow' })
+  return { status: response.status, html: await response.text(), finalPath: new URL(response.url).pathname }
 }
 
 const login = await json('/api/users/login', { method: 'POST', data: { email: env.SEED_ADMIN_EMAIL, password: env.SEED_ADMIN_PASSWORD } })
@@ -86,10 +86,10 @@ try {
   assert.equal(created.body.doc.category, 'company', 'New articles should default to the company category')
   assert.ok(Number.isFinite(Date.parse(created.body.doc.publishedDate)), 'New articles should have a valid default date')
   assert.equal((await publicArticles()).totalDocs, 0)
-  const draftPage = await page(articlePath)
-  assert.ok(!draftPage.html.includes(bodyMarker), 'Draft article body must not be visible on the website')
-  // Warm the list before publishing to exercise cache invalidation through the real REST hook.
-  assert.equal((await page('/insights')).status, 200)
+  // The rebranded public site is static JSON and intentionally does not render CMS articles.
+  const newsDuringDraft = await page('/news')
+  assert.equal(newsDuringDraft.status, 200)
+  assert.ok(!newsDuringDraft.html.includes(bodyMarker), 'Draft article body must not be visible on the static website')
 
   const invalidImage = await json(`/api/articles/${articleID}`, { method: 'PATCH', authenticated: true, data: { _status: 'published', imagePath: 'test.jpg' } })
   assert.equal(invalidImage.status, 400, 'Malformed imported image paths must be rejected before publication')
@@ -104,23 +104,22 @@ try {
   const visible = await publicArticles()
   assert.equal(visible.totalDocs, 1)
   assert.equal(visible.docs[0]?.id, articleID)
-  const publishedList = await page('/insights')
-  assert.equal(publishedList.status, 200)
-  assert.ok(publishedList.html.includes(articlePath), 'Published article must immediately appear in the website list')
-  const publishedPage = await page(articlePath)
-  assert.equal(publishedPage.status, 200)
-  assert.ok(publishedPage.html.includes(`<h1>${title}</h1>`), 'Published article detail must show its title')
-  assert.ok(publishedPage.html.includes(bodyMarker), 'Published article detail must show its content')
-  console.log('PASS REST publication immediately reaches anonymous API, website list and article detail')
+  const newsAfterPublish = await page('/news')
+  assert.equal(newsAfterPublish.status, 200)
+  assert.ok(!newsAfterPublish.html.includes(bodyMarker), 'Static news page must stay decoupled from CMS articles')
+  const retiredArticle = await page(articlePath)
+  assert.equal(retiredArticle.status, 200)
+  assert.equal(retiredArticle.finalPath, '/news', 'Retired article route must redirect to the static news list')
+  assert.ok(!retiredArticle.html.includes(bodyMarker), 'Retired article route must not show CMS article content')
+  console.log('PASS REST publication reaches the anonymous API while the static website stays independent')
 
   const withdrawn = await json(`/api/articles/${articleID}`, { method: 'PATCH', authenticated: true, data: { _status: 'draft' } })
   assert.equal(withdrawn.status, 200, 'Withdrawing the article must succeed')
   assert.equal(withdrawn.body.doc?._status, 'draft')
   assert.equal((await publicArticles()).totalDocs, 0)
-  assert.ok(!(await page('/insights')).html.includes(articlePath), 'Withdrawn article must immediately disappear from the website list')
-  // Next.js may return a streamed not-found page with status 200; content absence is decisive.
-  assert.ok(!(await page(articlePath)).html.includes(bodyMarker), 'Withdrawn article content must disappear from its detail page')
-  console.log('PASS REST withdrawal immediately removes anonymous API and website content')
+  assert.ok(!(await page('/news')).html.includes(bodyMarker), 'Withdrawn article content must not reach the static website')
+  assert.ok(!(await page(articlePath)).html.includes(bodyMarker), 'Withdrawn article content must not reappear through the retired route')
+  console.log('PASS REST withdrawal removes anonymous API content and the static website stays clean')
 } finally {
   // The unique slug also lets us clean up if a create response was interrupted before its ID was read.
   const remaining = await json(articlesPath, { authenticated: true })

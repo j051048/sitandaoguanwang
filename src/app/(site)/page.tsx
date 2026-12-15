@@ -74,6 +74,7 @@ export default function HomePage() {
 
   return (
     <>
+      <h1 className="spq-sr-only">厦门斯坦道科学仪器股份有限公司</h1>
       <HomeHero banners={spaqHomeBanners} />
 
       <section className="spq-home-section spq-home-products" aria-labelledby="home-products-title">

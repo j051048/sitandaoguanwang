@@ -26,31 +26,40 @@ const save = async data => {
   const result = await fetch(`${origin}/api/globals/site-settings`, { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `JWT ${token}` }, body: JSON.stringify(data) })
   assert.equal(result.status, 200, 'Authenticated settings update must succeed')
 }
-async function check(path, expectedPhone, expectedEmail, html = true) {
-  const result = await fetch(`${origin}${path}`)
-  assert.equal(result.status, 200, path)
-  const body = await result.text()
-  const footer = html ? body.match(/<footer\b[^>]*>([\s\S]*?)<\/footer>/)?.[1] : body
-  assert.ok(footer, `${path} should contain expected public content`)
-  assert.ok(footer.includes(expectedPhone), `${path} must immediately use the updated phone`)
-  assert.ok(footer.includes(expectedEmail), `${path} must immediately use the updated email`)
-  if (html && expectedPhone === phone) {
-    assert.ok(!body.includes(`href="tel:${saved.phone}"`), `${path} must not retain an old phone link`)
-    assert.ok(!body.includes(`href="mailto:${saved.email}"`), `${path} must not retain an old email link`)
+async function readSettings() {
+  const result = await fetch(`${origin}/api/globals/site-settings`)
+  assert.equal(result.status, 200, 'Settings must remain readable through the CMS API')
+  return result.json()
+}
+async function checkStaticPublicSite() {
+  // The rebranded public site is intentionally data-driven from src/data/spaq
+  // and must not read or cache the legacy CMS site-settings global.
+  for (const path of ['/', '/contact', '/products/422']) {
+    const result = await fetch(`${origin}${path}`)
+    assert.equal(result.status, 200, path)
+    const body = await result.text()
+    const footer = body.match(/<footer\b[^>]*>([\s\S]*?)<\/footer>/)?.[1]
+    assert.ok(footer, `${path} should contain the static public footer`)
+    assert.ok(footer.includes('厦门斯坦道科学仪器股份有限公司'), `${path} must render the static company name`)
+    assert.ok(footer.includes('400-855-8955'), `${path} must render the static hotline`)
+    assert.ok(footer.includes('18655409318'), `${path} must render the static sales phone`)
+    assert.ok(!footer.includes(phone), `${path} must not pick up the temporary CMS phone`)
+    assert.ok(!footer.includes(email), `${path} must not pick up the temporary CMS email`)
   }
 }
 try {
-  // Warm all caches before changing settings, so the check exercises invalidation.
-  for (const route of ['/', '/contact', '/en/contact', '/products/efd-f1560', '/en/products/efd-f1560']) await fetch(`${origin}${route}`).then(response => response.text())
+  await checkStaticPublicSite()
   await save({ ...saved, phone, email })
-  await Promise.all([
-    check('/', phone, email), check('/contact', phone, email), check('/en/contact', phone, email),
-    check('/products/efd-f1560', phone, email), check('/en/products/efd-f1560', phone, email),
-  ])
-  console.log('PASS authenticated site settings immediately update cached Chinese/English contact, product pages and footer')
+  const persisted = await readSettings()
+  assert.equal(persisted.phone, phone, 'Updated phone must be persisted in the CMS')
+  assert.equal(persisted.email, email, 'Updated email must be persisted in the CMS')
+  await checkStaticPublicSite()
+  console.log('PASS authenticated site settings persist in CMS API while the static public footer stays independent')
 } finally {
   await save(saved)
-  await check('/contact', saved.phone, saved.email)
-  await check('/products/efd-f1560', saved.phone, saved.email)
-  console.log('PASS original site settings restored and publicly verified')
+  const restored = await readSettings()
+  assert.equal(restored.phone, saved.phone, 'Original phone must be restored')
+  assert.equal(restored.email, saved.email, 'Original email must be restored')
+  await checkStaticPublicSite()
+  console.log('PASS original site settings restored and static public footer verified')
 }

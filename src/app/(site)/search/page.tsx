@@ -17,9 +17,11 @@ export default function SearchPage() {
       <div className="spq-page-content">
         <div className="spq-container">
           <h1 className="spq-sr-only">站内搜索</h1>
-          <Suspense fallback={<p className="spq-empty">正在加载搜索…</p>}>
-            <SearchClient />
-          </Suspense>
+          <div className="spq-suspense-slot">
+            <Suspense fallback={<p className="spq-empty">正在加载搜索…</p>}>
+              <SearchClient />
+            </Suspense>
+          </div>
         </div>
       </div>
     </>

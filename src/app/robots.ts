@@ -18,7 +18,7 @@ export default function robots(): MetadataRoute.Robots {
   const sitemap = `${site}/sitemap.xml`
   if (process.env.SITE_INDEXABLE !== 'true') return { rules: { userAgent: '*', disallow: '/' }, sitemap }
   const rules: MetadataRoute.Robots['rules'] = [{ userAgent: '*', allow: '/', disallow: excluded }]
-  if (site === 'https://zhz.flydao.top') {
+  if (site === 'https://zhz.flydao.top' || site === 'https://www.spaq.com.cn') {
     rules[0].other = { 'Content-Signal': 'search=yes,ai-input=yes,ai-train=no,use=reference' }
     rules.push({
       userAgent: ['Baiduspider', 'Bytespider', 'KimiBot'],

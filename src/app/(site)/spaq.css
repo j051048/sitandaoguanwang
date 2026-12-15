@@ -1204,6 +1204,10 @@ p {
   padding: 42px 0 76px;
 }
 
+.spq-suspense-slot {
+  min-height: calc(100vh - 280px);
+}
+
 .spq-list-tabs {
   display: flex;
   margin-bottom: 34px;
