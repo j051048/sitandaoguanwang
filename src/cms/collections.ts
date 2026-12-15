@@ -1,4 +1,3 @@
-import { isSoftwareProduct } from '@/lib/product-kind'
 import { randomUUID } from 'node:crypto'
 import type { CollectionConfig, Field } from 'payload'
 import { APIError, ValidationError } from 'payload'
@@ -14,7 +13,6 @@ import { validateImportedImagePath } from '@/lib/content-image'
 import { IMAGE_MIME_TYPES, MEDIA_ADVICE, imagePixelProblems, inspectUploadImage, mediaSizeProblem, normalizeUploadImage } from '@/lib/media-guidance'
 import { stashOriginal, storeOriginal, takeOriginal } from '@/lib/media-originals'
 import { assertMediaDeletable } from '@/lib/media-references'
-import { schoolInstrument } from '@/lib/school-instrument'
 import { sql } from '@payloadcms/db-postgres'
 import { mergeParameterTranslations, translationValue } from '@/lib/english-merge'
 import { guardReview, checkReferences, checkHighlightLink } from './review-guard'
@@ -36,6 +34,35 @@ const namedItems = (name: string, label: string, singular: string, placeholder: 
     description: `点开某一条即可修改，点下方按钮可新增${singular}。`,
   },
   fields: [{ name: 'text', label: '内容', type: 'text', required: true, admin: { placeholder } }],
+})
+
+const mediaGallery = (name: string, label: string, singular: string): Field => ({
+  name,
+  label,
+  type: 'array',
+  labels: { singular, plural: label },
+  admin: {
+    initCollapsed: true,
+    components: { RowLabel: '/cms/ArrayRowLabels#MediaItemRowLabel' },
+    description: '按顺序展示在详情页。新增图片请点「上传图片」；历史图片路径由系统沿用，平时不用改。',
+  },
+  fields: [
+    {
+      name: 'image',
+      label: '上传图片',
+      type: 'upload',
+      relationTo: 'media',
+      filterOptions: { mimeType: { in: ['image/jpeg', 'image/png', 'image/webp'] } },
+    },
+    {
+      name: 'imagePath',
+      label: '历史图片路径（系统沿用）',
+      type: 'text',
+      validate: validateImportedImagePath,
+      admin: { description: '新图请直接上传，这里不用手动填写。' },
+    },
+    { name: 'label', label: '图片说明（选填）', type: 'text' },
+  ],
 })
 
 const OUTCOME_CN: Record<string, string> = {
@@ -355,11 +382,6 @@ function content(
             throw new APIError('请填写以单个 / 开头的站内路径。', 400, undefined, true)
           }
           if (slide.linkType === 'custom') await checkHighlightLink(slide.customHref, req)
-          if (slide.linkType === 'school' && slide.product) {
-            const id = typeof slide.product === 'object' ? slide.product.id : slide.product
-            const model = await req.payload.findByID({ collection: 'products', id, depth: 0, draft: false, disableErrors: true, req })
-            if (!model || model._status !== 'published' || !schoolInstrument(model)) throw new APIError('请选择已发布、适用于学校食堂的快检机型，或清空关联产品以自动推荐。', 400, undefined, true)
-          }
           if (slide.linkType === 'product' || slide.linkType === 'solution') {
             const link = slide[slide.linkType]
             const id = typeof link === 'object' ? link?.id : link
@@ -604,6 +626,22 @@ export const Solutions = content(
   '解决方案',
   [
     {
+      name: 'groupSlug',
+      label: '所属方案分组',
+      type: 'select',
+      required: true,
+      defaultValue: 'ocean',
+      options: [
+        { label: '海洋监测与观测', value: 'ocean' },
+        { label: '海水养殖监测', value: 'aquaculture' },
+        { label: '地表水监测', value: 'surface-water' },
+        { label: '地下水水质安全监控', value: 'groundwater' },
+        { label: '餐饮智慧管理', value: 'catering' },
+        { label: '食品安全智能管理', value: 'food-safety' },
+      ],
+      admin: { description: '官网解决方案列表按这个分组展示。' },
+    },
+    {
       type: 'row',
       fields: [
         { name: 'subtitle', label: '副标题 / 定位一句话', type: 'text', admin: { width: '50%', placeholder: '例如：面向基层执法的全流程快检与留痕方案' } },
@@ -625,6 +663,13 @@ export const Solutions = content(
       },
       fields: blockFields,
     },
+    {
+      name: 'contentHtml',
+      label: '方案正文（官网原站排版）',
+      type: 'textarea',
+      admin: { rows: 16, description: '保留原站段落、图片与表格排版；保存并发布后显示在方案详情页。' },
+    },
+    mediaGallery('gallery', '方案图集（选填）', '一张方案图片'),
   ],
   ['title', 'sortOrder', '_status', 'updatedAt'],
   {
@@ -654,12 +699,7 @@ export const Products = content(
           name: 'model',
           label: '产品型号',
           type: 'text',
-          admin: { width: '34%', placeholder: '例如：FD-F-Pro（软件平台可留空）' },
-          validate: (value: unknown, { siblingData }: { siblingData?: { productKind?: string | null; category?: string | null } }) => {
-            const software = isSoftwareProduct({ slug: '', ...siblingData })
-            if (software) return true
-            return typeof value === 'string' && value.trim() ? true : '硬件产品必须填写型号；软件平台可以留空。'
-          },
+          admin: { width: '34%', placeholder: '例如：FD-F-Pro（没有正式型号可留空）' },
         },
         {
           name: 'category',
@@ -668,17 +708,18 @@ export const Products = content(
           required: true,
           admin: { width: '38%' },
           options: [
-            { label: '数字监管平台', value: 'digital-platforms' }, { label: '快速检测设备', value: 'rapid-testing' },
-            { label: '在线分析设备', value: 'online-analysis' }, { label: '光谱与质谱设备', value: 'spectroscopy' },
-            { label: '实验室分析仪器', value: 'laboratory' }, { label: '执法取证装备', value: 'forensics' },
-            { label: '校园食安设备', value: 'smart-terminals' }, { label: '试剂与耗材', value: 'consumables' },
+            { label: '走航海洋生态监测仪', value: 'walk' },
+            { label: '原位海洋监测装备', value: 'in-situ' },
+            { label: '海水养殖监测仪器', value: 'aquaculture' },
+            { label: '入海口在线监测仪', value: 'estuary' },
+            { label: '食品安全检测仪器', value: 'food-safety' },
           ],
         },
         {
           name: 'productKind',
           label: '产品类型',
           type: 'select',
-          admin: { width: '28%', description: '留空时按分类推断：数字监管平台=软件，其它=硬件。软件平台不展示型号与版本。' },
+          admin: { width: '28%', description: '留空时按分类推断（服务与软件平台除外默认为硬件）。软件平台不展示型号与版本。' },
           options: [{ label: '硬件设备', value: 'hardware' }, { label: '软件平台', value: 'software' }, { label: '服务', value: 'service' }],
         },
         {
@@ -703,10 +744,33 @@ export const Products = content(
         },
       ],
     },
+    {
+      type: 'row',
+      fields: [
+        { name: 'price', label: '价格说明（选填）', type: 'text', admin: { width: '34%', placeholder: '例如：￥59800元/套' } },
+        {
+          name: 'subcategory',
+          label: '食品安全仪器所属系列',
+          type: 'select',
+          admin: {
+            width: '66%',
+            condition: (_, siblingData) => siblingData?.category === 'food-safety',
+            description: '仅在「食品安全检测仪器」分类下填写，用于列表筛选。',
+          },
+          options: [
+            { label: '行业专业定制系列', value: '行业专业定制系列' },
+            { label: '油类质量监测系列', value: '油类质量监测系列' },
+            { label: '粮食质量检测系列', value: '粮食质量检测系列' },
+            { label: '农产品/水产品质量安全', value: '农产品/水产品质量安全' },
+          ],
+        },
+      ],
+    },
     { name: 'solutions', label: '适用的行业方案', type: 'relationship', relationTo: 'solutions', hasMany: true, admin: { description: '勾选该产品对应的行业方案后，客户按行业筛选时就能找到它。' } },
+    { name: 'introHtml', label: '产品简介正文', type: 'textarea', admin: { rows: 7, description: '产品详情页顶部的产品简介，可使用 HTML 保留原站排版。' } },
     { name: 'principle', label: '检测原理（选填）', type: 'text', admin: { placeholder: '例如：拉曼光谱法、分光光度法 + 胶体金免疫层析' } },
     namedItems('features', '产品亮点', '一条亮点', '例如：手提箱式一体化设计，适合户外应急快检'),
-    namedItems('applications', '典型应用场景', '一个场景', '快速检测设备填写“学校食堂”可关联校园专题，请先核实适用范围'),
+    namedItems('applications', '典型应用场景', '一个场景', '例如：饮用水源地监测、近岸海域生态预警'),
     {
       name: 'parameters',
       label: '技术参数表',
@@ -736,6 +800,13 @@ export const Products = content(
       },
       fields: blockFields,
     },
+    {
+      name: 'contentHtml',
+      label: '产品详情正文（官网原站排版）',
+      type: 'textarea',
+      admin: { rows: 18, description: '产品详情页主体内容；保留原站的段落、参数表、证书与图片。' },
+    },
+    mediaGallery('gallery', '产品图集（选填）', '一张产品图片'),
   ],
   ['title', 'image', 'model', '_status', 'updatedAt'],
   { listView: '/cms/ProductListView#ProductListView' },
@@ -746,6 +817,27 @@ export const Cases = content(
   '应用案例',
   '应用案例',
   [
+    {
+      type: 'row',
+      fields: [
+        {
+          name: 'groupSlug',
+          label: '案例分组',
+          type: 'select',
+          required: true,
+          defaultValue: 'ocean',
+          options: [
+            { label: '海洋生态与防灾减灾', value: 'ocean' },
+            { label: '海水养殖监测', value: 'aquaculture' },
+            { label: '水生态环境监测', value: 'water' },
+            { label: '餐饮智慧管理', value: 'catering' },
+            { label: '食品安全智能管理', value: 'food-safety' },
+          ],
+          admin: { width: '50%' },
+        },
+        { name: 'date', label: '案例日期（页面展示用）', type: 'text', admin: { width: '50%', placeholder: '例如：2026-01-01' } },
+      ],
+    },
     {
       type: 'row',
       fields: [
@@ -771,6 +863,12 @@ export const Cases = content(
         description: '建议按「项目背景 → 实施方案 → 现场成效」分几段来写。',
       },
       fields: blockFields,
+    },
+    {
+      name: 'contentHtml',
+      label: '案例正文（官网原站排版）',
+      type: 'textarea',
+      admin: { rows: 16, description: '保留原站案例文字、图片和表格；可在此继续编辑或改写。' },
     },
     {
       name: 'gallery',
@@ -834,6 +932,12 @@ export const Articles = content(
       },
       fields: blockFields,
     },
+    {
+      name: 'contentHtml',
+      label: '文章正文（官网原站排版）',
+      type: 'textarea',
+      admin: { rows: 16, description: '保留原站新闻正文与配图；可在此继续编辑或改写。' },
+    },
   ],
   ['title', 'category', 'publishedDate', '_status'],
 )
@@ -851,6 +955,15 @@ export const Resources = content(
       admin: { description: '点「创建新条目」从电脑上传 PDF 或说明文件，或点「从现有中选择」选用已传文件。' },
     },
     {
+      name: 'fileUrl',
+      label: '外部 / 静态文件地址',
+      type: 'text',
+      admin: { placeholder: '/spaq/materials/xxx.docx', description: '已放在网站 public 目录的历史资料文件，或无需上传到图库的外部文件地址。' },
+    },
+    { name: 'fileLabel', label: '下载按钮文字（选填）', type: 'text', admin: { placeholder: '资料下载' } },
+    { name: 'fileSize', label: '文件大小说明（选填）', type: 'text', admin: { placeholder: '例如：27.5 MB' } },
+    mediaGallery('images', '资料附图（选填）', '一张资料图片'),
+    {
       type: 'row',
       fields: [
         { name: 'versionLabel', label: '文件版本说明（选填）', type: 'text', admin: { width: '35%', placeholder: '例如：2026版彩页 PDF' } },
@@ -861,7 +974,6 @@ export const Resources = content(
   ['title', 'versionLabel', '_status', 'updatedAt'],
   {
     hideCover: true,
-    hidden: true,
     description: '在这里上传给客户下载的产品彩页、规格书或使用手册。填好资料名称、上传文件并点右上角「发布到官网」，客户就能在官网「服务与资料」及对应产品页下载。',
   },
 )
@@ -1068,9 +1180,8 @@ export const HomeHighlights = content(
       label: '点击后去哪里',
       type: 'select',
       required: true,
-      defaultValue: 'school',
+      defaultValue: 'custom',
       options: [
-        { label: '校园食安专题', value: 'school' },
         { label: '某个解决方案', value: 'solution' },
         { label: '某个产品', value: 'product' },
         { label: '自定义链接', value: 'custom' },
@@ -1079,19 +1190,26 @@ export const HomeHighlights = content(
     },
     { name: 'solution', label: '关联解决方案', type: 'relationship', relationTo: 'solutions', admin: { condition: (_, siblingData) => siblingData?.linkType === 'solution' } },
     { name: 'product', label: '关联产品', type: 'relationship', relationTo: 'products', admin: {
-      condition: (_, data) => data?.linkType === 'product' || data?.linkType === 'school',
-      description: '校园专题选填。选中的机型优先展示，其余按产品排序。请在快检产品的应用场景中填写“学校食堂”。',
+      condition: (_, data) => data?.linkType === 'product',
+      description: '选择点击后要打开的已发布产品。',
     } },
     { name: 'customHref', label: '自定义链接', type: 'text', admin: { condition: (_, siblingData) => siblingData?.linkType === 'custom', description: '仅用于固定专题等没有对应 CMS 条目的页面。' } },
-    ...(['schoolIntro', 'schoolIntroEn'] as const).map((name): Field => ({
-      name, type: 'textarea', maxLength: 260,
-      label: name === 'schoolIntro' ? '校园专题简介' : '校园专题英文简介',
-      admin: {
-        condition: (_, data) => data?.linkType === 'school',
-        description: '发布后采用排序最靠前的校园轮播设置。留空沿用默认简介。',
-      },
-    })),
     { name: 'imageAlt', label: '图片说明', type: 'text', required: true, admin: { description: '给看不到图片的访客和搜索引擎使用；发布前必填。' } },
+    {
+      name: 'mobileImage',
+      label: '移动端轮播图（选填）',
+      type: 'upload',
+      relationTo: 'media',
+      filterOptions: { mimeType: { in: ['image/jpeg', 'image/png', 'image/webp'] } },
+      admin: { description: '手机端会优先显示这张图；不上传则沿用桌面端图片。' },
+    },
+    {
+      name: 'mobileImagePath',
+      label: '移动端历史图片路径（系统沿用）',
+      type: 'text',
+      validate: validateImportedImagePath,
+      admin: { description: '旧站移动端图片地址，平时不用填写；换图请用上面的移动端轮播图。' },
+    },
     { type: 'ui', name: 'slidePreview', admin: { components: { Field: '/cms/HomeSlidePreview#HomeSlidePreview' } } },
   ],
   ['title', 'linkType', '_status', 'sortOrder', 'updatedAt'],

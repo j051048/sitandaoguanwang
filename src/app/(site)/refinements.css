@@ -69,14 +69,14 @@
 .compact-story .story-body { padding-top: 14px; }
 .compact-story h3 { font-size: 21px; margin: 0 0 8px; }
 .compact-story p { margin-bottom: 0; }
-.home-about { background: #f3f6f3; }
+.home-about { background: var(--soft); }
 .home-about-grid, .about-intro { display: grid; grid-template-columns: .95fr 1.05fr; gap: 64px; align-items: center; }
 .home-about-image { position: relative; aspect-ratio: 1.5; }
 .home-about-image img { object-fit: cover; }
 .home-about-copy { color: var(--muted); font-size: 15px; margin: 17px 0; }
 .credential-list { list-style: none; padding: 0; margin: 0 0 20px; color: #526c51; font-size: 14px; }
 .credential-list li { margin: 7px 0; }
-.home-about-contact { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 14px; margin-top: 22px; padding-top: 19px; border-top: 1px solid #cedbcc; }
+.home-about-contact { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 14px; margin-top: 22px; padding-top: 19px; border-top: 1px solid var(--line); }
 .home-about-contact > a:first-child { font-size: 22px; font-weight: 600; }
 .compact-footer { padding-top: 40px; }
 .compact-footer .footer-main { grid-template-columns: 1.2fr .7fr 1.1fr; gap: 48px; padding-bottom: 32px; }
@@ -271,9 +271,9 @@ details[open] > summary > svg:last-child { transform: rotate(180deg); }
 /* 7大一级核心板块主导航排版与激活高亮 */
 .desktop-nav { gap: 24px; }
 .desktop-nav a { font-size: 14px; font-weight: 500; }
-.desktop-nav a:hover { color: #0d7d6c; }
-.desktop-nav a[aria-current=page] { color: #0d7d6c; font-weight: 600; }
-.desktop-nav a[aria-current=page]:after { background: #0d7d6c; height: 3px; border-radius: 2px; }
+.desktop-nav a:hover { color: var(--brand); }
+.desktop-nav a[aria-current=page] { color: var(--brand); font-weight: 600; }
+.desktop-nav a[aria-current=page]:after { background: var(--brand); height: 3px; border-radius: 2px; }
 
 @media (max-width: 1280px) {
   .desktop-nav { gap: 16px; }
@@ -290,7 +290,7 @@ details[open] > summary > svg:last-child { transform: rotate(180deg); }
 /* 案例详情：现场照片 */
 /* 首页：微信公众号二维码 */
 .locale-notice { background: #f0f5f7; border-bottom: 1px solid var(--line); padding: 10px 0; font-size: 12px; color: var(--muted); line-height: 1.7; }
-.home-wechat { display: flex; align-items: center; gap: 18px; margin-top: 20px; padding-top: 19px; border-top: 1px solid #cedbcc; }
+.home-wechat { display: flex; align-items: center; gap: 18px; margin-top: 20px; padding-top: 19px; border-top: 1px solid var(--line); }
 .home-wechat img { display: block; width: 128px; height: 128px; padding: 5px; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
 .home-wechat-copy strong { display: block; font-size: 15px; color: var(--ink); }
 .home-wechat-copy span { display: block; margin-top: 6px; font-size: 13px; line-height: 1.7; color: var(--muted); max-width: 230px; }
@@ -755,7 +755,7 @@ body.has-compare-dock { padding-bottom: 86px; }
   padding: 8px;
 }
 .compare-dock__clear:hover { color: #fff; }
-.compare-dock .button-primary { background: #0d7d6c; border-color: #0d7d6c; }
+.compare-dock .button-primary { background: var(--brand); border-color: var(--brand); }
 .compare-dock .button-primary:hover { background: #09685a; }
 
 @media (max-width: 760px) {

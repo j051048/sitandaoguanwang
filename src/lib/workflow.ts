@@ -1,4 +1,3 @@
-import { isSoftwareProduct } from './product-kind'
 import { hasProductCover } from './content-image'
 
 export type Role = 'admin' | 'editor' | 'reviewer'
@@ -56,7 +55,7 @@ export class PublicationError extends Error {
 
 /**
  * 手动发布、审核通过、API 与定时发布共用的服务端校验。
- * 只校验会直接造成线上破窗或无法定位内容的字段：产品必须有标题/网址/型号/
+ * 只校验会直接造成线上破窗或无法定位内容的字段：产品必须有标题/网址/
  * 分类/摘要/封面；首页轮播必须有标题与封面。列表、详情页会直接读取这些字段。
  */
 export function publicationProblems(input: PublicationInput): WorkflowFieldError[] {
@@ -66,7 +65,6 @@ export function publicationProblems(input: PublicationInput): WorkflowFieldError
   if (input.collection === 'products') {
     if (!text(input.title)) push('title', '标题', '发布产品前，请填写产品标题。')
     if (!text(input.slug)) push('slug', '网址', '发布产品前，请填写产品网址（仅小写字母、数字和短横线）。')
-    if (!text(input.model) && !isSoftwareProduct({ slug: text(input.slug), category: text(input.category), productKind: text(input.productKind) })) push('model', '型号', '发布前请填写产品型号。软件平台请先选择对应的产品类型。')
     if (!text(input.category)) push('category', '分类', '发布产品前，请选择产品分类，否则官网列表与筛选找不到它。')
     if (text(input.description).length < 10) push('description', '简介', '发布产品前，请在简介里写清用途与适用场景（至少 10 个字）。')
     if (!hasProductCover(input.image, input.imagePath)) push('image', '封面图片', '发布产品前，请上传或选择一张封面图片。')

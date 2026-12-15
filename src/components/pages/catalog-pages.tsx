@@ -250,6 +250,14 @@ export async function ProductPage({ product: raw, locale = 'zh' }: { product: Pr
         <div className="product-grid">{related.map(product => <ProductCard key={product.id} product={product} locale={locale} />)}</div>
       </div>}
     </div></section>
+    <div className="product-mobile-cta-bar" role="region" aria-label={en ? 'Product actions' : '产品快捷操作'}>
+      <Link className="button button-outline" href={localeHref(`/compare?product=${p.slug}`, locale)}>
+        <Scale size={17} aria-hidden="true" />{en ? 'Compare' : '同类对比'}
+      </Link>
+      <Link className="button button-primary" href={contactHref}>
+        {en ? 'Ask about this product' : '咨询该产品 / 索取资料'} <ArrowUpRight size={17} aria-hidden="true" />
+      </Link>
+    </div>
   </div>
 }
 

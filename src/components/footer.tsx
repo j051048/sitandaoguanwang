@@ -20,7 +20,8 @@ export function Footer({ settings, locale }: { settings: SiteSettings; locale: L
         <div className="container">
           <div className="footer-main">
             <div className="footer-brand">
-              <Image src="/spaq/brand/header-logo.webp" alt="Standards" width={180} height={47} />
+              <Image className="footer-logo" src="/spaq/brand/footer-logo-dark.webp" alt="Standards" width={180} height={47} />
+              <Image className="footer-logo footer-logo-print" src="/spaq/brand/header-logo.webp" alt="" aria-hidden="true" width={180} height={47} />
               <p>Marine Ecological Monitoring &amp; <br />Food-Safety Testing Solutions</p>
               <span>Clearer waters. Bluer oceans. Safer food.</span>
             </div>
@@ -60,8 +61,10 @@ export function Footer({ settings, locale }: { settings: SiteSettings; locale: L
       <div className="container">
         <div className="footer-main">
           <div className="footer-brand">
-            <Image src="/spaq/brand/header-logo.webp" alt="斯坦道" width={180} height={47} />
+            <Image className="footer-logo" src="/spaq/brand/footer-logo-dark.webp" alt="斯坦道" width={180} height={47} />
+            <Image className="footer-logo footer-logo-print" src="/spaq/brand/header-logo.webp" alt="" aria-hidden="true" width={180} height={47} />
             <p>{s.companyName}<br />{s.partnerName}</p>
+            <span>让中国的水更清、海更蓝、食品更安全</span>
           </div>
           <div>
             <h3>快捷入口</h3>

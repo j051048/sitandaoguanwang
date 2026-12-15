@@ -24,6 +24,7 @@ import { dedupeQuestions } from '@/lib/school-faq'
 import { SchoolQuestions } from './school-questions'
 import { localeHref, type Locale } from '@/lib/i18n'
 import { getCatalog, getHomeHighlights } from '@/lib/catalog'
+import type { HomeHighlight } from '@/payload-types'
 import { SchoolDirectory } from './school-directory'
 import { SchoolSolutionGroups } from '../school-solution-groups'
 import { SchoolDataFlow } from './school-data-flow'
@@ -140,10 +141,12 @@ export function schoolSearchEntry(locale: Locale) {
 
 export async function SchoolFoodSafety({ locale }: { locale: Locale }) {
   const [catalog, slides] = await Promise.all([getCatalog(), getHomeHighlights()])
-  const slide = slides.items.find(item => item.linkType === 'school')
-  const customIntro = (locale === 'en' ? slide?.schoolIntroEn : slide?.schoolIntro)?.trim()
+  const legacy = slides.items.find(item => (item.linkType as string) === 'school') as
+    | (HomeHighlight & { schoolIntro?: string; schoolIntroEn?: string })
+    | undefined
+  const customIntro = (locale === 'en' ? legacy?.schoolIntroEn : legacy?.schoolIntro)?.trim()
   const copyBoundary = { zh: '边界：', en: 'Boundary: ' }
-  const priority = typeof slide?.product === 'object' ? slide.product?.id : slide?.product
+  const priority = typeof legacy?.product === 'object' ? legacy.product?.id : legacy?.product
   const models = catalog.products.filter(schoolInstrument).sort((a, b) => Number(b.id === priority) - Number(a.id === priority))
   const t = { ...copy[locale], intro: customIntro || copy[locale].intro }
   const ask = localeHref('/contact', locale) + '?intent=solution&mode=demo&subject=' + encodeURIComponent((locale === 'en' ? 'School platform demo | ' : '学校平台演示｜') + t.title) + '&from=' + encodeURIComponent(localeHref(schoolPath, locale)) + '&context=school#inquiry-form'

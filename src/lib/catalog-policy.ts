@@ -17,6 +17,9 @@ export async function loadPublishedData<T>(options: {
   if (!options.configured) return { ...options.seeds(), status: 'static' }
   try {
     if (await options.usable()) return { ...await options.load(), status: 'live' }
-  } catch { options.onFailure() }
+  } catch (error) {
+    console.error('[catalog] CMS load failed:', error)
+    options.onFailure()
+  }
   return { ...options.empty(), status: 'unavailable' }
 }

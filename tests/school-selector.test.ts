@@ -31,7 +31,7 @@ const p = {
   _status: 'published',
   category: 'rapid-testing',
   applications: [{ text: '学校食堂' }],
-} as Product
+} as unknown as Product
 const snapshot = publicSnapshot([p])
 const states = ['yes', 'no', 'unknown'] as const
 test('selector: all nine retention pairs, no forced purchase on unknowns', () => {

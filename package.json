@@ -17,6 +17,7 @@
     "test": "tsx --test tests/*.test.ts",
     "test:e2e": "playwright test",
     "seed": "tsx --env-file=.env.local scripts/seed.ts",
+    "import:target": "tsx --env-file=.env.local scripts/import-target.ts",
     "generate:types": "payload generate:types",
     "generate:importmap": "payload generate:importmap",
     "migrate": "payload migrate",

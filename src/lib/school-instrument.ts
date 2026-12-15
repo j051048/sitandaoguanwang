@@ -1,7 +1,8 @@
 import type { Product } from '@/payload-types'
 
 export function schoolInstrument(product: Product) {
-  return !product.deletedAt && product.category === 'rapid-testing' && product.availability !== 'discontinued'
+  const category = product.category as string
+  return !product.deletedAt && category === 'rapid-testing' && product.availability !== 'discontinued'
     && product._status === 'published'
     && !!product.applications?.some(({ text }) => /学校.{0,12}食堂|校园食安|school (kitchen|cafeteria)/i.test(text))
 }
@@ -14,7 +15,8 @@ export function schoolInstrument(product: Product) {
  */
 export function isSchoolCategoryProduct(product: Product) {
   if (product.deletedAt || product.availability === 'discontinued' || product._status !== 'published') return false
-  return product.category === 'smart-terminals'
+  const category = product.category as string
+  return category === 'smart-terminals'
     || product.slug === 'school-food-safety-platform'
     || Boolean(schoolInstrument(product))
 }
@@ -22,13 +24,13 @@ export function isSchoolCategoryProduct(product: Product) {
 export function matchesProductCategory(product: Product, categorySlug?: string) {
   if (!categorySlug) return true
   if (categorySlug === 'smart-terminals') return isSchoolCategoryProduct(product)
-  return product.category === categorySlug
+  return (product.category as string) === categorySlug
 }
 
 export function sortCategoryProducts<T extends Product>(items: T[], categorySlug?: string): T[] {
   if (categorySlug !== 'smart-terminals') return items
   const rank = (p: Product) =>
-    p.category === 'smart-terminals' ? 0 : p.slug === 'school-food-safety-platform' ? 1 : 2
+    (p.category as string) === 'smart-terminals' ? 0 : p.slug === 'school-food-safety-platform' ? 1 : 2
   return [...items].sort((a, b) => rank(a) - rank(b))
 }
 

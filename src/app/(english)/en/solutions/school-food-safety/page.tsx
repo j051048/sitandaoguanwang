@@ -1,7 +1,5 @@
-import { notFound } from 'next/navigation'
+import { permanentRedirect } from 'next/navigation'
 import type { Metadata } from 'next'
-import { getDetail } from '@/lib/catalog'
-import { SolutionPage } from '@/components/pages/content-pages'
 
 export const metadata: Metadata = {
   title: 'School canteen IoT and kitchen transparency risk control',
@@ -9,7 +7,5 @@ export const metadata: Metadata = {
 }
 
 export default async function Page() {
-  const solution = await getDetail('solutions', '346')
-  if (!solution) notFound()
-  return <SolutionPage solution={solution} locale="en" />
+  permanentRedirect('/en/solutions/346')
 }

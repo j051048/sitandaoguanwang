@@ -56,8 +56,8 @@
 .application-carousel > button.application-prev:focus-visible,
 .application-carousel > button.application-next:focus-visible {
   background: #ffffff;
-  border-color: var(--brand, #0075ad);
-  color: var(--brand, #0075ad);
+  border-color: var(--brand);
+  color: var(--brand);
 }
 .application-prev { right: calc(100% + 8px); }
 .application-next { left: calc(100% + 8px); }
@@ -96,7 +96,7 @@
 }
 .application-dot[aria-current='true']::before {
   width: 24px;
-  background: var(--brand, #0075ad);
+  background: var(--brand);
 }
 
 @media (max-width: 1360px) {
@@ -234,7 +234,7 @@
 }
 
 /* Home hero: school kitchen visual. */
-.home-hero .hero-image { object-position: 34% 44%; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 9%); mask-image: linear-gradient(90deg, transparent 0, #000 9%); }
+.home-hero .hero-image { object-position: 68% 54%; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 9%); mask-image: linear-gradient(90deg, transparent 0, #000 9%); }
 .home-hero .home-hero-caption {
   inset: 14px 14px auto auto;
   background: rgba(255, 255, 255, .86);

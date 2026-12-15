@@ -1,109 +1,19 @@
 import { record, signal } from './runtime-metrics'
 import net from 'node:net'
 import { cacheLife, cacheTag } from 'next/cache'
-import productSeeds from '@/data/products.json'
-import { articleSeeds, caseSeeds, solutionSeeds } from '@/data/editorial'
-import { company } from './constants'
 import { createDatabaseProbe } from './database-probe'
 import { highlightsConfigured, loadPublishedData, type ContentStatus } from './catalog-policy'
 import { cardImageURL, safeImageOf, safeProductImageOf } from './content-image'
-import { buildBuiltinSchoolProduct, isBuiltinSchoolProductSlug, mergeBuiltinSchoolProducts, sanitizePublicProduct } from './public-product-guard'
 import { sitandaoCatalog, sitandaoHomeHighlights, sitandaoSettings } from './sitandao'
+import { mapArticle, mapCase, mapProduct, mapSolution } from './sitandao-cms'
 import type { Article, Case, HomeHighlight, Product, Resource, Solution } from '@/payload-types'
 
-function fallbackCatalog(): {
+type CatalogData = {
   products: Product[]
   solutions: Solution[]
   cases: Case[]
   articles: Article[]
   resources: Resource[]
-} {
-  const fallbackSolutions: Solution[] = solutionSeeds.map((seed, i) => ({
-    id: i + 1,
-    title: seed.title,
-    slug: seed.slug,
-    subtitle: seed.subtitle,
-    description: seed.description,
-    icon: seed.icon,
-    audience: seed.audience,
-    painPoints: seed.painPoints.map(text => ({ text })),
-    benefits: seed.benefits.map(text => ({ text })),
-    steps: seed.steps.map(text => ({ text })),
-    sections: seed.sections,
-    sortOrder: i,
-    _status: 'published',
-    reviewStatus: 'approved',
-    imagePath: ['/images/inspection.webp', '/images/field.webp', '/images/agriculture.webp', '/images/hero.webp', '/images/efd-f1560.webp', '/images/platform.webp'][i % 6] || '/images/hero.webp',
-    createdAt: '2026-09-16T00:00:00.000Z',
-    updatedAt: '2026-09-16T00:00:00.000Z',
-  }))
-
-  const solutionMap = Object.fromEntries(fallbackSolutions.map(s => [s.slug, s.id]))
-
-  const fallbackProducts: Product[] = productSeeds.map((p, i) => ({
-    id: i + 1,
-    title: p.title,
-    slug: p.slug,
-    model: p.model,
-    category: p.category as Product['category'],
-    description: p.description,
-    imagePath: p.imagePath,
-    sourceUrl: p.sourceUrl,
-    evidence: p.evidence,
-    parameters: p.parameters,
-    applications: (p.applications || []).map(text => ({ text })),
-    sections: p.sections,
-    sortOrder: p.sortOrder,
-    featured: p.featured,
-    availability: (p.availability || 'consult') as Product['availability'],
-    solutions: (p.solutionSlugs || []).map(slug => solutionMap[slug]).filter(Boolean) as any,
-    _status: 'published',
-    reviewStatus: 'approved',
-    createdAt: '2026-09-16T00:00:00.000Z',
-    updatedAt: '2026-09-16T00:00:00.000Z',
-  }))
-
-  const fallbackCases: Case[] = caseSeeds.map((c, i) => ({
-    id: i + 1,
-    title: c.title,
-    slug: c.slug,
-    kind: c.kind as Case['kind'],
-    location: c.location,
-    imagePath: c.imagePath || ['/images/agriculture.webp', '/images/platform.webp', '/images/building.webp', '/images/field.webp', '/images/inspection.webp', '/images/hero.webp'][i % 6],
-    description: c.description,
-    solutions: (c.solutions || []).map((slug: string) => solutionMap[slug]).filter(Boolean) as any,
-    sections: c.sections,
-    gallery: c.gallery ? c.gallery.map(item => ({ imagePath: item.imagePath, caption: item.caption })) : [],
-    authorization: '官方公开实践案例',
-    _status: 'published',
-    reviewStatus: 'approved',
-    createdAt: '2026-09-16T00:00:00.000Z',
-    updatedAt: '2026-09-16T00:00:00.000Z',
-  }))
-
-  const fallbackArticles: Article[] = articleSeeds.map((seed, i) => ({
-    id: i + 1,
-    title: seed.title,
-    slug: seed.slug,
-    description: seed.description,
-    category: seed.category as Article['category'],
-    imagePath: ['/images/field.webp', '/images/platform.webp', '/images/inspection.webp', '/images/efd-f1560.webp', '/images/building.webp', '/images/hero.webp', '/images/agriculture.webp'][i % 7] || '/images/hero.webp',
-    publishedDate: '2026-09-16T00:00:00.000Z',
-    sortOrder: i,
-    sections: seed.sections,
-    _status: 'published',
-    reviewStatus: 'approved',
-    createdAt: '2026-09-16T00:00:00.000Z',
-    updatedAt: '2026-09-16T00:00:00.000Z',
-  }))
-
-  return {
-    products: fallbackProducts,
-    solutions: fallbackSolutions,
-    cases: fallbackCases,
-    articles: fallbackArticles,
-    resources: [],
-  }
 }
 
 export const getCMS = async () => {
@@ -144,12 +54,11 @@ function probeDatabase(url: string, timeoutMs = 1500) {
   })
 }
 
-type CatalogData = ReturnType<typeof fallbackCatalog>
 export type Catalog = CatalogData & { status: ContentStatus }
 
 const emptyCatalog = (): CatalogData => ({ products: [], solutions: [], cases: [], articles: [], resources: [] })
 function reportDatabaseFailure() {
-  signal('catalog_unavailable',true)
+  signal('catalog_unavailable', true)
   database.markUnavailable()
   console.warn('[catalog] CMS 暂不可用，已隐藏动态目录与联系信息；30 秒后重试。')
 }
@@ -159,11 +68,15 @@ const baseSelect = { title: true, slug: true, description: true, image: true, im
 const translated = { ...baseSelect, englishTitle: true, englishDescription: true } as const
 const cards = {
   products: { ...translated, model: true, category: true, productKind: true, deployment: true, softwareVersion: true,
-    availability: true, applications: true, solutions: true },
-  solutions: { ...translated, subtitle: true, audience: true, icon: true, painPoints: true, benefits: true },
-  cases: { ...translated, kind: true, location: true, solutions: true, products: true },
-  articles: { ...translated, publishedDate: true, category: true, solutions: true },
-  resources: { ...baseSelect, products: true, file: true, versionLabel: true },
+    availability: true, applications: true, solutions: true, price: true, subcategory: true, introHtml: true,
+    contentHtml: true, gallery: true, sourceUrl: true },
+  solutions: { ...translated, groupSlug: true, subtitle: true, audience: true, icon: true, painPoints: true,
+    benefits: true, contentHtml: true, gallery: true, sourceUrl: true },
+  cases: { ...translated, groupSlug: true, date: true, kind: true, location: true, solutions: true, products: true,
+    contentHtml: true, gallery: true, sourceUrl: true },
+  articles: { ...translated, publishedDate: true, category: true, solutions: true, contentHtml: true, sourceUrl: true },
+  resources: { ...baseSelect, products: true, file: true, fileUrl: true, fileLabel: true, fileSize: true,
+    images: true, versionLabel: true, sourceUrl: true },
 } as const
 type Section = keyof typeof cards
 const populate = {
@@ -182,57 +95,85 @@ export async function readView(cms: Awaited<ReturnType<typeof getCMS>>, view: Vi
   await Promise.all(sections.map(async collection => {
     if (view === 'search' && collection === 'resources') return
     const select = view === 'sitemap'
-      ? { slug: true, updatedAt: true, ...(collection === 'products' ? {category: true} : {}) } as const
+      ? { slug: true, updatedAt: true, ...(collection === 'products' ? { category: true } : {}) } as const
       : { ...cards[collection],
         ...(view === 'search' ? { sections: true, englishBody: true } as const : {}),
         ...(collection === 'products' && view !== 'cards' ? { parameters: true, principle: true, features: true } as const : {}),
       }
     const data = await cms.find({ ...query, collection, select })
-    const docs = collection === 'products' ? data.docs.map(doc => sanitizePublicProduct(doc)) : data.docs
-    Object.assign(result, { [collection]: docs })
+    Object.assign(result, { [collection]: data.docs })
   }))
-  if (result.products.length > 0) {
-    result.products = mergeBuiltinSchoolProducts(result.products, result.solutions)
-  }
   return result
 }
 
 export async function readDetail(cms: Awaited<ReturnType<typeof getCMS>>, collection: Section, slug: string) {
   const data = await cms.find({ collection, limit: 1, depth: 1, populate, draft: false, overrideAccess: false,
     where: { ...published, slug: { equals: slug } } })
-  const doc = data.docs[0] ?? null
-  if (!doc && collection === 'products' && isBuiltinSchoolProductSlug(slug)) {
-    const anyExisting = await cms.find({ collection: 'products', limit: 1, depth: 0, draft: false, overrideAccess: false, where: published, select: { slug: true } })
-    if (anyExisting.totalDocs > 0) {
-      const sols = await cms.find({ collection: 'solutions', pagination: false, depth: 0, draft: false, overrideAccess: false, where: published, select: { slug: true } })
-      return buildBuiltinSchoolProduct(slug, sols.docs)
-    }
-  }
-  return doc && collection === 'products' ? sanitizePublicProduct(doc) : doc
+  return data.docs[0] ?? null
+}
+
+/** Map CMS records to the presentation shape consumed by the existing public pages. */
+async function liveCatalog(view: View): Promise<CatalogData> {
+  const cms = await getCMS()
+  const raw = await readView(cms, view)
+  // Sitemap routes only read slug/updatedAt; the presentation mappers need the
+  // full cards selection and would receive undefined for omitted fields.
+  if (view === 'sitemap') return raw as unknown as CatalogData
+  return {
+    products: raw.products.map(doc => mapProduct(doc as Product)),
+    solutions: raw.solutions.map(doc => mapSolution(doc as Solution)),
+    cases: raw.cases.map(doc => mapCase(doc as Case)),
+    articles: raw.articles.map(doc => mapArticle(doc as Article)),
+    resources: raw.resources,
+  } as unknown as CatalogData
+}
+
+async function liveDetail<K extends Section>(collection: K, slug: string): Promise<{ doc: CatalogData[K][number] | null }> {
+  const cms = await getCMS()
+  const raw = await readDetail(cms, collection, slug)
+  if (!raw) return { doc: null }
+  let doc: unknown = raw
+  if (collection === 'products') doc = mapProduct(raw as Product)
+  else if (collection === 'solutions') doc = mapSolution(raw as Solution)
+  else if (collection === 'cases') doc = mapCase(raw as Case)
+  else if (collection === 'articles') doc = mapArticle(raw as Article)
+  return { doc: doc as CatalogData[K][number] }
+}
+
+function staticCatalog(): CatalogData {
+  return sitandaoCatalog() as unknown as CatalogData
 }
 
 async function timed<T>(name: string, fn: () => Promise<T>) {
   const start = performance.now()
   try {
     const value = await fn()
-    record('catalog.' + name,performance.now()-start)
-    signal('catalog_unavailable',false)
-    signal('catalog_' + name,false)
+    record('catalog.' + name, performance.now() - start)
+    signal('catalog_unavailable', false)
+    signal('catalog_' + name, false)
     return value
   } catch (error) {
-    record('catalog.' + name,performance.now()-start,'read')
-    signal('catalog_' + name,true)
+    record('catalog.' + name, performance.now() - start, 'read')
+    signal('catalog_' + name, true)
     throw error
   }
 }
+
+const configured = () => Boolean(process.env.DATABASE_URL)
+const usable = () => database.usable(process.env.DATABASE_URL)
 
 export async function getCatalog(view: View = 'cards'): Promise<Catalog> {
   'use cache'
   cacheLife({ stale: 30, revalidate: 30, expire: 300 })
   cacheTag('catalog')
-  void view
-  // 官网当前以目标公司旧站公开资料为内容源，直接使用静态适配层。
-  return { ...(sitandaoCatalog() as unknown as CatalogData), status: 'static' }
+  return loadPublishedData({
+    configured: configured(),
+    usable,
+    load: () => timed('catalog', () => liveCatalog(view)),
+    seeds: staticCatalog,
+    empty: emptyCatalog,
+    onFailure: reportDatabaseFailure,
+  })
 }
 
 export function getCatalogSummary() { return getCatalog('sitemap') }
@@ -241,7 +182,15 @@ export async function getDetail<K extends Section>(collection: K, slug: string):
   'use cache'
   cacheLife({ stale: 30, revalidate: 30, expire: 300 })
   cacheTag('catalog')
-  return (sitandaoCatalog() as unknown as CatalogData)[collection].find(p => p.slug === slug) ?? null
+  const result = await loadPublishedData({
+    configured: configured(),
+    usable,
+    load: () => timed('detail', () => liveDetail(collection, slug)),
+    seeds: () => ({ doc: staticCatalog()[collection].find(page => page.slug === slug) ?? null }),
+    empty: () => ({ doc: null }),
+    onFailure: reportDatabaseFailure,
+  })
+  return result.doc
 }
 
 export type HomeHighlightsResult = { configured: boolean; items: HomeHighlight[] }
@@ -250,7 +199,20 @@ export async function getHomeHighlights(): Promise<HomeHighlightsResult> {
   'use cache'
   cacheLife({ stale: 30, revalidate: 30, expire: 300 })
   cacheTag('catalog')
-  return { configured: true, items: sitandaoHomeHighlights }
+  const result = await loadPublishedData({
+    configured: configured(),
+    usable,
+    load: async (): Promise<HomeHighlightsResult> => {
+      const cms = await getCMS()
+      const data = await cms.find({ collection: 'home-highlights', limit: 6, depth: 2, draft: false,
+        overrideAccess: false, where: published, sort: 'sortOrder', populate })
+      return { configured: highlightsConfigured(data.totalDocs, 0), items: data.docs }
+    },
+    seeds: (): HomeHighlightsResult => ({ configured: true, items: sitandaoHomeHighlights }),
+    empty: (): HomeHighlightsResult => ({ configured: false, items: [] }),
+    onFailure: reportDatabaseFailure,
+  })
+  return { configured: result.configured, items: result.items }
 }
 
 export type SiteSettings = {
@@ -267,12 +229,42 @@ export type SiteSettings = {
   securityRegistration: string
   status: ContentStatus
 }
+type SiteSettingsData = Omit<SiteSettings, 'status'>
+
+const staticSettings = (): SiteSettingsData => ({ ...sitandaoSettings })
+
+async function liveSettings(): Promise<SiteSettingsData> {
+  const cms = await getCMS()
+  const row = await cms.findGlobal({ slug: 'site-settings', depth: 0, overrideAccess: false })
+  const phone = row.phone || sitandaoSettings.phone
+  return {
+    companyName: row.companyName || sitandaoSettings.companyName,
+    partnerName: row.partnerName || sitandaoSettings.partnerName,
+    phone,
+    salesPhone: row.salesPhone || sitandaoSettings.salesPhone,
+    hotline: phone,
+    fax: row.fax || '',
+    email: row.email || '',
+    address: row.address || sitandaoSettings.address,
+    labAddress: row.labAddress || '',
+    icp: row.icp || sitandaoSettings.icp,
+    securityRegistration: row.securityRegistration || '',
+  }
+}
+
 export async function getSettings(): Promise<SiteSettings> {
   'use cache'
   cacheLife({ stale: 30, revalidate: 30, expire: 300 })
   cacheTag('catalog')
   cacheTag('site-settings')
-  return { ...sitandaoSettings, status: 'static' }
+  return loadPublishedData({
+    configured: configured(),
+    usable,
+    load: () => timed('settings', liveSettings),
+    seeds: staticSettings,
+    empty: staticSettings,
+    onFailure: reportDatabaseFailure,
+  })
 }
 
 export function imageOf(doc: { image?: unknown; imagePath?: string | null }, fallback?: string) {

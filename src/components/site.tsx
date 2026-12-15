@@ -72,13 +72,18 @@ export function ProductCard({ product: raw, locale = 'zh', school = false }: { p
           <span className="product-model">{kindLabel}</span>
         </div>
         <p>{productPurpose(product, locale)}</p>
-        <CompareToggle
-          slug={product.slug}
-          label={en ? 'Add to compare' : '加入比较'}
-          entryLabel={kindLabel}
-          selectedLabel={en ? 'Added' : '已加入'}
-          maxLabel={en ? 'You can compare up to three models.' : '最多同时对比三款产品。'}
-        />
+        <div className="product-card-footer">
+          <Link className="product-card-details" href={href}>
+            {en ? 'View details' : '查看详情'} <ArrowRight size={15} aria-hidden="true" />
+          </Link>
+          <CompareToggle
+            slug={product.slug}
+            label={en ? 'Add to compare' : '加入比较'}
+            entryLabel={kindLabel}
+            selectedLabel={en ? 'Added' : '已加入'}
+            maxLabel={en ? 'You can compare up to three models.' : '最多同时对比三款产品。'}
+          />
+        </div>
       </div>
     </article>
   )

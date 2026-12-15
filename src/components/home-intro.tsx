@@ -4,60 +4,60 @@ import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import { imageOf } from '@/lib/catalog'
 import { industryMeta, industryMetaEn, industrySlugs } from '@/lib/constants'
 import { localeHref, type Locale } from '@/lib/i18n'
+import { homePageDefaults, type HomePageContent } from '@/content/page-content'
 import type { HomeHighlight, Product, Solution } from '@/payload-types'
 import { Button } from './ui/button'
 import { ApplicationCarousel } from './application-carousel'
+import { SolutionIcon } from './site'
 
-export function HomeHero({ locale }: { locale: Locale }) {
+function contentHref(href: string | null | undefined, locale: Locale, fallback: string) {
+  const target = href || fallback
+  return /^(?:https?:|mailto:|tel:|#)/.test(target) ? target : localeHref(target, locale)
+}
+
+export function HomeHero({ locale, content = homePageDefaults }: { locale: Locale; content?: HomePageContent }) {
   const en = locale === 'en'
+  const title = (en ? content.heroTitleEn : content.heroTitleZh).split('\n')
   return (
     <section className="hero compact-hero equipment-hero home-hero" aria-labelledby="home-title">
       <Image
         className="hero-image"
-        src="/spaq/brand/hero-buoy.webp"
-        alt={en ? 'An environmental monitoring buoy in coastal waters' : '近岸海域中的海洋生态监测浮标'}
+        src={content.heroImage}
+        alt={en ? content.heroImageAltEn : content.heroImageAltZh}
         fill
         preload
         sizes="(max-width: 800px) 100vw, 62vw"
       />
       <div className="hero-shade" />
       <div className="container hero-content">
+        <p className="hero-trust-pill">
+          <i aria-hidden="true" />
+          <span>{en ? content.heroTrustEn : content.heroTrustZh}</span>
+        </p>
         <h1 id="home-title">
-          {en ? (
-            <>
-              Clearer waters.
-              <br />
-              Bluer seas. Safer food.
-            </>
-          ) : (
-            <>
-              让中国的水更清
-              <br />
-              海更蓝、食品更安全
-            </>
-          )}
+          {title.map((line, index) => (
+            <span key={`${line}-${index}`}>{index > 0 && <br />}{line}</span>
+          ))}
         </h1>
         <p className="hero-positioning">
-          {en
-            ? 'In-situ and underway water-quality instruments, ecological monitoring buoys and food-safety testing solutions.'
-            : '海洋生态监测、水环境在线监测与食品安全检测仪器及整体解决方案。'}
+          {en ? content.heroDescriptionEn : content.heroDescriptionZh}
         </p>
         <div className="button-row">
           <Button asChild>
-            <Link href={localeHref('/products', locale)}>
-              {en ? 'Browse products' : '浏览全部产品'} <ArrowRight size={18} />
+            <Link href={contentHref(content.heroPrimaryHref, locale, '/products')}>
+              {en ? content.heroPrimaryLabelEn : content.heroPrimaryLabelZh} <ArrowRight size={18} />
             </Link>
           </Button>
           <Button variant="outline" asChild>
-            <Link href={localeHref('/solutions', locale)}>
-              {en ? 'Explore solutions' : '查看解决方案'} <ArrowUpRight size={18} />
+            <Link href={contentHref(content.heroSecondaryHref, locale, '/solutions')}>
+              {en ? content.heroSecondaryLabelEn : content.heroSecondaryLabelZh} <ArrowUpRight size={18} />
             </Link>
           </Button>
         </div>
-        <Link className="home-campus-spotlight" href={localeHref('/solutions/338', locale)}>
-          <span className="home-campus-spotlight__badge">{en ? 'FEATURED' : '重点专题'}</span>
+        <Link className="home-campus-spotlight" href={contentHref(content.heroSpotlightHref, locale, '/solutions/338')}>
+          <span className="home-campus-spotlight__badge">{en ? content.heroSpotlightLabelEn : content.heroSpotlightLabelZh}</span>
           <span className="home-campus-spotlight__text">
-            {en ? 'Marine ecological early-warning monitoring buoy' : '海洋生态预警监测浮标'}
+            {en ? content.heroSpotlightTextEn : content.heroSpotlightTextZh}
           </span>
           <ArrowUpRight size={16} aria-hidden="true" />
         </Link>
@@ -115,30 +115,37 @@ function HomeHighlightCard({ item, locale }: { item: HomeHighlight; locale: Loca
   </article>
 }
 
-export function HomeApplications({ highlights = [], locale }: {
+export function HomeApplications({ highlights = [], locale, content = homePageDefaults }: {
   highlights?: HomeHighlight[]
   locale: Locale
+  content?: HomePageContent
 }) {
   const en = locale === 'en'
   const industryLabels = en ? industryMetaEn : industryMeta
   return (
     <section className="section home-applications" aria-labelledby="industries-title">
       <div className="container">
-        <h2 id="industries-title">{en ? 'Monitoring and testing in practice' : '从海洋到餐桌的监测与检测'}</h2>
+        <h2 id="industries-title">{en ? content.applicationsTitleEn : content.applicationsTitleZh}</h2>
         <ApplicationCarousel en={en}>
           {highlights.length
             ? highlights.map(item => <HomeHighlightCard key={item.id} item={item} locale={locale} />)
-            : <div className="home-case-empty">{en ? 'The homepage carousel is being updated. Please check back soon.' : '首页推荐内容正在更新，请稍后查看。'}</div>}
+            : <div className="home-case-empty">{en ? content.applicationsEmptyEn : content.applicationsEmptyZh}</div>}
         </ApplicationCarousel>
         <nav aria-label={en ? 'Solutions by application' : '按应用浏览方案'} className="home-industry-nav">
-          <h3>{en ? 'Explore by application' : '按应用浏览方案'}</h3>
+          <h3>{en ? content.applicationsBrowseHeadingEn : content.applicationsBrowseHeadingZh}</h3>
           <div className="industry-grid home-industry-links">
-            {industrySlugs.map(slug => (
-              <Link key={slug} href={localeHref(`/solutions#${slug}`, locale)}>
-                <span>{industryLabels[slug]?.title || slug}</span>
-                <ArrowUpRight size={16} aria-hidden="true" />
-              </Link>
-            ))}
+            {industrySlugs.map(slug => {
+              const meta = industryLabels[slug]
+              return (
+                <Link key={slug} href={localeHref(`/solutions#${slug}`, locale)} className="home-industry-card">
+                  <span className="home-industry-card__icon"><SolutionIcon name={industryMeta[slug]?.icon} size={23} /></span>
+                  <span className="home-industry-card__tag">{meta?.tag || slug}</span>
+                  <strong className="home-industry-card__title">{meta?.title || slug}</strong>
+                  <span className="home-industry-card__desc">{meta?.description}</span>
+                  <ArrowUpRight className="home-industry-card__arrow" size={18} aria-hidden="true" />
+                </Link>
+              )
+            })}
           </div>
         </nav>
       </div>

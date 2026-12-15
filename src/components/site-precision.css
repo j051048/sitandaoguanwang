@@ -4,23 +4,26 @@
  */
 
 :root {
-  --brand: #0075ad;
-  --brand-deep: #005b87;
-  --brand-soft: #edf6fb;
-  --brand-tint: #dff0f8;
-  --eco: #6ba424;
-  --eco-soft: #eef7e4;
-  --ink-strong: #102530;
-  --border-subtle: #dce6eb;
-  --border-hover: #a7cade;
+  --brand: #0B4F9C;
+  --brand-deep: #073B78;
+  --brand-bright: #1668C4;
+  --brand-soft: #EDF4FC;
+  --brand-tint: #DCEBFA;
+  --eco: #0E7C86;
+  --eco-soft: #EAF6F7;
+  --ink-strong: #0A1B2B;
+  --border-subtle: #DCE5EF;
+  --border-hover: #9BBCE0;
   --r-sm: 6px;
   --r-md: 10px;
   --r-lg: 14px;
-  --shadow-xs: 0 1px 2px rgba(14, 54, 76, 0.04);
-  --shadow-sm: 0 4px 14px -4px rgba(14, 54, 76, 0.06), 0 1px 3px rgba(14, 54, 76, 0.03);
-  --shadow-md: 0 14px 32px -12px rgba(14, 54, 76, 0.12), 0 4px 10px -4px rgba(14, 54, 76, 0.05);
-  --shadow-primary: 0 6px 18px -6px rgba(0, 117, 173, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.22);
-  --shadow-header: 0 8px 24px -12px rgba(14, 54, 76, 0.12);
+  --shadow-xs: 0 1px 2px rgba(10, 27, 43, 0.05), 0 2px 8px rgba(11, 79, 156, 0.05);
+  --shadow-sm: 0 2px 10px rgba(10, 27, 43, 0.06);
+  --shadow-md: 0 10px 28px rgba(10, 27, 43, 0.09);
+  --shadow-lg: 0 20px 48px rgba(10, 27, 43, 0.13);
+  --shadow-primary: 0 10px 26px rgba(11, 79, 156, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  --shadow-primary-hover: 0 14px 30px rgba(11, 79, 156, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+  --shadow-header: 0 8px 24px -12px rgba(10, 27, 43, 0.12);
   --ease-precision: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -433,8 +436,8 @@ textarea:focus {
 
 /* 首页「关于中合众」质感增强 */
 .home-about {
-  background: linear-gradient(180deg, #f3f7f4 0%, #eef4f1 100%);
-  border-top: 1px solid #dde7df;
+  background: linear-gradient(180deg, #F4F7FB 0%, #EEF4FB 100%);
+  border-top: 1px solid var(--line);
 }
 
 .home-about-image {
@@ -825,23 +828,23 @@ details > summary > svg:last-child {
 .inquiry-form textarea:focus-visible,
 .inquiry-form .form-consent input:focus-visible,
 .inquiry-form button:focus-visible {
-  outline: 3px solid #005b87;
+  outline: var(--focus-ring);
   outline-offset: 2px;
-  border-color: #005b87;
-  box-shadow: 0 0 0 3px rgba(0, 117, 173, 0.18);
+  border-color: var(--brand);
+  box-shadow: 0 0 0 3px rgba(22, 104, 196, 0.18);
 }
 
 .inquiry-form .button-primary {
-  background: #0075ad;
-  border-color: #0075ad;
-  box-shadow: none;
+  background: linear-gradient(180deg, #1668C4 0%, #0B4F9C 100%);
+  border-color: var(--brand);
+  box-shadow: var(--shadow-primary);
 }
 
 .inquiry-form .button-primary:hover:not(:disabled) {
-  background: #005b87;
-  border-color: #005b87;
-  box-shadow: none;
-  transform: none;
+  background: linear-gradient(180deg, #0B4F9C 0%, #073B78 100%);
+  border-color: var(--brand-deep);
+  box-shadow: var(--shadow-primary-hover);
+  transform: translateY(-1px);
 }
 
 .inquiry-form .button-primary:hover svg {
@@ -860,27 +863,27 @@ details > summary > svg:last-child {
  * 仅作用于产品目录和产品详情，不改首页/联系页/后台。
  * ================================ */
 .catalog-section .product-card {
-  border: 1px solid #cfdde5;
-  border-radius: 4px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--r-md);
   background: #ffffff;
-  box-shadow: none;
-  transition: border-color 180ms var(--ease-precision), background-color 180ms var(--ease-precision);
+  box-shadow: var(--shadow-xs);
+  transition: border-color 180ms var(--ease-precision), box-shadow 220ms var(--ease-precision), transform 220ms var(--ease-precision);
 }
 
 .catalog-section .product-card:hover {
-  border-color: #8aa9b7;
-  background: #fbfdfe;
-  box-shadow: none;
-  transform: none;
+  border-color: var(--border-hover);
+  background: #ffffff;
+  box-shadow: var(--shadow-md);
+  transform: translateY(-3px);
 }
 
 .catalog-section .product-image {
-  background: #f7f9fa;
+  background: radial-gradient(circle at 50% 44%, #ffffff 0%, #f4f8fd 58%, #e9f1fa 100%);
   box-shadow: none;
 }
 
 .catalog-section .product-card:hover .product-image img {
-  transform: none;
+  transform: scale(1.04);
 }
 
 .catalog-section .product-card h3 {
@@ -889,31 +892,33 @@ details > summary > svg:last-child {
 }
 
 .catalog-section .product-model {
-  color: #005b87;
+  color: var(--brand);
+  font-family: var(--font-mono);
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.01em;
+  font-variant-numeric: tabular-nums;
 }
 
 .product-detail-simple .product-detail-image {
-  border: 1px solid #cfdde5;
-  border-radius: 6px;
-  background: #f7f9fa;
-  box-shadow: none;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--r-md);
+  background: radial-gradient(circle at 50% 44%, #ffffff 0%, #f4f8fd 58%, #e9f1fa 100%);
+  box-shadow: 0 16px 36px rgba(11, 79, 156, 0.08);
 }
 
 .product-detail-simple .button-primary {
-  background: #0075ad;
-  border-color: #0075ad;
-  box-shadow: none;
+  background: linear-gradient(180deg, #1668C4 0%, #0B4F9C 100%);
+  border-color: var(--brand);
+  box-shadow: var(--shadow-primary);
   transform: none;
 }
 
 .product-detail-simple .button-primary:hover:not(:disabled) {
-  background: #005b87;
-  border-color: #005b87;
-  box-shadow: none;
-  transform: none;
+  background: linear-gradient(180deg, #0B4F9C 0%, #073B78 100%);
+  border-color: var(--brand-deep);
+  box-shadow: var(--shadow-primary-hover);
+  transform: translateY(-1px);
 }
 
 .product-detail-simple .button-primary:hover svg {
@@ -922,22 +927,22 @@ details > summary > svg:last-child {
 
 .product-detail-simple .button-outline {
   background: #ffffff;
-  border-color: #718a96;
-  color: #172c36;
-  box-shadow: none;
+  border-color: #b9d1ea;
+  color: var(--ink);
+  box-shadow: var(--shadow-xs);
   transform: none;
 }
 
 .product-detail-simple .button-outline:hover:not(:disabled) {
-  background: #f2f8fb;
-  border-color: #0075ad;
-  color: #005b87;
-  box-shadow: none;
-  transform: none;
+  background: var(--brand-soft);
+  border-color: var(--brand);
+  color: var(--brand);
+  box-shadow: 0 6px 16px rgba(11, 79, 156, 0.1);
+  transform: translateY(-1px);
 }
 
 .product-detail-simple .button:focus-visible {
-  outline: 3px solid #172c36;
+  outline: var(--focus-ring);
   outline-offset: 3px;
 }
 
@@ -952,8 +957,8 @@ details > summary > svg:last-child {
 
 .catalog-section .product-card:hover {
   border-color: var(--border-hover);
-  box-shadow: var(--shadow-sm);
-  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-3px);
 }
 
 .product-detail-simple .product-detail-image {
@@ -1034,7 +1039,7 @@ details > summary > svg:last-child {
   flex-shrink: 0;
   padding: 3px 9px;
   border-radius: 999px;
-  background: #137953;
+  background: var(--crimson);
   color: #ffffff;
   font-size: 11.5px;
   font-weight: 700;

@@ -13,14 +13,11 @@ const CATEGORY_LABELS: Record<string, string> = {
   company: '公司动态',
   technology: '技术洞察',
   industry: '行业观察',
-  'digital-platforms': '数字监管平台',
-  'rapid-testing': '快速检测设备',
-  'online-analysis': '在线分析设备',
-  spectroscopy: '光谱与质谱设备',
-  laboratory: '实验室分析仪器',
-  forensics: '执法取证装备',
-  'smart-terminals': '智能监管终端',
-  consumables: '试剂与耗材',
+  walk: '走航海洋生态监测仪',
+  'in-situ': '原位海洋监测装备',
+  aquaculture: '海水养殖监测仪器',
+  estuary: '入海口在线监测仪',
+  'food-safety': '食品安全检测仪器',
 }
 
 export type PreviewDoc = {

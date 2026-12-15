@@ -2,14 +2,17 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { assertPublication, canPublish, PublicationError, publicationHint, publicationProblems } from '../src/lib/workflow'
 
-test('explicit product type takes precedence over the legacy category when checking models', () => {
-  const requiresModel = (category: string, productKind?: string) =>
-    publicationProblems({ collection: 'products', category, productKind, model: '  ' })
-      .some(problem => problem.path === 'model')
-  assert.equal(requiresModel('digital-platforms'), false)
-  assert.equal(requiresModel('digital-platforms', 'hardware'), true)
-  assert.equal(requiresModel('rapid-testing', 'software'), false)
-  assert.equal(requiresModel('rapid-testing'), true)
+test('products no longer require a model before publication', () => {
+  const missingModel = publicationProblems({
+    collection: 'products',
+    title: '痕量物质取证一体机',
+    slug: 'efd-f-pro',
+    category: 'forensics',
+    description: '集成分光与胶体金模块，用于现场快速筛查。',
+    image: 12,
+    evidence: '产品规格书第 3 页',
+  })
+  assert.deepEqual(missingModel, [])
 })
 
 test('only reviewers and admins can publish; editors must submit for review', () => {
@@ -52,7 +55,7 @@ test('publicationHint points at missing product fields before a missing cover', 
 
 test('products require the public fields and a cover image before publication', () => {
   const missing = publicationProblems({ collection: 'products' })
-  assert.deepEqual(missing.map(item => item.path), ['title', 'slug', 'model', 'category', 'description', 'image', 'evidence'])
+  assert.deepEqual(missing.map(item => item.path), ['title', 'slug', 'category', 'description', 'image', 'evidence'])
   assert.throws(
     () => assertPublication({ role: 'admin', status: 'published', collection: 'products' }),
     (error: unknown) => error instanceof PublicationError && error.status === 400 && error.errors[0]?.path === 'title',

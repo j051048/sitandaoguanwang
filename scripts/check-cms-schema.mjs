@@ -17,8 +17,6 @@ export async function checkCmsSchema(db) {
     required[table] = ['id', 'title', ...workflowColumns]
     required[`_${table}_v`] = ['parent_id', ...workflowColumns.map(column => `version_${column}`)]
   }
-  required.home_highlights.push('school_intro', 'school_intro_en')
-  required._home_highlights_v.push('version_school_intro', 'version_school_intro_en')
   const { rows } = await db.query(
     "SELECT table_name, column_name FROM information_schema.columns WHERE table_schema = 'public' AND table_name = ANY($1::text[])",
     [Object.keys(required)],

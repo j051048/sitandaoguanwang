@@ -35,14 +35,11 @@ const TABS = [
 ] as const
 
 const CATEGORY_LABELS: Record<string, string> = {
-  'digital-platforms': '数字监管平台',
-  'rapid-testing': '快速检测设备',
-  'online-analysis': '在线分析设备',
-  spectroscopy: '光谱与质谱设备',
-  laboratory: '实验室分析仪器',
-  forensics: '执法取证装备',
-  'smart-terminals': '智能监管终端',
-  consumables: '试剂与耗材',
+  walk: '走航海洋生态监测仪',
+  'in-situ': '原位海洋监测装备',
+  aquaculture: '海水养殖监测仪器',
+  estuary: '入海口在线监测仪',
+  'food-safety': '食品安全检测仪器',
 }
 
 function statusOf(row: ProductRow) {
@@ -202,7 +199,7 @@ export async function ProductListView(props: ListViewServerProps) {
                       </span>
                       <span className="zhz-products-row__copy">
                         <Link href={`${basePath}/${row.id}`}>{row.title || '未命名产品'}</Link>
-                        <small>{row.model || '未填型号'}{row.model && row.category ? ' · ' : ''}{row.category ? (CATEGORY_LABELS[row.category] || row.category) : ''}</small>
+                        <small>{[row.model, row.category ? (CATEGORY_LABELS[row.category] || row.category) : ''].filter(Boolean).join(' · ') || '未分类'}</small>
                       </span>
                       <span className={`zhz-admin-status zhz-admin-status--${status.tone} zhz-products-row__status`}>{status.text}</span>
                     </div>

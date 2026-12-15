@@ -1,9 +1,9 @@
 import Link from 'next/link'
-import { termsContent } from '@/content/terms'
 import { localeHref, type Locale } from '@/lib/i18n'
+import { getLegalPageContent } from '@/lib/page-content'
 
-export function TermsPage({ locale }: { locale: Locale }) {
-  const content = termsContent[locale]
+export async function TermsPage({ locale }: { locale: Locale }) {
+  const content = (await getLegalPageContent()).terms[locale]
   const en = locale === 'en'
 
   return (
@@ -21,8 +21,8 @@ export function TermsPage({ locale }: { locale: Locale }) {
         <div className="prose legal-copy">
           <p className="legal-effective">{content.effective}</p>
           {content.sections.map((section) => (
-            <section key={section.title}>
-              <h2>{section.title}</h2>
+            <section key={section.heading}>
+              <h2>{section.heading}</h2>
               {section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
             </section>
           ))}

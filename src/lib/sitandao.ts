@@ -16,7 +16,12 @@ export type SitandaoProductCategory = {
   subcategories: { lcid: number; label: string; ids: string[] }[]
 }
 
-export type SitandaoProduct = Omit<Product, 'category'> & {
+type ProductBase = Omit<Product, 'category' | 'subcategory' | 'introHtml' | 'contentHtml' | 'gallery' | 'price' | 'sourceUrl'>
+type SolutionBase = Omit<Solution, 'groupSlug' | 'contentHtml' | 'gallery' | 'sourceUrl'>
+type CaseBase = Omit<Case, 'groupSlug' | 'date' | 'contentHtml' | 'gallery' | 'sourceUrl'>
+type ArticleBase = Omit<Article, 'contentHtml' | 'sourceUrl'>
+
+export type SitandaoProduct = ProductBase & {
   category: string
   categoryLabel: string
   categoryName: string
@@ -32,17 +37,18 @@ export type SitandaoProduct = Omit<Product, 'category'> & {
   price?: string
 }
 
-export type SitandaoSolution = Solution & {
+export type SitandaoSolution = SolutionBase & {
   group: string
   groupSlug: string
   cover: string
   coverThumb: string
   contentHtml: string
   gallery: SitandaoImage[]
+  sourceUrl: string
   itemId: string
 }
 
-export type SitandaoCase = Case & {
+export type SitandaoCase = CaseBase & {
   group: string
   groupSlug: string
   date: string
@@ -50,14 +56,16 @@ export type SitandaoCase = Case & {
   coverThumb: string
   contentHtml: string
   contentGallery: SitandaoImage[]
+  sourceUrl: string
   itemId: string
 }
 
-export type SitandaoArticle = Article & {
+export type SitandaoArticle = ArticleBase & {
   date: string
   cover: string
   coverThumb: string
   contentHtml: string
+  sourceUrl: string
   itemId: string
 }
 

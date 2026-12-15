@@ -39,3 +39,9 @@ export function GalleryRowLabel() {
   const caption = clip(data?.caption, 26)
   return <span>{caption ? `第 ${rowIndex(rowNumber)} 张 · ${caption}` : `第 ${rowIndex(rowNumber)} 张现场照片`}</span>
 }
+
+export function MediaItemRowLabel() {
+  const { data, rowNumber } = useRowLabel<{ label?: string }>()
+  const label = clip(data?.label, 26)
+  return <span>{label ? `第 ${rowIndex(rowNumber)} 张 · ${label}` : `第 ${rowIndex(rowNumber)} 张（点击选择图片）`}</span>
+}

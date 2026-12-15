@@ -111,9 +111,19 @@ export interface Config {
   fallbackLocale: null;
   globals: {
     'site-settings': SiteSetting;
+    'home-page': HomePage;
+    'about-page': AboutPage;
+    'research-page': ResearchPage;
+    'support-page': SupportPage;
+    'legal-pages': LegalPage;
   };
   globalsSelect: {
     'site-settings': SiteSettingsSelect<false> | SiteSettingsSelect<true>;
+    'home-page': HomePageSelect<false> | HomePageSelect<true>;
+    'about-page': AboutPageSelect<false> | AboutPageSelect<true>;
+    'research-page': ResearchPageSelect<false> | ResearchPageSelect<true>;
+    'support-page': SupportPageSelect<false> | SupportPageSelect<true>;
+    'legal-pages': LegalPagesSelect<false> | LegalPagesSelect<true>;
   };
   locale: null;
   widgets: {
@@ -201,6 +211,10 @@ export interface Article {
         id?: string | null;
       }[]
     | null;
+  /**
+   * 保留原站新闻正文与配图；可在此继续编辑或改写。
+   */
+  contentHtml?: string | null;
   coverAlt?: string | null;
   coverAltEn?: string | null;
   seoTitle?: string | null;
@@ -355,6 +369,10 @@ export interface Solution {
    * 每次保存时系统自动记录。
    */
   lastEditedBy?: (number | null) | User;
+  /**
+   * 官网解决方案列表按这个分组展示。
+   */
+  groupSlug: 'ocean' | 'aquaculture' | 'surface-water' | 'groundwater' | 'catering' | 'food-safety';
   subtitle?: string | null;
   audience?: string | null;
   /**
@@ -391,6 +409,24 @@ export interface Solution {
     | {
         heading?: string | null;
         text: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * 保留原站段落、图片与表格排版；保存并发布后显示在方案详情页。
+   */
+  contentHtml?: string | null;
+  /**
+   * 按顺序展示在详情页。新增图片请点「上传图片」；历史图片路径由系统沿用，平时不用改。
+   */
+  gallery?:
+    | {
+        image?: (number | null) | Media;
+        /**
+         * 新图请直接上传，这里不用手动填写。
+         */
+        imagePath?: string | null;
+        label?: string | null;
         id?: string | null;
       }[]
     | null;
@@ -470,26 +506,27 @@ export interface Product {
    */
   lastEditedBy?: (number | null) | User;
   model?: string | null;
-  category:
-    | 'digital-platforms'
-    | 'rapid-testing'
-    | 'online-analysis'
-    | 'spectroscopy'
-    | 'laboratory'
-    | 'forensics'
-    | 'smart-terminals'
-    | 'consumables';
+  category: 'walk' | 'in-situ' | 'aquaculture' | 'estuary' | 'food-safety';
   /**
-   * 留空时按分类推断：数字监管平台=软件，其它=硬件。软件平台不展示型号与版本。
+   * 留空时按分类推断（服务与软件平台除外默认为硬件）。软件平台不展示型号与版本。
    */
   productKind?: ('hardware' | 'software' | 'service') | null;
   deployment?: string | null;
   softwareVersion?: string | null;
   availability?: ('consult' | 'available' | 'custom' | 'discontinued') | null;
+  price?: string | null;
+  /**
+   * 仅在「食品安全检测仪器」分类下填写，用于列表筛选。
+   */
+  subcategory?: ('行业专业定制系列' | '油类质量监测系列' | '粮食质量检测系列' | '农产品/水产品质量安全') | null;
   /**
    * 勾选该产品对应的行业方案后，客户按行业筛选时就能找到它。
    */
   solutions?: (number | Solution)[] | null;
+  /**
+   * 产品详情页顶部的产品简介，可使用 HTML 保留原站排版。
+   */
+  introHtml?: string | null;
   principle?: string | null;
   /**
    * 点开某一条即可修改，点下方按钮可新增一条亮点。
@@ -531,6 +568,24 @@ export interface Product {
     | {
         heading?: string | null;
         text: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * 产品详情页主体内容；保留原站的段落、参数表、证书与图片。
+   */
+  contentHtml?: string | null;
+  /**
+   * 按顺序展示在详情页。新增图片请点「上传图片」；历史图片路径由系统沿用，平时不用改。
+   */
+  gallery?:
+    | {
+        image?: (number | null) | Media;
+        /**
+         * 新图请直接上传，这里不用手动填写。
+         */
+        imagePath?: string | null;
+        label?: string | null;
         id?: string | null;
       }[]
     | null;
@@ -605,6 +660,8 @@ export interface Case {
    * 每次保存时系统自动记录。
    */
   lastEditedBy?: (number | null) | User;
+  groupSlug: 'ocean' | 'aquaculture' | 'water' | 'catering' | 'food-safety';
+  date?: string | null;
   kind?: ('application' | 'research') | null;
   location?: string | null;
   solutions?: (number | Solution)[] | null;
@@ -619,6 +676,10 @@ export interface Case {
         id?: string | null;
       }[]
     | null;
+  /**
+   * 保留原站案例文字、图片和表格；可在此继续编辑或改写。
+   */
+  contentHtml?: string | null;
   /**
    * 可选：补充现场交付或培训照片，会按顺序展示在案例正文下方。
    */
@@ -711,10 +772,10 @@ export interface HomeHighlight {
   /**
    * 优先选择方案或产品，编辑不需要手写链接。
    */
-  linkType: 'school' | 'solution' | 'product' | 'custom';
+  linkType: 'solution' | 'product' | 'custom';
   solution?: (number | null) | Solution;
   /**
-   * 校园专题选填。选中的机型优先展示，其余按产品排序。请在快检产品的应用场景中填写“学校食堂”。
+   * 选择点击后要打开的已发布产品。
    */
   product?: (number | null) | Product;
   /**
@@ -722,17 +783,17 @@ export interface HomeHighlight {
    */
   customHref?: string | null;
   /**
-   * 发布后采用排序最靠前的校园轮播设置。留空沿用默认简介。
-   */
-  schoolIntro?: string | null;
-  /**
-   * 发布后采用排序最靠前的校园轮播设置。留空沿用默认简介。
-   */
-  schoolIntroEn?: string | null;
-  /**
    * 给看不到图片的访客和搜索引擎使用；发布前必填。
    */
   imageAlt: string;
+  /**
+   * 手机端会优先显示这张图；不上传则沿用桌面端图片。
+   */
+  mobileImage?: (number | null) | Media;
+  /**
+   * 旧站移动端图片地址，平时不用填写；换图请用上面的移动端轮播图。
+   */
+  mobileImagePath?: string | null;
   /**
    * 如内容摘自公开报道或旧站链接，可填在这里方便备查，平时留空即可。
    */
@@ -799,6 +860,26 @@ export interface Resource {
    * 点「创建新条目」从电脑上传 PDF 或说明文件，或点「从现有中选择」选用已传文件。
    */
   file?: (number | null) | Media;
+  /**
+   * 已放在网站 public 目录的历史资料文件，或无需上传到图库的外部文件地址。
+   */
+  fileUrl?: string | null;
+  fileLabel?: string | null;
+  fileSize?: string | null;
+  /**
+   * 按顺序展示在详情页。新增图片请点「上传图片」；历史图片路径由系统沿用，平时不用改。
+   */
+  images?:
+    | {
+        image?: (number | null) | Media;
+        /**
+         * 新图请直接上传，这里不用手动填写。
+         */
+        imagePath?: string | null;
+        label?: string | null;
+        id?: string | null;
+      }[]
+    | null;
   versionLabel?: string | null;
   /**
    * 选了对应产品后，该文件也会自动出现在对应产品详情页的「资料下载」栏里。
@@ -1154,6 +1235,7 @@ export interface ArticlesSelect<T extends boolean = true> {
         text?: T;
         id?: T;
       };
+  contentHtml?: T;
   coverAlt?: T;
   coverAltEn?: T;
   seoTitle?: T;
@@ -1198,7 +1280,10 @@ export interface ProductsSelect<T extends boolean = true> {
   deployment?: T;
   softwareVersion?: T;
   availability?: T;
+  price?: T;
+  subcategory?: T;
   solutions?: T;
+  introHtml?: T;
   principle?: T;
   features?:
     | T
@@ -1226,6 +1311,15 @@ export interface ProductsSelect<T extends boolean = true> {
     | {
         heading?: T;
         text?: T;
+        id?: T;
+      };
+  contentHtml?: T;
+  gallery?:
+    | T
+    | {
+        image?: T;
+        imagePath?: T;
+        label?: T;
         id?: T;
       };
   coverAlt?: T;
@@ -1266,6 +1360,7 @@ export interface SolutionsSelect<T extends boolean = true> {
   publishAttempts?: T;
   lastPublishError?: T;
   lastEditedBy?: T;
+  groupSlug?: T;
   subtitle?: T;
   audience?: T;
   painPoints?:
@@ -1291,6 +1386,15 @@ export interface SolutionsSelect<T extends boolean = true> {
     | {
         heading?: T;
         text?: T;
+        id?: T;
+      };
+  contentHtml?: T;
+  gallery?:
+    | T
+    | {
+        image?: T;
+        imagePath?: T;
+        label?: T;
         id?: T;
       };
   coverAlt?: T;
@@ -1332,6 +1436,8 @@ export interface CasesSelect<T extends boolean = true> {
   publishAttempts?: T;
   lastPublishError?: T;
   lastEditedBy?: T;
+  groupSlug?: T;
+  date?: T;
   kind?: T;
   location?: T;
   solutions?: T;
@@ -1343,6 +1449,7 @@ export interface CasesSelect<T extends boolean = true> {
         text?: T;
         id?: T;
       };
+  contentHtml?: T;
   gallery?:
     | T
     | {
@@ -1394,9 +1501,9 @@ export interface HomeHighlightsSelect<T extends boolean = true> {
   solution?: T;
   product?: T;
   customHref?: T;
-  schoolIntro?: T;
-  schoolIntroEn?: T;
   imageAlt?: T;
+  mobileImage?: T;
+  mobileImagePath?: T;
   sourceUrl?: T;
   slug?: T;
   imagePath?: T;
@@ -1427,6 +1534,17 @@ export interface ResourcesSelect<T extends boolean = true> {
   lastPublishError?: T;
   lastEditedBy?: T;
   file?: T;
+  fileUrl?: T;
+  fileLabel?: T;
+  fileSize?: T;
+  images?:
+    | T
+    | {
+        image?: T;
+        imagePath?: T;
+        label?: T;
+        id?: T;
+      };
   versionLabel?: T;
   products?: T;
   sourceUrl?: T;
@@ -1652,7 +1770,7 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
   createdAt?: T;
 }
 /**
- * 在这里修改公司全称、咨询电话、联系邮箱、办公/实验中心地址和页面底部备案号，点右上角「保存」后全站会自动更新。
+ * 在这里修改公司全称、合作公司、咨询电话、销售热线、联系邮箱、办公/实验中心地址和页面底部备案号，点右上角「保存」后全站会自动更新。
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "site-settings".
@@ -1660,12 +1778,429 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
 export interface SiteSetting {
   id: number;
   companyName: string;
+  partnerName?: string | null;
   phone: string;
-  email: string;
+  salesPhone?: string | null;
+  email?: string | null;
+  fax?: string | null;
   address?: string | null;
   labAddress?: string | null;
   icp?: string | null;
   securityRegistration?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * 修改后点右上角「保存」，公开页会在下一次请求更新。
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "home-page".
+ */
+export interface HomePage {
+  id: number;
+  /**
+   * 上传后优先使用此图片。
+   */
+  heroImage?: (number | null) | Media;
+  /**
+   * 例如 /spaq/brand/hero-buoy.webp。上传新图后这里可不改。
+   */
+  heroImagePath?: string | null;
+  heroImageAltZh?: string | null;
+  heroImageAltEn?: string | null;
+  heroTrustZh?: string | null;
+  heroTrustEn?: string | null;
+  heroTitleZh?: string | null;
+  heroTitleEn?: string | null;
+  heroDescriptionZh?: string | null;
+  heroDescriptionEn?: string | null;
+  heroPrimaryLabelZh?: string | null;
+  heroPrimaryLabelEn?: string | null;
+  heroPrimaryHref?: string | null;
+  heroSecondaryLabelZh?: string | null;
+  heroSecondaryLabelEn?: string | null;
+  heroSecondaryHref?: string | null;
+  heroSpotlightLabelZh?: string | null;
+  heroSpotlightLabelEn?: string | null;
+  heroSpotlightHref?: string | null;
+  heroSpotlightTextZh?: string | null;
+  heroSpotlightTextEn?: string | null;
+  seoTitle?: string | null;
+  seoDescription?: string | null;
+  capabilitiesTitleZh?: string | null;
+  capabilitiesTitleEn?: string | null;
+  capabilitiesIntroZh?: string | null;
+  capabilitiesIntroEn?: string | null;
+  milestones?:
+    | {
+        year?: string | null;
+        titleZh?: string | null;
+        titleEn?: string | null;
+        detailZh?: string | null;
+        detailEn?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  strengths?:
+    | {
+        valueZh?: string | null;
+        valueEn?: string | null;
+        titleZh?: string | null;
+        titleEn?: string | null;
+        detailZh?: string | null;
+        detailEn?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  applicationsTitleZh?: string | null;
+  applicationsTitleEn?: string | null;
+  applicationsBrowseHeadingZh?: string | null;
+  applicationsBrowseHeadingEn?: string | null;
+  applicationsEmptyZh?: string | null;
+  applicationsEmptyEn?: string | null;
+  productsTitleZh?: string | null;
+  productsTitleEn?: string | null;
+  productsLinkZh?: string | null;
+  productsLinkEn?: string | null;
+  casesTitleZh?: string | null;
+  casesTitleEn?: string | null;
+  casesLinkZh?: string | null;
+  casesLinkEn?: string | null;
+  /**
+   * 按选择顺序展示；不选时首页不显示案例。
+   */
+  featuredCases?: (number | Case)[] | null;
+  aboutTitleZh?: string | null;
+  aboutTitleEn?: string | null;
+  /**
+   * 上传后优先使用此图片。
+   */
+  aboutImage?: (number | null) | Media;
+  /**
+   * 例如 /spaq/brand/hero-buoy.webp。上传新图后这里可不改。
+   */
+  aboutImagePath?: string | null;
+  aboutImageAltZh?: string | null;
+  aboutImageAltEn?: string | null;
+  aboutCopyZh?: string | null;
+  aboutCopyEn?: string | null;
+  credentials?:
+    | {
+        textZh?: string | null;
+        textEn?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  credentialsLinkZh?: string | null;
+  credentialsLinkEn?: string | null;
+  companyLinkZh?: string | null;
+  companyLinkEn?: string | null;
+  /**
+   * 上传后优先使用此图片。
+   */
+  qrImage?: (number | null) | Media;
+  /**
+   * 例如 /spaq/brand/hero-buoy.webp。上传新图后这里可不改。
+   */
+  qrImagePath?: string | null;
+  qrTitleZh?: string | null;
+  qrTitleEn?: string | null;
+  qrNoteZh?: string | null;
+  qrNoteEn?: string | null;
+  contactTitleZh?: string | null;
+  contactTitleEn?: string | null;
+  contactDescriptionZh?: string | null;
+  contactDescriptionEn?: string | null;
+  contactButtonZh?: string | null;
+  contactButtonEn?: string | null;
+  contactHref?: string | null;
+  internationalTitle?: string | null;
+  internationalText?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * 修改后点右上角「保存」，公开页会在下一次请求更新。
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "about-page".
+ */
+export interface AboutPage {
+  id: number;
+  /**
+   * 上传后优先使用此图片。
+   */
+  profileImage?: (number | null) | Media;
+  /**
+   * 例如 /spaq/brand/hero-buoy.webp。上传新图后这里可不改。
+   */
+  profileImagePath?: string | null;
+  profileImageAltZh?: string | null;
+  profileImageAltEn?: string | null;
+  profileHeadingZh?: string | null;
+  profileHeadingEn?: string | null;
+  /**
+   * 每一条显示为一个独立段落。
+   */
+  profileZh?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * 每一条显示为一个独立段落。
+   */
+  profileEn?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  coreTitleZh?: string | null;
+  coreTitleEn?: string | null;
+  coreDescriptionZh?: string | null;
+  coreDescriptionEn?: string | null;
+  capabilities?:
+    | {
+        titleZh?: string | null;
+        titleEn?: string | null;
+        text?: string | null;
+        href?: string | null;
+        linkZh?: string | null;
+        linkEn?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  cultureTitleZh?: string | null;
+  cultureTitleEn?: string | null;
+  cultureDescriptionZh?: string | null;
+  cultureDescriptionEn?: string | null;
+  culture?:
+    | {
+        title?: string | null;
+        text?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  historyTitleZh?: string | null;
+  historyTitleEn?: string | null;
+  historyDescriptionZh?: string | null;
+  historyDescriptionEn?: string | null;
+  history?:
+    | {
+        period?: string | null;
+        text?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  partnersTitleZh?: string | null;
+  partnersTitleEn?: string | null;
+  partnersDescriptionZh?: string | null;
+  partnersDescriptionEn?: string | null;
+  partners?:
+    | {
+        nameZh?: string | null;
+        nameEn?: string | null;
+        text?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  qualificationPartnersTitleZh?: string | null;
+  qualificationPartnersTitleEn?: string | null;
+  qualificationPartnersDescriptionZh?: string | null;
+  qualificationPartnersDescriptionEn?: string | null;
+  honorsTitleZh?: string | null;
+  honorsTitleEn?: string | null;
+  honorsDescriptionZh?: string | null;
+  honorsDescriptionEn?: string | null;
+  honorsSourceNoteZh?: string | null;
+  honorsSourceNoteEn?: string | null;
+  honors?:
+    | {
+        title?: string | null;
+        /**
+         * 上传后优先使用此图片。
+         */
+        image?: (number | null) | Media;
+        /**
+         * 例如 /spaq/brand/hero-buoy.webp。上传新图后这里可不改。
+         */
+        imagePath?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  locationTitleZh?: string | null;
+  locationTitleEn?: string | null;
+  locationNoteZh?: string | null;
+  locationNoteEn?: string | null;
+  serviceNetworkZh?: string | null;
+  serviceNetworkEn?: string | null;
+  serviceNetworkNoteZh?: string | null;
+  serviceNetworkNoteEn?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * 修改后点右上角「保存」，公开页会在下一次请求更新。
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "research-page".
+ */
+export interface ResearchPage {
+  id: number;
+  directionsTitleZh?: string | null;
+  directionsTitleEn?: string | null;
+  directionsDescriptionZh?: string | null;
+  directionsDescriptionEn?: string | null;
+  directions?:
+    | {
+        icon?: ('flask' | 'workflow' | 'map-pin') | null;
+        badge?: string | null;
+        href?: string | null;
+        title?: string | null;
+        text?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  focusTitleZh?: string | null;
+  focusTitleEn?: string | null;
+  focusTextZh?: string | null;
+  focusTextEn?: string | null;
+  /**
+   * 上传后优先使用此图片。
+   */
+  focusImage?: (number | null) | Media;
+  /**
+   * 例如 /spaq/brand/hero-buoy.webp。上传新图后这里可不改。
+   */
+  focusImagePath?: string | null;
+  focusImageAltZh?: string | null;
+  focusImageAltEn?: string | null;
+  focusLinkZh?: string | null;
+  focusLinkEn?: string | null;
+  processTitleZh?: string | null;
+  processTitleEn?: string | null;
+  processDescriptionZh?: string | null;
+  processDescriptionEn?: string | null;
+  process?:
+    | {
+        title?: string | null;
+        text?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  contactTitleZh?: string | null;
+  contactTitleEn?: string | null;
+  contactDescriptionZh?: string | null;
+  contactDescriptionEn?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * 修改后点右上角「保存」，公开页会在下一次请求更新。
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "support-page".
+ */
+export interface SupportPage {
+  id: number;
+  networkTitleZh?: string | null;
+  networkTitleEn?: string | null;
+  networkDescriptionZh?: string | null;
+  networkDescriptionEn?: string | null;
+  cards?:
+    | {
+        title?: string | null;
+        text?: string | null;
+        href?: string | null;
+        link?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * 上传后优先使用此图片。
+   */
+  flowImage?: (number | null) | Media;
+  /**
+   * 例如 /spaq/brand/hero-buoy.webp。上传新图后这里可不改。
+   */
+  flowImagePath?: string | null;
+  flowImageAltZh?: string | null;
+  flowImageAltEn?: string | null;
+  documentsTitleZh?: string | null;
+  documentsTitleEn?: string | null;
+  documentsDescriptionZh?: string | null;
+  documentsDescriptionEn?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * 修改后点右上角「保存」，公开页会在下一次请求更新。
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "legal-pages".
+ */
+export interface LegalPage {
+  id: number;
+  termsTitle?: string | null;
+  termsIntro?: string | null;
+  termsEffective?: string | null;
+  /**
+   * 每个章节之间会自动排版；正文中的空行会拆成多个自然段。
+   */
+  termsSections?:
+    | {
+        heading: string;
+        /**
+         * 段落之间空一行。
+         */
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  termsTitleEn?: string | null;
+  termsIntroEn?: string | null;
+  termsEffectiveEn?: string | null;
+  /**
+   * 每个章节之间会自动排版；正文中的空行会拆成多个自然段。
+   */
+  termsSectionsEn?:
+    | {
+        heading: string;
+        /**
+         * 段落之间空一行。
+         */
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * 每个章节之间会自动排版；正文中的空行会拆成多个自然段。
+   */
+  privacySections?:
+    | {
+        heading: string;
+        /**
+         * 段落之间空一行。
+         */
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * 每个章节之间会自动排版；正文中的空行会拆成多个自然段。
+   */
+  privacySectionsEn?:
+    | {
+        heading: string;
+        /**
+         * 段落之间空一行。
+         */
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -1675,12 +2210,344 @@ export interface SiteSetting {
  */
 export interface SiteSettingsSelect<T extends boolean = true> {
   companyName?: T;
+  partnerName?: T;
   phone?: T;
+  salesPhone?: T;
   email?: T;
+  fax?: T;
   address?: T;
   labAddress?: T;
   icp?: T;
   securityRegistration?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "home-page_select".
+ */
+export interface HomePageSelect<T extends boolean = true> {
+  heroImage?: T;
+  heroImagePath?: T;
+  heroImageAltZh?: T;
+  heroImageAltEn?: T;
+  heroTrustZh?: T;
+  heroTrustEn?: T;
+  heroTitleZh?: T;
+  heroTitleEn?: T;
+  heroDescriptionZh?: T;
+  heroDescriptionEn?: T;
+  heroPrimaryLabelZh?: T;
+  heroPrimaryLabelEn?: T;
+  heroPrimaryHref?: T;
+  heroSecondaryLabelZh?: T;
+  heroSecondaryLabelEn?: T;
+  heroSecondaryHref?: T;
+  heroSpotlightLabelZh?: T;
+  heroSpotlightLabelEn?: T;
+  heroSpotlightHref?: T;
+  heroSpotlightTextZh?: T;
+  heroSpotlightTextEn?: T;
+  seoTitle?: T;
+  seoDescription?: T;
+  capabilitiesTitleZh?: T;
+  capabilitiesTitleEn?: T;
+  capabilitiesIntroZh?: T;
+  capabilitiesIntroEn?: T;
+  milestones?:
+    | T
+    | {
+        year?: T;
+        titleZh?: T;
+        titleEn?: T;
+        detailZh?: T;
+        detailEn?: T;
+        id?: T;
+      };
+  strengths?:
+    | T
+    | {
+        valueZh?: T;
+        valueEn?: T;
+        titleZh?: T;
+        titleEn?: T;
+        detailZh?: T;
+        detailEn?: T;
+        id?: T;
+      };
+  applicationsTitleZh?: T;
+  applicationsTitleEn?: T;
+  applicationsBrowseHeadingZh?: T;
+  applicationsBrowseHeadingEn?: T;
+  applicationsEmptyZh?: T;
+  applicationsEmptyEn?: T;
+  productsTitleZh?: T;
+  productsTitleEn?: T;
+  productsLinkZh?: T;
+  productsLinkEn?: T;
+  casesTitleZh?: T;
+  casesTitleEn?: T;
+  casesLinkZh?: T;
+  casesLinkEn?: T;
+  featuredCases?: T;
+  aboutTitleZh?: T;
+  aboutTitleEn?: T;
+  aboutImage?: T;
+  aboutImagePath?: T;
+  aboutImageAltZh?: T;
+  aboutImageAltEn?: T;
+  aboutCopyZh?: T;
+  aboutCopyEn?: T;
+  credentials?:
+    | T
+    | {
+        textZh?: T;
+        textEn?: T;
+        id?: T;
+      };
+  credentialsLinkZh?: T;
+  credentialsLinkEn?: T;
+  companyLinkZh?: T;
+  companyLinkEn?: T;
+  qrImage?: T;
+  qrImagePath?: T;
+  qrTitleZh?: T;
+  qrTitleEn?: T;
+  qrNoteZh?: T;
+  qrNoteEn?: T;
+  contactTitleZh?: T;
+  contactTitleEn?: T;
+  contactDescriptionZh?: T;
+  contactDescriptionEn?: T;
+  contactButtonZh?: T;
+  contactButtonEn?: T;
+  contactHref?: T;
+  internationalTitle?: T;
+  internationalText?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "about-page_select".
+ */
+export interface AboutPageSelect<T extends boolean = true> {
+  profileImage?: T;
+  profileImagePath?: T;
+  profileImageAltZh?: T;
+  profileImageAltEn?: T;
+  profileHeadingZh?: T;
+  profileHeadingEn?: T;
+  profileZh?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  profileEn?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  coreTitleZh?: T;
+  coreTitleEn?: T;
+  coreDescriptionZh?: T;
+  coreDescriptionEn?: T;
+  capabilities?:
+    | T
+    | {
+        titleZh?: T;
+        titleEn?: T;
+        text?: T;
+        href?: T;
+        linkZh?: T;
+        linkEn?: T;
+        id?: T;
+      };
+  cultureTitleZh?: T;
+  cultureTitleEn?: T;
+  cultureDescriptionZh?: T;
+  cultureDescriptionEn?: T;
+  culture?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+        id?: T;
+      };
+  historyTitleZh?: T;
+  historyTitleEn?: T;
+  historyDescriptionZh?: T;
+  historyDescriptionEn?: T;
+  history?:
+    | T
+    | {
+        period?: T;
+        text?: T;
+        id?: T;
+      };
+  partnersTitleZh?: T;
+  partnersTitleEn?: T;
+  partnersDescriptionZh?: T;
+  partnersDescriptionEn?: T;
+  partners?:
+    | T
+    | {
+        nameZh?: T;
+        nameEn?: T;
+        text?: T;
+        id?: T;
+      };
+  qualificationPartnersTitleZh?: T;
+  qualificationPartnersTitleEn?: T;
+  qualificationPartnersDescriptionZh?: T;
+  qualificationPartnersDescriptionEn?: T;
+  honorsTitleZh?: T;
+  honorsTitleEn?: T;
+  honorsDescriptionZh?: T;
+  honorsDescriptionEn?: T;
+  honorsSourceNoteZh?: T;
+  honorsSourceNoteEn?: T;
+  honors?:
+    | T
+    | {
+        title?: T;
+        image?: T;
+        imagePath?: T;
+        id?: T;
+      };
+  locationTitleZh?: T;
+  locationTitleEn?: T;
+  locationNoteZh?: T;
+  locationNoteEn?: T;
+  serviceNetworkZh?: T;
+  serviceNetworkEn?: T;
+  serviceNetworkNoteZh?: T;
+  serviceNetworkNoteEn?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "research-page_select".
+ */
+export interface ResearchPageSelect<T extends boolean = true> {
+  directionsTitleZh?: T;
+  directionsTitleEn?: T;
+  directionsDescriptionZh?: T;
+  directionsDescriptionEn?: T;
+  directions?:
+    | T
+    | {
+        icon?: T;
+        badge?: T;
+        href?: T;
+        title?: T;
+        text?: T;
+        id?: T;
+      };
+  focusTitleZh?: T;
+  focusTitleEn?: T;
+  focusTextZh?: T;
+  focusTextEn?: T;
+  focusImage?: T;
+  focusImagePath?: T;
+  focusImageAltZh?: T;
+  focusImageAltEn?: T;
+  focusLinkZh?: T;
+  focusLinkEn?: T;
+  processTitleZh?: T;
+  processTitleEn?: T;
+  processDescriptionZh?: T;
+  processDescriptionEn?: T;
+  process?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+        id?: T;
+      };
+  contactTitleZh?: T;
+  contactTitleEn?: T;
+  contactDescriptionZh?: T;
+  contactDescriptionEn?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "support-page_select".
+ */
+export interface SupportPageSelect<T extends boolean = true> {
+  networkTitleZh?: T;
+  networkTitleEn?: T;
+  networkDescriptionZh?: T;
+  networkDescriptionEn?: T;
+  cards?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+        href?: T;
+        link?: T;
+        id?: T;
+      };
+  flowImage?: T;
+  flowImagePath?: T;
+  flowImageAltZh?: T;
+  flowImageAltEn?: T;
+  documentsTitleZh?: T;
+  documentsTitleEn?: T;
+  documentsDescriptionZh?: T;
+  documentsDescriptionEn?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "legal-pages_select".
+ */
+export interface LegalPagesSelect<T extends boolean = true> {
+  termsTitle?: T;
+  termsIntro?: T;
+  termsEffective?: T;
+  termsSections?:
+    | T
+    | {
+        heading?: T;
+        text?: T;
+        id?: T;
+      };
+  termsTitleEn?: T;
+  termsIntroEn?: T;
+  termsEffectiveEn?: T;
+  termsSectionsEn?:
+    | T
+    | {
+        heading?: T;
+        text?: T;
+        id?: T;
+      };
+  privacySections?:
+    | T
+    | {
+        heading?: T;
+        text?: T;
+        id?: T;
+      };
+  privacySectionsEn?:
+    | T
+    | {
+        heading?: T;
+        text?: T;
+        id?: T;
+      };
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

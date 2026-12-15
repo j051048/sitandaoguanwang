@@ -17,6 +17,7 @@ import { ProductLocaleTabs as ProductLocaleTabs_b8fd29944b7629ea62cbd1705260537b
 import { ProductCoverPreview as ProductCoverPreview_99aa747aa168771bc32f6a7bf6f3042a } from '../../../cms/ProductCoverPreview'
 import { TextItemRowLabel as TextItemRowLabel_c64bcc742bbc231c3e9863c579df1c62 } from '../../../cms/ArrayRowLabels'
 import { ParamRowLabel as ParamRowLabel_c64bcc742bbc231c3e9863c579df1c62 } from '../../../cms/ArrayRowLabels'
+import { MediaItemRowLabel as MediaItemRowLabel_c64bcc742bbc231c3e9863c579df1c62 } from '../../../cms/ArrayRowLabels'
 import { ProductListView as ProductListView_22fe94b15a5caa6def831aac0ccf8bb2 } from '../../../cms/ProductListView'
 import { GalleryRowLabel as GalleryRowLabel_c64bcc742bbc231c3e9863c579df1c62 } from '../../../cms/ArrayRowLabels'
 import { HomeSlidePreview as HomeSlidePreview_c691394f750352191d8b2c19c1cf8604 } from '../../../cms/HomeSlidePreview'
@@ -61,6 +62,7 @@ export const importMap = {
   "/cms/ProductCoverPreview#ProductCoverPreview": ProductCoverPreview_99aa747aa168771bc32f6a7bf6f3042a,
   "/cms/ArrayRowLabels#TextItemRowLabel": TextItemRowLabel_c64bcc742bbc231c3e9863c579df1c62,
   "/cms/ArrayRowLabels#ParamRowLabel": ParamRowLabel_c64bcc742bbc231c3e9863c579df1c62,
+  "/cms/ArrayRowLabels#MediaItemRowLabel": MediaItemRowLabel_c64bcc742bbc231c3e9863c579df1c62,
   "/cms/ProductListView#ProductListView": ProductListView_22fe94b15a5caa6def831aac0ccf8bb2,
   "/cms/ArrayRowLabels#GalleryRowLabel": GalleryRowLabel_c64bcc742bbc231c3e9863c579df1c62,
   "/cms/HomeSlidePreview#HomeSlidePreview": HomeSlidePreview_c691394f750352191d8b2c19c1cf8604,

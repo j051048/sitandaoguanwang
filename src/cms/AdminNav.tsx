@@ -7,19 +7,24 @@ import { useNav } from '@payloadcms/ui'
 import {
   BarChart3,
   BookOpen,
+  Building2,
   CheckSquare2,
   ChevronRight,
 
   FileText,
+  FlaskConical,
   FolderOpen,
   GalleryHorizontalEnd,
   Gauge,
   Image as ImageIcon,
   Inbox,
   LayoutDashboard,
+  LayoutTemplate,
+  LifeBuoy,
   Package,
   PanelsTopLeft,
   SearchCheck,
+  Scale,
   Settings2,
   Sparkles,
   Tags,
@@ -37,8 +42,17 @@ const CONTENT_LINKS = [
   { href: '/admin/collections/solutions', label: '方案', icon: PanelsTopLeft },
   { href: '/admin/collections/cases', label: '案例', icon: FolderOpen },
   { href: '/admin/collections/home-highlights', label: '首页轮播', icon: GalleryHorizontalEnd },
+  { href: '/admin/collections/resources', label: '资料下载', icon: BookOpen },
 
   { href: '/admin/collections/media', label: '图片与文件', icon: ImageIcon },
+]
+
+const PAGE_LINKS = [
+  { href: '/admin/globals/home-page', label: '首页内容', icon: LayoutTemplate },
+  { href: '/admin/globals/about-page', label: '关于我们页面', icon: Building2 },
+  { href: '/admin/globals/research-page', label: '技术与研发页面', icon: FlaskConical },
+  { href: '/admin/globals/support-page', label: '服务与支持页面', icon: LifeBuoy },
+  { href: '/admin/globals/legal-pages', label: '法律与隐私', icon: Scale },
 ]
 
 const CLIENT_LINKS = [
@@ -137,6 +151,15 @@ export function AdminNav() {
             <span>{label}</span>
             {href.endsWith('/products') && counts.products > 0 && <em>{counts.products}</em>}
             {href.endsWith('/articles') && counts.articles > 0 && <em>{counts.articles}</em>}
+            <ChevronRight className="zhz-admin-nav__chevron" size={14} aria-hidden="true" />
+          </Link>
+        ))}
+
+        <p className="zhz-admin-nav__label">页面</p>
+        {PAGE_LINKS.map(({ href, label, icon: Icon }) => (
+          <Link key={href} className={`zhz-admin-nav__item${isActive(pathname, href) ? ' is-active' : ''}`} href={href}>
+            <Icon size={18} aria-hidden="true" />
+            <span>{label}</span>
             <ChevronRight className="zhz-admin-nav__chevron" size={14} aria-hidden="true" />
           </Link>
         ))}

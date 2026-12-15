@@ -149,7 +149,9 @@ export function QuickSearch({ locale }: { locale: Locale }) {
         aria-expanded={open}
         onClick={() => setOpen(true)}
       >
-        <Search size={18} />
+        <Search size={16} aria-hidden="true" />
+        <span className="quick-search-placeholder">{en ? 'Search models…' : '搜索型号 / 方案…'}</span>
+        <kbd className="quick-search-kbd">Ctrl K</kbd>
       </button>
       {open && createPortal(
         <div className="quick-search-layer" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) closeSearch(true) }}>

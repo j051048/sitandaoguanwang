@@ -25,13 +25,12 @@ test('产品缺字段时给出可定位的问题', () => {
     collection: 'products',
     title: '  ',
     slug: '',
-    model: '',
     category: '',
     description: '太短',
     image: null,
     imagePath: null,
   })
-  assert.deepEqual(problems.map(item => item.path), ['title', 'slug', 'model', 'category', 'description', 'image', 'evidence'])
+  assert.deepEqual(problems.map(item => item.path), ['title', 'slug', 'category', 'description', 'image', 'evidence'])
   assert.ok(problems.every(item => item.message.length > 8 && item.label.length > 0))
 })
 
@@ -45,9 +44,10 @@ test('发布断言区分权限与内容问题', () => {
     (error: unknown) => error instanceof PublicationError && error.status === 403,
   )
   assert.throws(
-    () => assertPublication({ ...product, status: 'published', role: 'admin', model: '' }),
-    (error: unknown) => error instanceof PublicationError && error.status === 400 && error.errors[0]?.path === 'model',
+    () => assertPublication({ ...product, status: 'published', role: 'admin', category: '' }),
+    (error: unknown) => error instanceof PublicationError && error.status === 400 && error.errors[0]?.path === 'category',
   )
+  assert.doesNotThrow(() => assertPublication({ ...product, status: 'published', role: 'admin', model: '' }))
   assert.doesNotThrow(() => assertPublication({ ...product, status: 'published', role: 'admin' }))
   assert.doesNotThrow(() => assertPublication({ ...product, status: 'draft', role: 'editor' }))
 })
@@ -55,6 +55,6 @@ test('发布断言区分权限与内容问题', () => {
 test('发布提示对编辑与审核角色措辞不同', () => {
   const editorHint = publicationHint({ ...product, role: 'editor' })
   assert.match(editorHint, /草稿|审核/)
-  const adminHint = publicationHint({ ...product, role: 'admin', model: '' })
-  assert.match(adminHint, /型号/)
+  const adminHint = publicationHint({ ...product, role: 'admin', category: '' })
+  assert.match(adminHint, /分类/)
 })

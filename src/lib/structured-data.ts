@@ -89,7 +89,7 @@ export function articleJsonLd(doc: Article | Case, siteUrl: string, path: string
   }
 }
 
-export function solutionJsonLd(solution: Solution, siteUrl: string, path: string): JsonLd {
+export function solutionJsonLd(solution: Pick<Solution, 'title' | 'description'>, siteUrl: string, path: string): JsonLd {
   return {
     '@context': 'https://schema.org',
     '@type': 'Service',
