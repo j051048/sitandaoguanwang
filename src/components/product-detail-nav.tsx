@@ -1,6 +1,6 @@
 'use client'
 
-import { Suspense, useEffect, useState, type ReactNode } from 'react'
+import { Suspense, useEffect, useState } from 'react'
 import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
 import { ArrowUpRight } from 'lucide-react'
@@ -33,21 +33,6 @@ export function ProductInquiryLink({ contactHref, schoolHref, askLabel, stuck }:
       tabIndex={stuck === false ? -1 : undefined} aria-hidden={stuck === false || undefined}>
       <span>{askLabel}</span>
       <ArrowUpRight size={stuck === undefined ? 18 : 15} aria-hidden="true" />
-    </Link>
-  </>
-}
-
-export function ProductContextLink({ contactHref, schoolHref, className, children }: {
-  contactHref: string
-  schoolHref: string
-  className?: string
-  children: ReactNode
-}) {
-  const [school, setSchool] = useState(false)
-  return <>
-    <Suspense fallback={null}><ObserveContext onChange={setSchool} /></Suspense>
-    <Link href={school ? schoolHref : contactHref} className={className}>
-      {children}
     </Link>
   </>
 }

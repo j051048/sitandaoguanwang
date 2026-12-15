@@ -861,6 +861,7 @@ export const Resources = content(
   ['title', 'versionLabel', '_status', 'updatedAt'],
   {
     hideCover: true,
+    hidden: true,
     description: '在这里上传给客户下载的产品彩页、规格书或使用手册。填好资料名称、上传文件并点右上角「发布到官网」，客户就能在官网「服务与资料」及对应产品页下载。',
   },
 )

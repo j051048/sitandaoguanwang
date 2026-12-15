@@ -41,20 +41,20 @@ function modeCopy(mode: InquiryMode, en: boolean): ModeCopy {
   if (mode === 'quote') return en ? {
     title: 'Request a quote', intro: 'Confirm the product or configuration you need. The quote will carry the exact model you were viewing.',
     next: 'We will confirm model, quantity and delivery scope before quoting.',
-    subjectLabel: 'Product or configuration to quote', subjectPlaceholder: 'e.g. FD-F-Pro portable Raman spectrometer',
+    subjectLabel: 'Product or configuration to quote', subjectPlaceholder: 'e.g. iSEA STD 900 seawater nutrient analyser',
   } : {
     title: '获取报价', intro: '确认产品或配置后联系我们。报价会带上您正在查看的型号，减少来回核对。',
     next: '报价前我们会先确认型号、数量与交付范围。',
-    subjectLabel: '要报价的产品或配置', subjectPlaceholder: '例如：FD-F-Pro 便携式拉曼光谱仪',
+    subjectLabel: '要报价的产品或配置', subjectPlaceholder: '例如：iSEA STD 900 海水营养盐自动分析仪',
   }
   if (mode === 'device') return en ? {
     title: 'Connect existing equipment', intro: 'Leave a contact and briefly describe the equipment or platform you already run. Model unknown is fine — we will help check it.',
     next: 'The integration review starts with brands, interfaces and data ownership.',
-    subjectLabel: 'Equipment or platform name', subjectPlaceholder: 'e.g. existing sample cabinet, quick-test station, canteen platform',
+    subjectLabel: 'Equipment or platform name', subjectPlaceholder: 'e.g. existing water-quality station, laboratory analyser or monitoring platform',
   } : {
     title: '已有设备接入', intro: '先留联系方式，简单说说现有设备或平台即可。不清楚型号也没关系，我们会帮您核对。',
     next: '接入评估会先核对现有品牌、接口与数据归属。',
-    subjectLabel: '设备或平台名称', subjectPlaceholder: '例如：现有留样柜、快检工位、食堂管理平台',
+    subjectLabel: '设备或平台名称', subjectPlaceholder: '例如：现有水质在线监测站、实验室分析仪或监测平台',
   }
   if (mode === 'plan') return en ? {
     title: 'Plan my scenario', intro: 'Choose a scenario and leave a contact. We will suggest a configuration for that setting.',
@@ -231,7 +231,7 @@ export function InquiryForm({ selector, requireReview, onSelectionChange, onSele
         {field('scenario').error}
       </label>}
       {activeMode === 'device' && <label htmlFor="inquiry-device" className="wide">{en ? 'Current equipment or platform' : '现有设备或平台情况'} *
-        <textarea id="inquiry-device" name="deviceNote" aria-label={en ? 'Current equipment or platform *' : '现有设备或平台情况 *'} aria-invalid={field('deviceNote').invalid} aria-describedby={field('deviceNote').describedBy} required maxLength={500} rows={3} placeholder={en ? 'e.g. an existing sample cabinet and quick-test station; model unknown is fine.' : '例如：现有留样柜、快检工位；不清楚型号可写“不清楚型号”。'} />
+        <textarea id="inquiry-device" name="deviceNote" aria-label={en ? 'Current equipment or platform *' : '现有设备或平台情况 *'} aria-invalid={field('deviceNote').invalid} aria-describedby={field('deviceNote').describedBy} required maxLength={500} rows={3} placeholder={en ? 'e.g. existing water-quality monitoring station or laboratory analyser; model unknown is fine.' : '例如：现有水质在线监测站或实验室分析仪；不清楚型号可写“不清楚型号”。'} />
         {field('deviceNote').error}
       </label>}
       {copy.subjectLabel && <label htmlFor="inquiry-subject" className="wide">{copy.subjectLabel}{activeMode === 'quote' ? '' : ''}

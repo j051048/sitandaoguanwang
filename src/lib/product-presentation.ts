@@ -51,5 +51,6 @@ export function productName(product: ProductText) {
 }
 export function productPurpose(product: ProductText, locale: Locale = 'zh') {
   if (locale === 'en' && productPurposeEn[product.slug]) return productPurposeEn[product.slug]
+  if (/^\d+$/.test(product.slug)) return product.description
   return purposes[product.slug] || product.description.split(/[。！？]/)[0].slice(0, 30) + '。'
 }

@@ -172,7 +172,7 @@ async function auditUrl(target: Target, checkedAt: string): Promise<AuditResult>
   const expectedType = target.kind === 'product' ? 'Product' : target.kind === 'article' || target.kind === 'case' ? 'Article' : target.kind === 'solution' ? 'Service' : null
   const schemaDetail = expectedType ? `${types.has(expectedType) ? '包含' : '缺少'} ${expectedType}；已发现 ${[...types].join('、') || '无'}` : `已发现 ${[...types].join('、') || '无'}`
   add('structured', expectedType ? (types.has(expectedType) ? 'pass' : 'fail') : (types.has('Organization') ? 'pass' : 'warn'), schemaDetail, expectedType && !types.has(expectedType) ? `补充 ${expectedType} JSON-LD，使用已核实字段。` : undefined)
-  const brandVisible = text.includes('斯坦道') || (target.url.includes('/en/') && /Standards Scientific|SPAQ/i.test(text))
+  const brandVisible = text.includes('斯坦道') || (target.url.includes('/en/') && /Standards Scientific Instruments/i.test(text))
   add('brand', brandVisible ? 'pass' : 'warn', brandVisible ? '页面正文出现企业名称或英文品牌' : '页面正文未出现企业名称')
 
   if (target.kind === 'product') {

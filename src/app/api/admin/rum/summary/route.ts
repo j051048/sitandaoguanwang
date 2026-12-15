@@ -1,4 +1,3 @@
-import { connection } from 'next/server'
 import { getPayload } from 'payload'
 import config from '@/payload.config'
 import { summarizeRum } from '@/lib/rum'
@@ -6,7 +5,6 @@ import { readRumRows } from '@/lib/rum-store'
 
 
 export async function GET(request: Request) {
-  await connection()
   const payload = await getPayload({ config })
   const auth = await payload.auth({ headers: request.headers })
   if (!auth.user) return Response.json({ error: '需要登录' }, { status: 401 })

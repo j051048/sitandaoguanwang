@@ -89,7 +89,7 @@ export function Header() {
 
   return <><header className="site-header">
     <div className="header-inner">
-      <Link prefetch={false} href={homeHref} className="brand" aria-label={`${t.brandAlt} ${t.home}`}><Image src="/images/logo.webp" alt={t.brandAlt} width={142} height={56} priority /></Link>
+      <Link prefetch={false} href={homeHref} className="brand" aria-label={`${t.brandAlt} ${t.home}`}><Image src="/spaq/brand/header-logo.webp" alt={t.brandAlt} width={171} height={45} priority /></Link>
       <nav className="desktop-nav" aria-label={t.mainNav}>
         <Link prefetch={false} href={homeHref} aria-current={pathname === homeHref ? 'page' : undefined}>{t.home}</Link>
         {navItems.map(n => <Link key={n.href} href={n.href} aria-current={(n.href === localeHref('/about', locale) ? inAbout : isNavActive(n.href)) ? 'page' : undefined}>{n.label}</Link>)}
@@ -98,9 +98,9 @@ export function Header() {
         <LanguageSwitch pathname={pathname} locale={locale} />
         <QuickSearch locale={locale} />
         <Link className="header-contact" href={contactHref}>{t.contactUs} <ArrowUpRight size={17} /></Link>
-        <button className="icon-button mobile-menu" aria-label={t.openMenu} aria-expanded={open} aria-controls="zhz-mobile-panel" onClick={() => setOpen(true)}><Menu /></button>
+        <button className="icon-button mobile-menu" aria-label={t.openMenu} aria-expanded={open} aria-controls="standards-mobile-panel" onClick={() => setOpen(true)}><Menu /></button>
         <dialog
-          id="zhz-mobile-panel"
+          id="standards-mobile-panel"
           ref={panelRef}
           className="mobile-panel"
           aria-label={t.siteNav}
@@ -108,7 +108,7 @@ export function Header() {
           onClick={event => { if (event.target === event.currentTarget) setOpen(false) }}
         >
           <div className="mobile-panel-top">
-            <span className="mobile-panel-title">{locale === 'en' ? 'ZHZ Tech' : '中合众科技'}</span>
+            <span className="mobile-panel-title">{locale === 'en' ? 'Standards' : '斯坦道'}</span>
             <button className="icon-button" aria-label={t.closeMenu} onClick={() => setOpen(false)}><X /></button>
           </div>
           <div style={{ padding: '12px 6px', borderBottom: '1px solid var(--line)' }}>

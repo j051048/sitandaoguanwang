@@ -9,8 +9,8 @@ export function settingsForLocale(settings: SiteSettings, locale: Locale) {
     ...settings,
     companyName: settings.companyName === company.name ? companyEn.name : settings.companyName,
     phone: settings.phone === company.phone ? companyEn.phone : settings.phone,
-    address: [company.address, '厦门市集美大道1300号创新大厦22层'].includes(settings.address) ? companyEn.address : settings.address,
-    labAddress: [company.laboratory, '中国科学院厦门稀土材料研究所4号5楼'].includes(settings.labAddress) ? companyEn.laboratory : settings.labAddress,
+    address: settings.address === company.address ? companyEn.address : settings.address,
+    labAddress: settings.labAddress === company.laboratory ? companyEn.laboratory : settings.labAddress,
   }
 }
 

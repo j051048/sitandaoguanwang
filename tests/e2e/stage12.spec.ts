@@ -1,5 +1,7 @@
 import { test, expect, type APIResponse } from '@playwright/test'
 import { randomUUID } from 'node:crypto'
+import { schoolSolutionGroups, groupCatalogHref } from '../../src/data/school-solution-groups'
+import { schoolQuestions } from '../../src/data/school-questions'
 
 const env = process.env
 const json = async (res: APIResponse) => {
@@ -68,4 +70,34 @@ test('四类稿件交错保存、历史恢复与撤销', async ({ request: sessi
       expect((await read()).coverAltEn || null).toBe(initial.coverAltEn || null)
     }
   } finally { await other.close(); await admin.close() }
+})
+
+test('双语校园方案、六组目录、十问及站内搜索', async ({ page, request }) => {
+  for (const locale of ['zh', 'en'] as const) {
+    const prefix = locale === 'en' ? '/en' : ''
+    await page.goto(prefix + '/solutions/school-food-safety')
+    await expect(page.locator('#school-questions details')).toHaveCount(10)
+    const schema = await page.locator('script[type="application/ld+json"]').allTextContents()
+    const entities = schema.flatMap(s => JSON.parse(s).mainEntity || [])
+    for (const q of schoolQuestions) {
+      const row = page.locator('#q-' + q.id)
+      await expect(row).toContainText(q.q[locale])
+      const answer = entities.find(e => e.name === q.q[locale])?.acceptedAnswer.text
+      expect(answer).toContain(q.answer[locale])
+      expect(answer).toContain(q.boundary[locale])
+    }
+    for (const group of schoolSolutionGroups) {
+      const href = groupCatalogHref(group, locale)
+      await expect(page.locator('#school-group-' + group.key + ' a[href="' + href + '"]')).toHaveCount(1)
+      const html = await (await request.get(href)).text()
+      expect(html.includes(group[locale].capability)).toBeTruthy()
+      expect(html.includes('group=' + group.key)).toBeTruthy()
+    }
+    await page.goto(prefix + '/support/school-kitchen')
+    await expect(page.locator('#equipment-guide a')).toHaveCount(6)
+  }
+  for (const term of ['学校食安平台', '食品安全快检', '智能留样柜', '学校食堂留样', '带量食谱']) {
+    await page.goto('/search?q=' + encodeURIComponent(term))
+    await expect(page.locator('main a[href*="/solutions/school-food-safety"]').first()).toBeVisible()
+  }
 })

@@ -2,7 +2,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { ArrowRight, ArrowUpRight, Check, ChevronRight, ShieldCheck, ScanLine, Sprout, Activity, FlaskConical, Workflow, Apple, Factory, Microscope, Code, Shield, UtensilsCrossed } from 'lucide-react'
 import { Button } from './ui/button'
-import { categoryName, navigation, company } from '@/lib/constants'
+import { categories } from '@/lib/constants'
 import { imageOf, productCardImageOf } from '@/lib/catalog'
 import { ProductCardImage } from './product-card-image'
 import { CompareToggle } from './compare-basket'
@@ -54,11 +54,13 @@ export function ContactBand({ title, description, eyebrow, buttonText, href, loc
   const copy = description || (en ? 'Tell us about your application and we will work out a suitable instrument and delivery path together.' : '告诉我们您的应用场景，一起找到合适的设备与实施路径。')
   return <section className="contact-band"><div className="container"><div><Eyebrow>{label}</Eyebrow><h2>{heading}</h2><p>{copy}</p></div><Button asChild><Link href={href || localeHref('/contact', locale)}>{buttonText || (en ? 'Talk to us' : '与我们交流')} <ArrowUpRight size={18} /></Link></Button></div></section>
 }
-type CardDoc = { id: number; title: string; slug: string; description: string; category?: string | null; model?: string | null; image?: unknown; imagePath?: string | null }
+type CardDoc = { id: number; title: string; slug: string; description: string; category?: string | null; categoryLabel?: string | null; model?: string | null; image?: unknown; imagePath?: string | null }
 export function ProductCard({ product: raw, locale = 'zh', school = false }: { product: CardDoc; locale?: Locale; school?: boolean }) {
   const product = localizeProduct(raw, locale)
   const href = localeHref(`/products/${product.slug}`, locale) + (school ? '?context=school' : '')
   const en = locale === 'en'
+  const meta = categories.find(item => item.slug === product.category)
+  const kindLabel = product.categoryLabel || (en ? meta?.nameEn : meta?.name) || displayModel(product, locale)
   return (
     <article className="product-card concise-product">
       <Link href={href} className="product-image" aria-label={en ? `View ${product.title}` : `查看${product.title}`}>
@@ -67,13 +69,13 @@ export function ProductCard({ product: raw, locale = 'zh', school = false }: { p
       <div className="product-card-body">
         <div className="product-card-title">
           <h3><Link href={href}>{productName(product)}</Link></h3>
-          <span className="product-model">{displayModel(product, locale)}</span>
+          <span className="product-model">{kindLabel}</span>
         </div>
         <p>{productPurpose(product, locale)}</p>
         <CompareToggle
           slug={product.slug}
           label={en ? 'Add to compare' : '加入比较'}
-          entryLabel={displayModel(product)}
+          entryLabel={kindLabel}
           selectedLabel={en ? 'Added' : '已加入'}
           maxLabel={en ? 'You can compare up to three models.' : '最多同时对比三款产品。'}
         />

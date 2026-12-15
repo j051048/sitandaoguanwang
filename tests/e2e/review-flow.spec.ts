@@ -164,3 +164,18 @@ test('送审、改稿、定时发布与历史恢复都绑定当前版本', async
     await adminContext.close()
   }
 })
+
+test('320 像素校园入口、指南与角色按钮完整可见', async ({ page }, info) => {
+  test.skip(info.project.name.includes('mobile'), '此处独立设置窄屏宽度')
+  await page.setViewportSize({ width: 320, height: 800 })
+  for (const language of ['', '/en']) {
+    for (const path of ['/solutions/school-food-safety', '/support/school-kitchen']) {
+      await page.goto(language + path)
+      await expect(page.locator('main h1')).toBeVisible()
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth), language + path).toBe(0)
+      expect(await page.locator('.school-day-tabs button, .school-guide .text-link, .school-guide-link').evaluateAll(
+        nodes => nodes.every(node => node.getBoundingClientRect().right <= innerWidth),
+      )).toBeTruthy()
+    }
+  }
+})

@@ -37,11 +37,11 @@ export function ProductComparison({ products, initialSelection, locale }: { prod
     window.history.replaceState(null, '', `${url.pathname}${url.search}${url.hash}`)
   }
   const selected = slugs.flatMap(slug => products.filter(product => product.slug === slug))
-  const visible = products.filter(product => (!category || product.category === category || (category === 'smart-terminals' && product.forSchool)) && matchesSearch(product.searchText, term))
+  const visible = products.filter(product => (!category || product.category === category) && matchesSearch(product.searchText, term))
   const categoryOptions = [...new Map(products.map(product => [product.category, product.categoryLabel])).entries()]
   const rows = [
-    ...(selected.some(product => !product.software)
-      ? [{ label: t.modelLabel, values: selected.map(product => (product.software ? '不参与硬件型号比较' : product.model ?? '待补型号')) }]
+    ...(selected.some(product => !product.software && product.model)
+      ? [{ label: t.modelLabel, values: selected.map(product => (product.software ? '不参与硬件型号比较' : product.model ?? product.displayModel ?? '待补型号')) }]
       : []),
     { label: t.compareCategory, values: selected.map(product => product.categoryLabel) },
     { label: t.compareIntro, values: selected.map(product => product.description) },
@@ -59,8 +59,8 @@ export function ProductComparison({ products, initialSelection, locale }: { prod
         <label className="comparison-category"><span>{t.categories}</span><select aria-label={t.categories} value={category} onChange={event => setCategory(event.target.value)}><option value="">{t.allProducts}</option>{categoryOptions.map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></label>
       </div>
       <p className="source-note" id="comparison-limit">{t.compareNote}</p>
-      <div className="comparison-selection" aria-live="polite"><span>{en ? `Selected ${slugs.length} / 3` : `已选 ${slugs.length} / 3`}</span>{selected.map(product => <button key={product.slug} type="button" onClick={() => updateSelection(slugs.filter(slug => slug !== product.slug))} aria-label={`${en ? 'Remove' : '移除'} ${product.title}`}>{product.displayModel}<X size={15} /></button>)}</div>
-      <fieldset className="comparison-fieldset" aria-labelledby="compare-picker" aria-describedby="comparison-limit"><div className="compare-options">{visible.map(product => <label key={product.slug}><input type="checkbox" value={product.slug} checked={slugs.includes(product.slug)} disabled={!slugs.includes(product.slug) && slugs.length >= MAX_COMPARISON_PRODUCTS} onChange={event => updateSelection(event.target.checked ? [...slugs, product.slug] : slugs.filter(slug => slug !== product.slug))} /><span>{product.title}<small>{product.displayModel} · {product.categoryLabel}</small></span></label>)}</div></fieldset>
+      <div className="comparison-selection" aria-live="polite"><span>{en ? `Selected ${slugs.length} / 3` : `已选 ${slugs.length} / 3`}</span>{selected.map(product => <button key={product.slug} type="button" onClick={() => updateSelection(slugs.filter(slug => slug !== product.slug))} aria-label={`${en ? 'Remove' : '移除'} ${product.title}`}>{product.title}<X size={15} /></button>)}</div>
+      <fieldset className="comparison-fieldset" aria-labelledby="compare-picker" aria-describedby="comparison-limit"><div className="compare-options">{visible.map(product => <label key={product.slug}><input type="checkbox" value={product.slug} checked={slugs.includes(product.slug)} disabled={!slugs.includes(product.slug) && slugs.length >= MAX_COMPARISON_PRODUCTS} onChange={event => updateSelection(event.target.checked ? [...slugs, product.slug] : slugs.filter(slug => slug !== product.slug))} /><span>{product.title}<small>{product.model ? `${product.model} · ${product.categoryLabel}` : product.categoryLabel}</small></span></label>)}</div></fieldset>
       {!visible.length && <p role="status">{t.noMatchingProducts}</p>}
     </section>
     {selected.length ? <section aria-label={t.compareTitle} className="comparison-result">

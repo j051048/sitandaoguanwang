@@ -16,11 +16,18 @@ import '../app/(site)/refinements.css'
 import './site-refinements.css'
 import './site-precision.css'
 import './selection-layout.css'
+import '../app/(site)/sitandao-content.css'
 
 export const siteMetadata: Metadata = {
   metadataBase: new URL(siteURL()),
-  title: { default: '中合众科技 | 行业数字监管与智能检测', template: '%s | 中合众科技' },
-  description: '厦门中合众科技聚焦行业数字监管与智能检测，为公检行业、食品安全、农业执法和工业在线提供设备、平台与技术服务。',
+  title: {
+    default: '斯坦道科学仪器|原位营养盐分析仪|原位多参数分析仪|海洋生态监测浮标|海洋监测|防灾减灾|赤潮预警|海洋观测',
+    template: '%s | 斯坦道',
+  },
+  description: '厦门斯坦道成立于2002年，是国内领先的海洋生态监测传感器和在线水环境监测仪器的创新企业。10多年来，在原位传感器、近岸海域生态环境浮标、海洋牧场监测、海水养殖尾水监测、湖库生态剖面监测方面进行大量科技创新和产业化，已形成陆海统筹立体监测能力，为生态环境、海洋环境、水利水务及渔业养殖等单位提供专业、严谨、全面的解决方案和数字化服务。',
+  keywords: ['斯坦道科学仪器', '原位营养盐分析仪', '原位多参数分析仪', '海洋生态监测浮标', '海洋监测', '防灾减灾', '赤潮预警', '海洋观测'],
+  applicationName: '斯坦道科学仪器',
+  authors: [{ name: '厦门斯坦道科学仪器股份有限公司' }],
   icons: {
     icon: [{ url: '/favicon.ico', sizes: 'any' }, { url: '/icon.png', type: 'image/png', sizes: '64x64' }],
     apple: [{ url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }],

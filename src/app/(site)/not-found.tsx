@@ -1,19 +1,18 @@
 import Link from 'next/link'
+import { ArrowRight } from 'lucide-react'
+import { Button } from '@/components/ui/button'
+import { localeHref } from '@/lib/i18n'
 
 export default function NotFound() {
   return (
-    <section className="spq-not-found">
-      <div className="spq-container">
-        <p className="spq-code">404</p>
-        <h1>页面未找到</h1>
-        <p>您访问的页面可能已经移动或删除，请返回首页，或浏览产品中心。</p>
-        <div className="spq-about-links spq-about-links--center">
-          <Link href="/" className="spq-btn spq-btn--primary">
-            返回首页
-          </Link>
-          <Link href="/products" className="spq-btn">
-            浏览产品
-          </Link>
+    <section className="error-section">
+      <div className="container">
+        <p className="eyebrow">404 / PAGE NOT FOUND</p>
+        <h1>这个页面暂时不在这里。</h1>
+        <p>链接可能已经更新，您可以回到首页，或前往产品中心继续浏览。</p>
+        <div className="button-row">
+          <Button asChild><Link href={localeHref('/', 'zh')}>返回首页 <ArrowRight size={17} /></Link></Button>
+          <Button asChild variant="outline"><Link href={localeHref('/products', 'zh')}>浏览产品</Link></Button>
         </div>
       </div>
     </section>

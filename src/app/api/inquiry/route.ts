@@ -69,7 +69,7 @@ async function handle(request: Request) {
     }
     const { consent, website, ...data } = input
     void consent; void website
-    const doc = await cms.create({ collection: 'inquiries', overrideAccess: true, data: { ...data, ...extra, summary: inquirySummary(data), sourcePage: data.sourcePage.startsWith('/') ? data.sourcePage : '/contact', reference: `ZHZ-${new Date().toISOString().slice(0, 10).replaceAll('-', '')}-${randomBytes(4).toString('hex').toUpperCase()}`, ipHash, consentAt: new Date().toISOString(), notificationStatus: 'pending' } })
+    const doc = await cms.create({ collection: 'inquiries', overrideAccess: true, data: { ...data, ...extra, summary: inquirySummary(data), sourcePage: data.sourcePage.startsWith('/') ? data.sourcePage : '/contact', reference: `SD-${new Date().toISOString().slice(0, 10).replaceAll('-', '')}-${randomBytes(4).toString('hex').toUpperCase()}`, ipHash, consentAt: new Date().toISOString(), notificationStatus: 'pending' } })
     await client.query('COMMIT')
     after(() => notifyInquiry(doc))
     return response({ reference: doc.reference }, 201)

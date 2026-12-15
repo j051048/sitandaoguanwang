@@ -239,9 +239,9 @@ try {
     })
     report('PASS webhook allowlists, invalid/done exclusions, concurrent reminders, rescheduling, cancellation, retry and 25-item backlog')
     await run(['scripts/verify-site-settings.mjs'], 'site-settings')
-    report('PASS settings API persists company contact fields and restores them; new static footer stays decoupled')
+    report('PASS settings API invalidates public contact/footer/download caches; original values restored')
     await run(['scripts/verify-cms-publication-http.mjs'], 'cms-http')
-    report('PASS CMS draft/publish/withdraw API remains independent of the new static news pages')
+    report('PASS production HTTP publication field errors, image paths, website visibility and withdrawal')
     if (process.argv.includes('--browser')) {
       Object.assign(env, {
         PLAYWRIGHT_BASE_URL: origin, PLAYWRIGHT_INQUIRY_MODE: 'database',

@@ -8,6 +8,7 @@ import { createDatabaseProbe } from './database-probe'
 import { highlightsConfigured, loadPublishedData, type ContentStatus } from './catalog-policy'
 import { cardImageURL, safeImageOf, safeProductImageOf } from './content-image'
 import { buildBuiltinSchoolProduct, isBuiltinSchoolProductSlug, mergeBuiltinSchoolProducts, sanitizePublicProduct } from './public-product-guard'
+import { sitandaoCatalog, sitandaoHomeHighlights, sitandaoSettings } from './sitandao'
 import type { Article, Case, HomeHighlight, Product, Resource, Solution } from '@/payload-types'
 
 function fallbackCatalog(): {
@@ -229,12 +230,9 @@ export async function getCatalog(view: View = 'cards'): Promise<Catalog> {
   'use cache'
   cacheLife({ stale: 30, revalidate: 30, expire: 300 })
   cacheTag('catalog')
-  return loadPublishedData({
-    configured: Boolean(process.env.DATABASE_URL),
-    usable: () => database.usable(process.env.DATABASE_URL),
-    seeds: fallbackCatalog, empty: emptyCatalog, onFailure: reportDatabaseFailure,
-    load: () => timed(view,async () => readView(await getCMS(),view)),
-  })
+  void view
+  // 官网当前以目标公司旧站公开资料为内容源，直接使用静态适配层。
+  return { ...(sitandaoCatalog() as unknown as CatalogData), status: 'static' }
 }
 
 export function getCatalogSummary() { return getCatalog('sitemap') }
@@ -243,9 +241,7 @@ export async function getDetail<K extends Section>(collection: K, slug: string):
   'use cache'
   cacheLife({ stale: 30, revalidate: 30, expire: 300 })
   cacheTag('catalog')
-  if (!process.env.DATABASE_URL) return fallbackCatalog()[collection].find(p => p.slug === slug) ?? null
-  if (!(await database.usable(process.env.DATABASE_URL))) throw new Error('Content temporarily unavailable')
-  return timed('detail',async () => readDetail(await getCMS(),collection,slug))
+  return (sitandaoCatalog() as unknown as CatalogData)[collection].find(p => p.slug === slug) ?? null
 }
 
 export type HomeHighlightsResult = { configured: boolean; items: HomeHighlight[] }
@@ -254,25 +250,16 @@ export async function getHomeHighlights(): Promise<HomeHighlightsResult> {
   'use cache'
   cacheLife({ stale: 30, revalidate: 30, expire: 300 })
   cacheTag('catalog')
-  if (!process.env.DATABASE_URL) return { configured: false, items: [] }
-  try {
-    const cms = await getCMS()
-    const [history, published] = await Promise.all([
-      cms.count({ collection: 'audit-logs', overrideAccess: true, where: { collection: { equals: 'home-highlights' }, action: { equals: 'publish' } } }),
-      cms.find({ collection: 'home-highlights', pagination: false, depth: 1, sort: 'sortOrder', overrideAccess: false, where: { _status: { equals: 'published' } } }),
-    ])
-    return { configured: highlightsConfigured(published.docs.length, history.totalDocs), items: published.docs as HomeHighlight[] }
-  } catch (error) {
-    // Never resurrect the old built-in slides after an editor has configured this collection.
-    // With a DB configured but temporarily unreachable, show the explicit 'updating' state.
-    console.warn('[catalog] 首页轮播读取失败，暂停展示轮播。', error instanceof Error ? error.name : 'unknown')
-    return { configured: true, items: [] }
-  }
+  return { configured: true, items: sitandaoHomeHighlights }
 }
 
 export type SiteSettings = {
   companyName: string
+  partnerName: string
   phone: string
+  salesPhone: string
+  hotline: string
+  fax: string
   email: string
   address: string
   labAddress: string
@@ -280,24 +267,12 @@ export type SiteSettings = {
   securityRegistration: string
   status: ContentStatus
 }
-type SettingsData = Omit<SiteSettings, 'status'>
-
 export async function getSettings(): Promise<SiteSettings> {
   'use cache'
   cacheLife({ stale: 30, revalidate: 30, expire: 300 })
   cacheTag('catalog')
   cacheTag('site-settings')
-  return loadPublishedData<SettingsData>({
-    configured: Boolean(process.env.DATABASE_URL),
-    usable: () => database.usable(process.env.DATABASE_URL),
-    seeds: () => ({ companyName: company.name, phone: company.phone, email: company.email, address: company.address, labAddress: company.laboratory, icp: company.icp, securityRegistration: company.security }),
-    empty: () => ({ companyName: company.name, phone: '', email: '', address: '', labAddress: '', icp: '', securityRegistration: '' }),
-    onFailure: reportDatabaseFailure,
-    load: async () => {
-      const settings = await (await getCMS()).findGlobal({ slug: 'site-settings', overrideAccess: false })
-      return { companyName: settings.companyName || '', phone: settings.phone || '', email: settings.email || '', address: settings.address || '', labAddress: settings.labAddress || '', icp: settings.icp || '', securityRegistration: settings.securityRegistration || '' }
-    },
-  })
+  return { ...sitandaoSettings, status: 'static' }
 }
 
 export function imageOf(doc: { image?: unknown; imagePath?: string | null }, fallback?: string) {

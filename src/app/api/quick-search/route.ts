@@ -14,35 +14,33 @@ export async function GET(request: Request) {
 
   const catalog = await getCatalog('search')
   const lowerQuery = query.normalize('NFKC').toLocaleLowerCase()
-  const schoolPath = localeHref('/solutions/school-food-safety', locale)
-  const guidePath = localeHref('/support/school-kitchen', locale)
 
   const topicDefs = [
     {
-      title: locale === 'en' ? 'AI school kitchen' : 'AI 阳光智慧食堂',
-      subtitle: locale === 'en' ? 'Interactive lunch safety record & three-portal platform' : '一份午餐的食安档案 · 三端协同校园食安专题',
-      href: schoolPath,
+      title: locale === 'en' ? 'Marine ecological monitoring' : '海洋生态监测与观测',
+      subtitle: locale === 'en' ? 'In-situ sensors, nutrient analysers, monitoring buoys and observation systems' : '原位传感器、营养盐分析仪、生态监测浮标与立体现测系统',
+      href: localeHref('/solutions#ocean', locale),
       keywords: [
-        '校园食安', '校园食堂', '学校食堂', '阳光食堂', '阳光智慧食堂', '食安平台', '三端协同', '食安档案',
-        'school kitchen', 'school food safety', 'campus food', 'school canteen',
+        '海洋监测', '海洋生态', '浮标', '生态监测', '防灾减灾', '赤潮预警', '营养盐', '走航', '原位',
+        'marine monitoring', 'ocean buoy', 'nutrient analyser', 'in-situ', 'early warning',
       ],
     },
     {
-      title: locale === 'en' ? 'Sample cabinet & AI weighing station' : '智能留样柜与 AI 留样仪选型',
-      subtitle: locale === 'en' ? 'Match retention equipment to existing kitchen fridges or scales' : '按现有冷藏柜、称重打签或新建留样区核对三种配置',
-      href: `${schoolPath}#sample-selection`,
+      title: locale === 'en' ? 'Water-quality monitoring' : '水环境与在线监测',
+      subtitle: locale === 'en' ? 'Surface water, groundwater, estuary and aquaculture monitoring' : '地表水、地下水、入海河口与养殖水体在线监测',
+      href: localeHref('/solutions#surface-water', locale),
       keywords: [
-        '留样', '留样柜', '留样仪', '二合一', '称重打签', '食堂留样',
-        'sample cabinet', 'sample station', 'sample retention', 'weighing',
+        '水环境', '水质监测', '地表水', '地下水', '入海口', '饮用水', '湖库', '养殖尾水', '在线监测', '水站',
+        'water quality', 'surface water', 'groundwater', 'estuary', 'aquaculture', 'online monitoring',
       ],
     },
     {
-      title: locale === 'en' ? 'School kitchen operations guide' : '学校食堂操作指南',
-      subtitle: locale === 'en' ? 'Ingredient tests, retention, menus and patrol records' : '食材快检、留样、带量食谱与巡更记录分步指南',
-      href: guidePath,
+      title: locale === 'en' ? 'Food-safety rapid testing' : '食品安全快速检测',
+      subtitle: locale === 'en' ? 'Rapid-test instruments for markets, laboratories, catering and field response' : '农残、重金属、劣质油、兽残等现场与实验室快检仪器',
+      href: localeHref('/products/category/food-safety', locale),
       keywords: [
-        '操作指南', '学校食堂指南', '晨检', '带量食谱', '巡更', '营养公示',
-        'operations guide', 'menu planning', 'kitchen guide', 'patrol',
+        '食品安全', '快检', '农残', '重金属', '劣质油', '兽残', '粮食', '农贸市场', '应急检测',
+        'food safety', 'rapid test', 'pesticide residue', 'heavy metal', 'oil testing',
       ],
     },
     {
@@ -53,9 +51,9 @@ export async function GET(request: Request) {
     },
     {
       title: locale === 'en' ? 'Qualifications & academic partners' : '荣誉资质与产学研合作',
-      subtitle: locale === 'en' ? 'National High-Tech Enterprise & joint research labs' : '国家高新技术企业、双百计划与科研院校联合攻关',
+      subtitle: locale === 'en' ? 'National High-Tech Enterprise, specialisation awards and joint research' : '国家高新技术企业、专精特新“小巨人”与科研院校联合攻关',
       href: localeHref('/about/qualifications', locale),
-      keywords: ['资质', '证书', '高新技术', '双百计划', '产学研', '中科院', '厦门大学', 'qualifications', 'partners'],
+      keywords: ['资质', '证书', '荣誉', '高新技术', '专精特新', '产学研', '厦门大学', 'qualifications', 'honours', 'partners'],
     },
   ]
 

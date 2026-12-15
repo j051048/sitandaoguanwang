@@ -1,40 +1,41 @@
 import { withPayload } from '@payloadcms/next/withPayload'
-import spaqProducts from './src/data/spaq/products.json' with { type: 'json' }
-import spaqSolutions from './src/data/spaq/solutions.json' with { type: 'json' }
-import spaqCases from './src/data/spaq/cases.json' with { type: 'json' }
-import spaqNews from './src/data/spaq/news.json' with { type: 'json' }
+import products from './src/data/spaq/products.json' with { type: 'json' }
+import solutions from './src/data/spaq/solutions.json' with { type: 'json' }
+import cases from './src/data/spaq/cases.json' with { type: 'json' }
+import news from './src/data/spaq/news.json' with { type: 'json' }
 
 const itemId = value => new URL(value).searchParams.get('itemid')
 const sourcePath = value => new URL(value).pathname.replace(/\/{2,}/g, '/')
 
-const legacyTargetRedirects = [
-  { source: '/Water/list.aspx', destination: '/products/category/walk', statusCode: 301 },
-  { source: '/index.aspx', destination: '/', statusCode: 301 },
-  { source: '/sea1/list.aspx', destination: '/products/category/in-situ', statusCode: 301 },
-  { source: '/fish/list.aspx', destination: '/products/category/aquaculture', statusCode: 301 },
-  { source: '/waterquality/list.aspx', destination: '/products/category/estuary', statusCode: 301 },
-  { source: '/FoodSafety/list.aspx', destination: '/products/category/food-safety', statusCode: 301 },
-  { source: '/companynews/list.aspx', destination: '/news', statusCode: 301 },
-  { source: '/solutions/index.aspx', destination: '/solutions', statusCode: 301 },
-  { source: '/caseshowcase/index.aspx', destination: '/cases', statusCode: 301 },
-  { source: '/caseshowcase/list.aspx', destination: '/cases', statusCode: 301 },
-  { source: '/companyprofile/index.aspx', destination: '/about', statusCode: 301 },
-  { source: '/historyofdevelopment/index.aspx', destination: '/about/history', statusCode: 301 },
-  { source: '/honoraryqualification/index.aspx', destination: '/about/honors', statusCode: 301 },
-  { source: '/servicesamptechnology/index.aspx', destination: '/about/services', statusCode: 301 },
-  { source: '/contact/index.aspx', destination: '/contact', statusCode: 301 },
-  { source: '/sitemap/index.aspx', destination: '/sitemap', statusCode: 301 },
-  { source: '/legaldisclaimer/index.aspx', destination: '/legal', statusCode: 301 },
-  { source: '/friendshiplinks/index.aspx', destination: '/links', statusCode: 301 },
-  { source: '/search/search.aspx', destination: '/search', statusCode: 301 },
-  { source: '/Water/info.aspx', destination: '/products', statusCode: 301 },
-  { source: '/sea1/info.aspx', destination: '/products/category/in-situ', statusCode: 301 },
-  { source: '/fish/info.aspx', destination: '/products/category/aquaculture', statusCode: 301 },
-  { source: '/waterquality/info.aspx', destination: '/products/category/estuary', statusCode: 301 },
-  { source: '/FoodSafety/info.aspx', destination: '/products/category/food-safety', statusCode: 301 },
-  { source: '/solutions/info.aspx', destination: '/solutions', statusCode: 301 },
-  { source: '/caseshowcase/info.aspx', destination: '/cases', statusCode: 301 },
-  { source: '/companynews/info.aspx', destination: '/news', statusCode: 301 },
+// 目标公司原站（www.spaq.com.cn）的旧目录页与详情页，统一 301 到基座结构下的新地址。
+const legacySectionRedirects = [
+  { source: '/index.aspx', destination: '/', permanent: true },
+  { source: '/Water/list.aspx', destination: '/products/category/walk', permanent: true },
+  { source: '/sea1/list.aspx', destination: '/products/category/in-situ', permanent: true },
+  { source: '/fish/list.aspx', destination: '/products/category/aquaculture', permanent: true },
+  { source: '/waterquality/list.aspx', destination: '/products/category/estuary', permanent: true },
+  { source: '/FoodSafety/list.aspx', destination: '/products/category/food-safety', permanent: true },
+  { source: '/companynews/list.aspx', destination: '/insights', permanent: true },
+  { source: '/solutions/index.aspx', destination: '/solutions', permanent: true },
+  { source: '/caseshowcase/index.aspx', destination: '/cases', permanent: true },
+  { source: '/caseshowcase/list.aspx', destination: '/cases', permanent: true },
+  { source: '/companyprofile/index.aspx', destination: '/about', permanent: true },
+  { source: '/historyofdevelopment/index.aspx', destination: '/about', permanent: true },
+  { source: '/honoraryqualification/index.aspx', destination: '/about/qualifications', permanent: true },
+  { source: '/servicesamptechnology/index.aspx', destination: '/support', permanent: true },
+  { source: '/contact/index.aspx', destination: '/contact', permanent: true },
+  { source: '/sitemap/index.aspx', destination: '/', permanent: true },
+  { source: '/legaldisclaimer/index.aspx', destination: '/terms', permanent: true },
+  { source: '/friendshiplinks/index.aspx', destination: '/about', permanent: true },
+  { source: '/search/search.aspx', destination: '/search', permanent: true },
+  { source: '/Water/info.aspx', destination: '/products/category/walk', permanent: true },
+  { source: '/sea1/info.aspx', destination: '/products/category/in-situ', permanent: true },
+  { source: '/fish/info.aspx', destination: '/products/category/aquaculture', permanent: true },
+  { source: '/waterquality/info.aspx', destination: '/products/category/estuary', permanent: true },
+  { source: '/FoodSafety/info.aspx', destination: '/products/category/food-safety', permanent: true },
+  { source: '/solutions/info.aspx', destination: '/solutions', permanent: true },
+  { source: '/caseshowcase/info.aspx', destination: '/cases', permanent: true },
+  { source: '/companynews/info.aspx', destination: '/insights', permanent: true },
 ]
 
 const caseGroupByLcid = {
@@ -49,58 +50,44 @@ const legacyCaseGroupRedirects = Object.entries(caseGroupByLcid).flatMap(([lcid,
   ['/caseshowcase/index.aspx', '/caseshowcase/list.aspx'].map(source => ({
     source,
     destination: `/cases?group=${group}`,
-    statusCode: 301,
+    permanent: true,
     has: [{ type: 'query', key: 'lcid', value: lcid }],
   })),
 )
 
 const legacyDetailRedirects = [
-  ...spaqProducts.map(product => ({
+  ...products.map(product => ({
     source: sourcePath(product.sourceUrl),
     destination: `/products/${product.id}`,
-    statusCode: 301,
+    permanent: true,
     has: [{ type: 'query', key: 'itemid', value: itemId(product.sourceUrl) }],
   })),
-  ...spaqSolutions.map(solution => ({
+  ...solutions.map(solution => ({
     source: sourcePath(solution.sourceUrl),
     destination: `/solutions/${solution.id}`,
-    statusCode: 301,
+    permanent: true,
     has: [{ type: 'query', key: 'itemid', value: itemId(solution.sourceUrl) }],
   })),
-  ...spaqCases.map(item => ({
+  ...cases.map(item => ({
     source: sourcePath(item.sourceUrl),
     destination: `/cases/${item.id}`,
-    statusCode: 301,
+    permanent: true,
     has: [{ type: 'query', key: 'itemid', value: itemId(item.sourceUrl) }],
   })),
-  ...spaqNews.map(item => ({
+  ...news.map(item => ({
     source: sourcePath(item.sourceUrl),
-    destination: `/news/${item.id}`,
-    statusCode: 301,
+    destination: `/insights/${item.id}`,
+    permanent: true,
     has: [{ type: 'query', key: 'itemid', value: itemId(item.sourceUrl) }],
   })),
 ]
 
-const retiredSiteRedirects = [
-  { source: '/en', destination: '/', statusCode: 301 },
-  { source: '/en/:path*', destination: '/', statusCode: 301 },
-  { source: '/h-col-103.html', destination: '/products', statusCode: 301 },
-  { source: '/h-col-104.html', destination: '/solutions', statusCode: 301 },
-  { source: '/h-col-101.html', destination: '/about', statusCode: 301 },
-  { source: '/h-col-153.html', destination: '/about/services', statusCode: 301 },
-  { source: '/research', destination: '/about/services', statusCode: 301 },
-  { source: '/insights', destination: '/news', statusCode: 301 },
-  { source: '/insights/:path*', destination: '/news', statusCode: 301 },
-  { source: '/support', destination: '/about/services', statusCode: 301 },
-  { source: '/support/:path*', destination: '/about/services', statusCode: 301 },
-  { source: '/solutions/school-food-safety', destination: '/solutions', statusCode: 301 },
-  { source: '/solutions/school-food-safety/:path*', destination: '/solutions', statusCode: 301 },
-  { source: '/terms', destination: '/legal', statusCode: 301 },
-  { source: '/about/qualifications', destination: '/about/honors', statusCode: 301 },
-  { source: '/compare', destination: '/products', statusCode: 301 },
-  { source: '/compare/:path*', destination: '/products', statusCode: 301 },
-  { source: '/cases/procuratorate-police-lab-construction', destination: '/cases', statusCode: 301 },
-  { source: '/cases/huli-public-security-lab', destination: '/cases', statusCode: 301 },
+// 基座中不再服务的旧校园专属页面：把旧地址导向新的内容入口。
+const retiredBaseRedirects = [
+  { source: '/solutions/school-food-safety/selector', destination: '/solutions/346', permanent: true },
+  { source: '/support/school-kitchen', destination: '/support', permanent: true },
+  { source: '/en/solutions/school-food-safety/selector', destination: '/en/solutions/346', permanent: true },
+  { source: '/en/support/school-kitchen', destination: '/en/support', permanent: true },
 ]
 
 /** @type {import('next').NextConfig} */
@@ -144,8 +131,8 @@ const config = {
     return [
       ...legacyCaseGroupRedirects,
       ...legacyDetailRedirects,
-      ...legacyTargetRedirects,
-      ...retiredSiteRedirects,
+      ...legacySectionRedirects,
+      ...retiredBaseRedirects,
     ]
   },
   async headers() {
@@ -162,19 +149,13 @@ const config = {
         ],
       },
       {
-        source: '/spaq/media/:path*',
+        source: '/images/:path*',
         headers: [
           { key: 'Cache-Control', value: 'public, max-age=31536000, immutable' },
         ],
       },
       {
-        source: '/spaq/brand/:path*',
-        headers: [
-          { key: 'Cache-Control', value: 'public, max-age=31536000, immutable' },
-        ],
-      },
-      {
-        source: '/spaq/materials/:path*',
+        source: '/spaq/:path*',
         headers: [
           { key: 'Cache-Control', value: 'public, max-age=31536000, immutable' },
         ],

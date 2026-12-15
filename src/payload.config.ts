@@ -17,7 +17,7 @@ const dirname = path.dirname(fileURLToPath(import.meta.url))
 export default buildConfig({
   onInit: async payload => { trackPool('cms', payload.db.pool); await installAdminListResilience(payload) },
   secret: process.env.PAYLOAD_SECRET || '',
-  serverURL: process.env.NEXT_PUBLIC_SITE_URL || 'https://www.spaq.com.cn',
+  serverURL: process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3399',
   admin: {
     user: Users.slug,
     theme: 'light',
@@ -56,7 +56,7 @@ export default buildConfig({
       group: '系统与工具',
       hideAPIURL: true,
       hidden: ({ user }) => user?.role !== 'admin',
-      description: '在这里修改公司全称、咨询电话、联系邮箱、办公地址和页面底部备案号，点右上角「保存」后全站会自动更新。',
+      description: '在这里修改公司全称、咨询电话、联系邮箱、办公/实验中心地址和页面底部备案号，点右上角「保存」后全站会自动更新。',
     },
     access: { read: () => true, update: isAdmin },
     hooks: { afterChange: [({ doc }) => { try { revalidateTag('catalog', { expire: 0 }); revalidateTag('site-settings', { expire: 0 }); revalidatePath('/', 'layout') } catch { /* CLI seed runs outside a Next request. */ } return doc }] },
@@ -66,21 +66,21 @@ export default buildConfig({
         type: 'row',
         fields: [
           { name: 'phone', label: '对外咨询电话', type: 'text', required: true, defaultValue: '400-855-8955', admin: { width: '50%' } },
-          { name: 'email', label: '业务联系邮箱（请核实）', type: 'email', required: true, defaultValue: 'info@spaq.com.cn', admin: { width: '50%', description: '原官网未公开通用业务邮箱，上线前请替换为有效企业邮箱。' } },
+          { name: 'email', label: '业务联系邮箱', type: 'email', required: true, defaultValue: '', admin: { width: '50%' } },
         ],
       },
       {
         type: 'row',
         fields: [
           { name: 'address', label: '运营中心地址', type: 'text', defaultValue: '厦门市思明区软件园二期望海路23号', admin: { width: '50%' } },
-          { name: 'labAddress', label: '实验中心地址（如适用）', type: 'text', defaultValue: '', admin: { width: '50%' } },
+          { name: 'labAddress', label: '实验中心地址', type: 'text', defaultValue: '', admin: { width: '50%' } },
         ],
       },
       {
         type: 'row',
         fields: [
           { name: 'icp', label: '网站 ICP 备案号', type: 'text', defaultValue: '闽ICP备05026503号-1', admin: { width: '50%' } },
-          { name: 'securityRegistration', label: '公安网安备案号（如适用）', type: 'text', defaultValue: '', admin: { width: '50%' } },
+          { name: 'securityRegistration', label: '公安网安备案号', type: 'text', defaultValue: '', admin: { width: '50%' } },
         ],
       },
     ],

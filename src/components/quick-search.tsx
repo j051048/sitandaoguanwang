@@ -179,8 +179,8 @@ export function QuickSearch({ locale }: { locale: Locale }) {
                   <p>{en ? 'Try a model code or an application scenario:' : '输入型号代码或业务场景词直达，例如：'}</p>
                   <div className="quick-search-suggestions">
                     {(en
-                      ? ['FD-F-Pro', 'EFD-F', 'school kitchen', 'sample cabinet', 'water quality']
-                      : ['FD-F-Pro', 'EFD-F', '校园食安', '留样柜', '水质检测']
+                      ? ['iSEA', 'nutrient', 'monitoring buoy', 'food safety', 'water quality']
+                      : ['iSEA', '营养盐', '监测浮标', '食品安全', '水质检测']
                     ).map((word) => (
                       <button type="button" key={word} onClick={() => { setQuery(word); inputRef.current?.focus() }}>{word}</button>
                     ))}

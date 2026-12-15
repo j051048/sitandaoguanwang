@@ -1,8 +1,8 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { SiteFooter } from '@/components/spaq/site-footer'
-import { SiteHeader } from '@/components/spaq/site-header'
-import './(site)/spaq.css'
+import './(site)/globals.css'
+import './(site)/refinements.css'
+import '../components/site-refinements.css'
 
 export const metadata: Metadata = {
   title: '页面未找到 | 斯坦道',
@@ -14,27 +14,26 @@ export default function GlobalNotFound() {
   return (
     <html lang="zh-CN">
       <body>
-        <div className="spq-site">
-          <SiteHeader />
-          <main id="main" className="spq-main">
-            <section className="spq-not-found">
-              <div className="spq-container">
-                <p className="spq-code">404</p>
-                <h1>页面未找到</h1>
-                <p>您访问的页面可能已经移动或删除，请返回首页，或浏览产品中心。</p>
-                <div className="spq-about-links spq-about-links--center">
-                  <Link href="/" className="spq-btn spq-btn--primary">
-                    返回首页
-                  </Link>
-                  <Link href="/products" className="spq-btn">
-                    浏览产品
-                  </Link>
-                </div>
-              </div>
-            </section>
-          </main>
-          <SiteFooter />
-        </div>
+        <header className="error-global-header">
+          <Link href="/" aria-label="斯坦道首页">
+          <img src="/spaq/brand/header-logo.webp" alt="斯坦道" width={171} height={45} />
+          </Link>
+        </header>
+        <main className="error-section">
+          <div className="container">
+            <p className="eyebrow">404 / PAGE NOT FOUND</p>
+            <h1>页面未找到 / Page not found</h1>
+            <p>链接可能已经更新。您可以回到首页，或前往产品中心继续浏览。<br />The link may have changed. Return to the homepage or browse the product catalogue.</p>
+            <div className="button-row">
+              <Link className="button button-primary" href="/">返回首页 / Home</Link>
+              <Link className="button button-outline" href="/products">浏览产品 / Products</Link>
+            </div>
+          </div>
+        </main>
+        <footer className="error-global-footer">
+          <span>© 2026 厦门斯坦道科学仪器股份有限公司</span>
+          <span><Link href="/privacy">隐私声明</Link> · <Link href="/terms">服务条款</Link></span>
+        </footer>
       </body>
     </html>
   )

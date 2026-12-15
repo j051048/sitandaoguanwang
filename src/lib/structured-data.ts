@@ -42,7 +42,7 @@ export function websiteJsonLd(siteUrl: string): JsonLd {
     '@id': `${siteUrl}/#website`,
     url: siteUrl,
     name: '斯坦道',
-    alternateName: 'Standards Scientific',
+    alternateName: 'Standards',
     inLanguage: ['zh-CN', 'en'],
     publisher: { '@id': organizationId(siteUrl) },
   }
@@ -70,7 +70,7 @@ export function productJsonLd(product: Product, siteUrl: string, path: string): 
 }
 
 export function articleJsonLd(doc: Article | Case, siteUrl: string, path: string, section: string): JsonLd {
-  const image = doc.image && typeof doc.image === 'object' && doc.image.url ? doc.image.url : doc.imagePath || '/images/hero.webp'
+  const image = doc.image && typeof doc.image === 'object' && doc.image.url ? doc.image.url : doc.imagePath || '/spaq/brand/og-default.jpg'
   const published = 'publishedDate' in doc && doc.publishedDate ? doc.publishedDate : doc.createdAt
   return {
     '@context': 'https://schema.org',
@@ -96,7 +96,7 @@ export function solutionJsonLd(solution: Solution, siteUrl: string, path: string
     name: solution.title,
     description: solution.description,
     url: `${siteUrl}${path}`,
-    serviceType: '行业数字监管与智能检测解决方案',
+    serviceType: '海洋生态监测与食品安全检测解决方案',
     provider: { '@id': organizationId(siteUrl) },
     areaServed: { '@type': 'Country', name: '中国' },
   }
@@ -110,7 +110,7 @@ export function serviceJsonLd(input: { name: string; description: string; url: s
     name: input.name,
     description: input.description,
     url: input.url,
-    serviceType: '校园食品安全数字化平台',
+    serviceType: '海洋生态监测与食品安全检测解决方案',
     areaServed: { '@type': 'Country', name: 'China' },
     provider: {
       '@type': 'Organization',

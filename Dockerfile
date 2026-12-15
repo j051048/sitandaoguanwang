@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1.7
-# 中合众官网（Next 16 + Payload 3.94 + Postgres 17）生产镜像
+# 斯坦道官网（Next 16 + Payload 3.94 + Postgres 17）生产镜像
 FROM node:22.23-bookworm-slim AS base
 # 注意：base 阶段不能设 NODE_ENV=production，否则 npm ci 会跳过 devDependencies，
 # 而构建期的 tailwindcss / @tailwindcss/postcss / tsx 都在 devDependencies 里。
@@ -17,7 +17,7 @@ COPY . .
 # DATABASE_URL 不传给 build：buildkit 无法解析 Coolify 内网服务名，
 # build.mjs 会在 DB 可达但缺表时直接失败。此处产出静态外壳，
 # CMS 数据在运行期由 cacheComponents 的 'use cache' 函数拉取并缓存。
-ARG NEXT_PUBLIC_SITE_URL=https://zhz.flydao.top
+ARG NEXT_PUBLIC_SITE_URL=https://www.spaq.com.cn
 ARG SITE_INDEXABLE=true
 ARG NEXT_PUBLIC_SCHOOL_SELECTOR=0
 ENV NEXT_PUBLIC_SCHOOL_SELECTOR=$NEXT_PUBLIC_SCHOOL_SELECTOR
@@ -37,7 +37,7 @@ ARG NEXT_PUBLIC_SCHOOL_SELECTOR=0
 ENV NEXT_PUBLIC_SCHOOL_SELECTOR=$NEXT_PUBLIC_SCHOOL_SELECTOR
 ARG SOURCE_COMMIT
 ENV GIT_COMMIT_SHA=$SOURCE_COMMIT
-ARG NEXT_PUBLIC_SITE_URL=https://zhz.flydao.top
+ARG NEXT_PUBLIC_SITE_URL=https://www.spaq.com.cn
 ARG SITE_INDEXABLE=true
 ENV NODE_ENV=production PORT=3000 HOST=0.0.0.0 \
     NEXT_PUBLIC_SITE_URL=$NEXT_PUBLIC_SITE_URL \

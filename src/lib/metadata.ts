@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { siteURL } from './constants'
 import type { Locale } from './i18n'
 
-const DEFAULT_OG_IMAGE = '/images/og-default.png'
+const DEFAULT_OG_IMAGE = '/spaq/brand/og-default.jpg'
 
 export function pageMetadata(title: string, description: string, path: string, image = DEFAULT_OG_IMAGE, locale: Locale = 'zh', languages?: { zh: string; en: string }): Metadata {
   const brand = locale === 'en' ? 'Standards' : '斯坦道'

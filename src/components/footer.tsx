@@ -20,9 +20,9 @@ export function Footer({ settings, locale }: { settings: SiteSettings; locale: L
         <div className="container">
           <div className="footer-main">
             <div className="footer-brand">
-              <Image src="/images/logo.webp" alt="ZHZ Tech" width={156} height={62} />
-              <p>Intelligent Analytical Instruments &amp; <br />Digital Supervision Solutions Provider</p>
-              <span>Technology shaping a safer future.</span>
+              <Image src="/spaq/brand/header-logo.webp" alt="Standards" width={180} height={47} />
+              <p>Marine Ecological Monitoring &amp; <br />Food-Safety Testing Solutions</p>
+              <span>Clearer waters. Bluer oceans. Safer food.</span>
             </div>
             <div>
               <h3>Explore</h3>
@@ -30,15 +30,17 @@ export function Footer({ settings, locale }: { settings: SiteSettings; locale: L
             </div>
             <div>
               <h3>Services &amp; Support</h3>
-              <Link href={href('/support')}>Engineering Services</Link>
+              <Link href={href('/support')}>Service &amp; Support</Link>
               <Link href={`${href('/contact')}?intent=support`}>Technical Support</Link>
-              <Link href={href('/contact')}>Inquiries</Link>
+              <Link href={href('/cases')}>Case Studies</Link>
+              <Link href={href('/insights')}>Company News</Link>
               <Link href={href('/privacy')}>Privacy Policy</Link>
               <Link href={href('/terms')}>Terms &amp; Conditions</Link>
             </div>
             <div className="footer-contact">
               <h3>Contact Us</h3>
               {s.phone && <a href={`tel:${s.phone}`}><Phone size={16} />{s.phone}</a>}
+              {s.salesPhone && <a href={`tel:${s.salesPhone}`}><Phone size={16} />Sales: {s.salesPhone}</a>}
               {s.email && <a href={`mailto:${s.email}`}><Mail size={16} />{s.email}</a>}
               {s.address && <p><MapPin size={17} /><span>{s.address}</span></p>}
             </div>
@@ -58,21 +60,24 @@ export function Footer({ settings, locale }: { settings: SiteSettings; locale: L
       <div className="container">
         <div className="footer-main">
           <div className="footer-brand">
-            <Image src="/images/logo.webp" alt="中合众科技" width={156} height={62} />
-            <p>{s.companyName}</p>
+            <Image src="/spaq/brand/header-logo.webp" alt="斯坦道" width={180} height={47} />
+            <p>{s.companyName}<br />{s.partnerName}</p>
           </div>
           <div>
             <h3>快捷入口</h3>
-            <Link href="/support">专业服务与资料</Link>
-            <Link href="/solutions/custom-development">定制开发</Link>
-            <Link href="/research">技术与研发</Link>
+            <Link href="/solutions">解决方案</Link>
+            <Link href="/products">产品中心</Link>
+            <Link href="/cases">应用案例</Link>
             <Link href="/insights">新闻洞察</Link>
+            <Link href="/support">专业服务与资料</Link>
           </div>
           <div className="footer-contact">
             <h3><Link href="/contact">联系我们</Link></h3>
-            {s.phone && <a href={`tel:${s.phone}`}><Phone size={16} />{s.phone}</a>}
+            {s.hotline && <a href={`tel:${s.hotline}`}><Phone size={16} />全国热线：{s.hotline}</a>}
+            {s.salesPhone && <a href={`tel:${s.salesPhone}`}><Phone size={16} />销售热线：{s.salesPhone}</a>}
             {s.email && <a href={`mailto:${s.email}`}><Mail size={16} />{s.email}</a>}
             {s.address && <p><MapPin size={17} /><span>{s.address}</span></p>}
+            {s.fax && <p>传真：{s.fax}</p>}
           </div>
         </div>
         <div className="footer-bottom">

@@ -4,7 +4,7 @@ import { parseRobots, robotsRootRules } from '../scripts/robots-policy.mjs'
 import { resolveRobots } from 'next/dist/build/webpack/loaders/metadata/resolve-route-data'
 import robots from '../src/app/robots'
 
-function render(site = 'https://zhz.flydao.top', index = true) {
+function render(site = 'https://www.spaq.com.cn', index = true) {
   const saved = { ...process.env }
   try {
     process.env.NEXT_PUBLIC_SITE_URL = site
@@ -23,10 +23,10 @@ test('public pages and resources work with merged Cloudflare groups, without exp
     'User-agent: ' + agent + '\nDisallow: /\n').join('\n')
   const content = render()
   assert.match(content, /Content-Signal: .*ai-input=yes,ai-train=no/)
-  assert.match(content, /Sitemap: https:\/\/zhz\.flydao\.top\/sitemap\.xml/)
+  assert.match(content, /Sitemap: https:\/\/www\.spaq\.com\.cn\/sitemap\.xml/)
   const { allowed } = parseRobots(edge + content)
   for (const bot of ['baiduspider', 'Bytespider', 'KimiBot', 'Googlebot', 'OAI-SearchBot', 'Claude-SearchBot', 'Bingbot']) {
-    for (const path of ['/', '/en', '/solutions/school-food-safety', '/support/school-kitchen', '/en/products', '/products/efd-f1150', '/images/logo.webp', '/_next/static/app.js', '/sitemap.xml']) {
+    for (const path of ['/', '/en', '/solutions/school-food-safety', '/support', '/en/products', '/products/422', '/spaq/media/209cdda27fa299.webp', '/_next/static/app.js', '/sitemap.xml']) {
       assert.equal(allowed(bot, path), true, bot + ' ' + path)
     }
     for (const path of ['/admin', '/admin/login', '/api', '/api/inquiry', '/preview/articles/1', '/search?q=food', '/en/compare']) {

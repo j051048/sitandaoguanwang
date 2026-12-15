@@ -2,12 +2,15 @@ import { mediaURL } from './media-url'
 
 const imageExtension = /\.(?:jpe?g|png|webp|gif|avif)$/i
 const imageMimeType = /^image\/(?:jpeg|png|webp|gif|avif)$/i
-const importedPathError = '请填写 /images/ 下的图片路径（jpg、jpeg、png、webp、gif 或 avif），不要填写外部链接、查询参数或相对路径。'
+const importedImageRoots = ['/images/', '/spaq/'] as const
+const importedPathError = '请填写 /images/ 或 /spaq/ 下的图片路径（jpg、jpeg、png、webp、gif 或 avif），不要填写外部链接、查询参数或相对路径。'
 
 function isImportedImagePath(value: unknown): value is string {
-  if (typeof value !== 'string' || !value.startsWith('/images/') || !imageExtension.test(value)) return false
+  if (typeof value !== 'string' || !imageExtension.test(value)) return false
+  const root = importedImageRoots.find(prefix => value.startsWith(prefix))
+  if (!root) return false
   if (/[\\%?#\s\u0000-\u001f\u007f]/.test(value)) return false
-  return value.slice('/images/'.length).split('/').every(segment => segment && segment !== '.' && segment !== '..')
+  return value.slice(root.length).split('/').every(segment => segment && segment !== '.' && segment !== '..')
 }
 
 /** Empty is allowed because imported images are optional; uploaded images take precedence. */

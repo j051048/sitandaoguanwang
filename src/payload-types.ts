@@ -1652,7 +1652,7 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
   createdAt?: T;
 }
 /**
- * 在这里修改公司全称、咨询电话、联系邮箱、办公地址和页面底部备案号，点右上角「保存」后全站会自动更新。
+ * 在这里修改公司全称、咨询电话、联系邮箱、办公/实验中心地址和页面底部备案号，点右上角「保存」后全站会自动更新。
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "site-settings".
@@ -1661,9 +1661,6 @@ export interface SiteSetting {
   id: number;
   companyName: string;
   phone: string;
-  /**
-   * 原官网未公开通用业务邮箱，上线前请替换为有效企业邮箱。
-   */
   email: string;
   address?: string | null;
   labAddress?: string | null;
