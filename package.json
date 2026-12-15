@@ -1,0 +1,80 @@
+{
+  "name": "zhz-tech-website",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "^22.23.5 || ^24.22.3 || >=26.13.1"
+  },
+  "scripts": {
+    "dev": "next dev --webpack --hostname 127.0.0.1",
+    "dev:local": "node scripts/local-dev.mjs",
+    "build": "node scripts/build.mjs",
+    "start": "node --env-file-if-exists=.env.local scripts/start.mjs",
+    "check": "tsc --noEmit",
+    "lint": "eslint . --max-warnings 60",
+    "check:cms-schema": "node --env-file-if-exists=.env.local scripts/check-cms-schema.mjs",
+    "test": "tsx --test tests/*.test.ts",
+    "test:e2e": "playwright test",
+    "seed": "tsx --env-file=.env.local scripts/seed.ts",
+    "generate:types": "payload generate:types",
+    "generate:importmap": "payload generate:importmap",
+    "migrate": "payload migrate",
+    "migrate:create": "payload migrate:create",
+    "verify:content": "tsx scripts/verify-content.ts",
+    "verify:backend": "node scripts/verify-backend.mjs",
+    "sync:parameters": "tsx --env-file=.env.local scripts/sync-product-parameters.ts",
+    "verify:release": "node scripts/verify-release.mjs",
+    "probe:monitor": "node scripts/probe-monitor.mjs",
+    "backup:media": "node scripts/media-backup.mjs",
+    "backup:bundle": "tsx scripts/backup-bundle.ts",
+    "test:coverage": "node scripts/test-coverage.mjs"
+  },
+  "dependencies": {
+    "@payloadcms/db-postgres": "3.94.2",
+    "@payloadcms/next": "3.94.2",
+    "@payloadcms/richtext-lexical": "3.94.2",
+    "@payloadcms/storage-vercel-blob": "3.94.2",
+    "@payloadcms/translations": "3.94.2",
+    "@payloadcms/ui": "3.94.2",
+    "@radix-ui/react-dialog": "1.1.23",
+    "@radix-ui/react-slot": "1.3.3",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "graphql": "^16.11.0",
+    "lucide-react": "1.46.0",
+    "next": "16.5.1",
+    "payload": "3.94.2",
+    "pg": "^8.16.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "sharp": "^0.35.5",
+    "tailwind-merge": "^3.3.1",
+    "zod": "4.6.7"
+  },
+  "overrides": {
+    "dompurify": "3.5.1",
+    "@esbuild-kit/core-utils": {
+      "esbuild": "^0.25.12"
+    },
+    "happy-dom": "21.0.4"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@next/eslint-plugin-next": "^16.5.1",
+    "@playwright/test": "1.63.0",
+    "@tailwindcss/postcss": "4.3.3",
+    "@types/node": "^22.18.0",
+    "@types/pg": "^8.15.5",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "embedded-postgres": "18.4.0-beta.17",
+    "eslint": "^9.39.5",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^15.15.0",
+    "tailwindcss": "4.3.3",
+    "tsx": "4.23.13",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.75.0"
+  }
+}

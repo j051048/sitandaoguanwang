@@ -1,0 +1,442 @@
+[
+  {
+    "target": "/images/efd-f-pro.webp",
+    "originalFile": "images/efd-f-pro-9ffb3ea1f8.jpg",
+    "sourceUrl": "https://30805130.s21i.faiusr.com/2/ABUIABACGAAg8-OWwAYosOC4tQcw-QU4tAU.jpg",
+    "sourcePage": "https://www.zhz-tech.com/h-col-103.html",
+    "sha256": "90b9654f1bbf8130b053dfc4223013408759eab82b805cf13c433b17c07e6560",
+    "transformation": "WebP quality 88, max width 1100, no crop"
+  },
+  {
+    "target": "/images/efd-f.webp",
+    "originalFile": "images/efd-f-af31e9ac2c.jpg",
+    "sourceUrl": "https://30805130.s21i.faiusr.com/2/ABUIABACGAAg_fCWwAYowqGj-gQw-QU4tAU.jpg",
+    "sourcePage": "https://www.zhz-tech.com/h-col-103.html",
+    "sha256": "80afea8387b9f99a6f459b79e289c768e3be0e9fa729ecfba7ad7f04ed840180",
+    "transformation": "WebP quality 88, max width 1100, no crop"
+  },
+  {
+    "target": "/images/efd-f1560.webp",
+    "originalFile": "images/efd-f1560-ce80d53c3d.jpg",
+    "sourceUrl": "https://30805130.s21i.faiusr.com/2/ABUIABACGAAghfKWwAYoisqc2gMw-QU4tAU.jpg",
+    "sourcePage": "https://www.zhz-tech.com/h-col-103.html",
+    "sha256": "bc5da86b37e2f5879bd37b6e002a15d35afd6068c1d6b59ec05c1f0e15012a45",
+    "transformation": "WebP quality 88, max width 1100, no crop"
+  },
+  {
+    "target": "/images/efd-f1050.webp",
+    "originalFile": "images/efd-f1050-2cf1869209.jpg",
+    "sourceUrl": "https://30805130.s21i.faiusr.com/2/ABUIABACGAAg8-OWwAYoss6MLjD9BTi0BQ.jpg",
+    "sourcePage": "https://www.zhz-tech.com/h-col-103.html",
+    "sha256": "c8b15a644cf4d65aeb99ff0994ad61c38c9d00b0325a3ed5b99f25fd26157efd",
+    "transformation": "WebP quality 88, max width 1100, no crop"
+  },
+  {
+    "target": "/images/efd-f600.webp",
+    "originalFile": "images/efd-f600-d39e428a2f.jpg",
+    "sourceUrl": "https://30805130.s21i.faiusr.com/2/ABUIABACGAAg8-OWwAYogZ6LtAUw-QU4tAU.jpg",
+    "sourcePage": "https://www.zhz-tech.com/h-col-103.html",
+    "sha256": "ef16695982e8dd35ed5fac19b78590c02564997e5f71b81edba96a2c55708054",
+    "transformation": "WebP quality 88, max width 1100, no crop"
+  },
+  {
+    "target": "/images/efd-f1180.webp",
+    "originalFile": "images/efd-f1180-64881c24e0.jpg",
+    "sourceUrl": "https://30805130.s21i.faiusr.com/2/ABUIABACGAAgyfyWwAYo37CjyAIw-QU4tAU.jpg",
+    "sourcePage": "https://www.zhz-tech.com/h-col-103.html",
+    "sha256": "b16fb87b0bcca77fa97dd32cec273d51b66b316935c2766e8464ad5e3347ca80",
+    "transformation": "WebP quality 88, max width 1100, no crop"
+  },
+  {
+    "target": "/images/efd-fsb02.webp",
+    "originalFile": "images/efd-fsb02-c338b21a8f.jpg",
+    "sourceUrl": "https://30805130.s21i.faiusr.com/2/ABUIABACGAAgoe6rzAYo1IjCIDDpEziOEw.jpg",
+    "sourcePage": "https://www.zhz-tech.com/h-col-103.html",
+    "sha256": "3d6d4aa020983abd46f97f5bb92872e2b726aca7937fbb32b1738d19eed7bc4c",
+    "transformation": "WebP quality 88, max width 1100, no crop"
+  },
+  {
+    "target": "/images/efd-fs3000.webp",
+    "originalFile": "images/efd-fs3000-9642de2572.jpg",
+    "sourceUrl": "https://30805130.s21i.faiusr.com/2/ABUIABACGAAgyfyWwAYo_MnNhAcw-QU4tAU.jpg",
+    "sourcePage": "https://www.zhz-tech.com/h-col-103.html",
+    "sha256": "f9a4f88348b22f530291d2fff78a89cf4906303200ee8211323b69d7465d2dce",
+    "transformation": "WebP quality 88, max width 1100, no crop"
+  },
+  {
+    "target": "/images/efd-icheck.webp",
+    "originalFile": "images/efd-icheck-e8682924e5.jpg",
+    "sourceUrl": "https://30805130.s21i.faiusr.com/2/ABUIABACGAAgyfyWwAYooLvzJTD9BTi0BQ.jpg",
+    "sourcePage": "https://www.zhz-tech.com/h-col-103.html",
+    "sha256": "79f2ec75020bfd9c9c59e3db046198e926ecfd647dd7aa855d707d9f67442596",
+    "transformation": "WebP quality 88, max width 1100, no crop"
+  },
+  {
+    "target": "/images/food-environment-platform.webp",
+    "originalFile": "images/product-11-dd0157ea00.jpg",
+    "sourceUrl": "https://30805130.s21i.faiusr.com/2/ABUIABACGAAgoNOXwAYojsnt-QEw8QU4-wQ.jpg",
+    "sourcePage": "https://www.zhz-tech.com/h-col-103.html",
+    "sha256": "0c00540d19dfab7973acc77c28258e2f7503a5335cbe510db15346dd45d05e58",
+    "transformation": "WebP quality 88, max width 1100, no crop"
+  },
+  {
+    "target": "/images/device-data-platform.webp",
+    "originalFile": "images/product-12-4a36cb49cd.png",
+    "sourceUrl": "https://30805130.s21i.faiusr.com/4/ABUIABAEGAAgoNOXwAYooOv33gcwgA84mgc.png",
+    "sourcePage": "https://www.zhz-tech.com/h-col-103.html",
+    "sha256": "b6cf940c1ba7f71f03f3187333041b43410a5b0a08a7ee1f7f52d70508f73bb8",
+    "transformation": "WebP quality 88, max width 1100, no crop"
+  },
+  {
+    "target": "/images/agr-fpro.webp",
+    "originalFile": "images/efd-f-pro-9ffb3ea1f8.jpg",
+    "sourceUrl": "https://30805130.s21i.faiusr.com/2/ABUIABACGAAg8-OWwAYosOC4tQcw-QU4tAU.jpg",
+    "sourcePage": "https://www.zhz-tech.com/h-col-103.html",
+    "sha256": "90b9654f1bbf8130b053dfc4223013408759eab82b805cf13c433b17c07e6560",
+    "transformation": "WebP quality 88, max width 1100, no crop"
+  },
+  {
+    "target": "/images/agr-f1510.webp",
+    "originalFile": "images/efd-f1560-ce80d53c3d.jpg",
+    "sourceUrl": "https://30805130.s21i.faiusr.com/2/ABUIABACGAAghfKWwAYoisqc2gMw-QU4tAU.jpg",
+    "sourcePage": "https://www.zhz-tech.com/h-col-103.html",
+    "sha256": "bc5da86b37e2f5879bd37b6e002a15d35afd6068c1d6b59ec05c1f0e15012a45",
+    "transformation": "WebP quality 88, max width 1100, no crop"
+  },
+  {
+    "target": "/images/agr-f1560.webp",
+    "originalFile": "images/agr-f1560-519a5dfda6.jpg",
+    "sourceUrl": "https://30805130.s21i.faiusr.com/2/ABUIABACGAAg2uGXwAYorO2SsQMw-QU4tAU.jpg",
+    "sourcePage": "https://www.zhz-tech.com/h-col-103.html",
+    "sha256": "29f2d2610d8df1eb311505a74a62928d6bdd4903b12411a579ffc6bc3ace4f8c",
+    "transformation": "WebP quality 88, max width 1100, no crop"
+  },
+  {
+    "target": "/images/agr-f1060.webp",
+    "originalFile": "images/efd-f1050-2cf1869209.jpg",
+    "sourceUrl": "https://30805130.s21i.faiusr.com/2/ABUIABACGAAg8-OWwAYoss6MLjD9BTi0BQ.jpg",
+    "sourcePage": "https://www.zhz-tech.com/h-col-103.html",
+    "sha256": "c8b15a644cf4d65aeb99ff0994ad61c38c9d00b0325a3ed5b99f25fd26157efd",
+    "transformation": "WebP quality 88, max width 1100, no crop"
+  },
+  {
+    "target": "/images/agr-f600.webp",
+    "originalFile": "images/efd-f600-d39e428a2f.jpg",
+    "sourceUrl": "https://30805130.s21i.faiusr.com/2/ABUIABACGAAg8-OWwAYogZ6LtAUw-QU4tAU.jpg",
+    "sourcePage": "https://www.zhz-tech.com/h-col-103.html",
+    "sha256": "ef16695982e8dd35ed5fac19b78590c02564997e5f71b81edba96a2c55708054",
+    "transformation": "WebP quality 88, max width 1100, no crop"
+  },
+  {
+    "target": "/images/agr-e10s.webp",
+    "originalFile": "images/agr-e10s-53e7ee1343.jpg",
+    "sourceUrl": "https://30805130.s21i.faiusr.com/2/ABUIABACGAAg2uGXwAYo8Nu2ajD9BTi0BQ.jpg",
+    "sourcePage": "https://www.zhz-tech.com/h-col-103.html",
+    "sha256": "7d1c35a3717f3431bf864b032df5006c8280694b9484dd10aef8dd35956a21b6",
+    "transformation": "WebP quality 88, max width 1100, no crop"
+  },
+  {
+    "target": "/images/smart-agriculture.webp",
+    "originalFile": "images/product-19-1268c82634.jpg",
+    "sourceUrl": "https://30805130.s21i.faiusr.com/2/ABUIABACGAAgkfaXwAYotuv2jwcwrAY4igU.jpg",
+    "sourcePage": "https://www.zhz-tech.com/h-col-103.html",
+    "sha256": "cc887fbd20f79144515ec398808acc798d2a9cbf0df428d2ffa4442837f279e7",
+    "transformation": "WebP quality 88, max width 1100, no crop"
+  },
+  {
+    "target": "/images/farm-records.webp",
+    "originalFile": "images/product-20-75325e4e6c.jpg",
+    "sourceUrl": "https://30805130.s21i.faiusr.com/2/ABUIABACGAAgkfaXwAYo0unR9gEwzAU4uQQ.jpg",
+    "sourcePage": "https://www.zhz-tech.com/h-col-103.html",
+    "sha256": "552080cd22f6156c423940149ecc8d42226302eda2eba5756060dd0b4bbf0ef7",
+    "transformation": "WebP quality 88, max width 1100, no crop"
+  },
+  {
+    "target": "/images/agricultural-enforcement-platform.webp",
+    "originalFile": "images/product-21-d9636b2c36.jpg",
+    "sourceUrl": "https://30805130.s21i.faiusr.com/2/ABUIABACGAAgvO2XwAYohPWRpwEwyAQ49gM.jpg",
+    "sourcePage": "https://www.zhz-tech.com/h-col-103.html",
+    "sha256": "7c871ce48c88a4ea05953add46b9995ccda7d8304c36d79d8536420d84607a9b",
+    "transformation": "WebP quality 88, max width 1100, no crop"
+  },
+  {
+    "target": "/images/soil-survey.webp",
+    "originalFile": "images/product-22-51922415af.jpg",
+    "sourceUrl": "https://30805130.s21i.faiusr.com/2/ABUIABACGAAgkfaXwAYo3tjQjgEwmAU4hAQ.jpg",
+    "sourcePage": "https://www.zhz-tech.com/h-col-103.html",
+    "sha256": "866686b59156f9aa860d2830ce673033a6c778e5f15b90e103123ce93f1b5c6c",
+    "transformation": "WebP quality 88, max width 1100, no crop"
+  },
+  {
+    "target": "/images/market-testing.webp",
+    "originalFile": "images/product-23-3988403c86.jpg",
+    "sourceUrl": "https://30805130.s21i.faiusr.com/2/ABUIABACGAAgkfaXwAYozMPq8QcwgQY4ogU.jpg",
+    "sourcePage": "https://www.zhz-tech.com/h-col-103.html",
+    "sha256": "c928b7d8586049722fc4de3aa9b433303b0bef35849aeb07e35cfe29b9804bbc",
+    "transformation": "WebP quality 88, max width 1100, no crop"
+  },
+  {
+    "target": "/images/shfri-mfd02f.webp",
+    "originalFile": "images/shfri-mfd02f-09cb760e29.jpg",
+    "sourceUrl": "https://30805130.s21i.faiusr.com/2/ABUIABACGAAg2uGXwAYo_KTX0wYw-QU4tAU.jpg",
+    "sourcePage": "https://www.zhz-tech.com/h-col-103.html",
+    "sha256": "5e724a374ba288e9d8d90db87dad4272f180e413f3cb06d8a10e477a4430a53d",
+    "transformation": "WebP quality 88, max width 1100, no crop"
+  },
+  {
+    "target": "/images/ptr-tof-ms-6500-vocs.webp",
+    "originalFile": "images/ptr-tof-ms-6500-vocs-3dd906cd40.jpg",
+    "sourceUrl": "https://30805130.s21i.faiusr.com/2/ABUIABACGAAgkPSrzAYo0K6NigIwgxM45xI.jpg",
+    "sourcePage": "https://www.zhz-tech.com/h-col-103.html",
+    "sha256": "689bc256e2dd72362aebeb8d2aa24409d7185b0b8ef57cffd1ac32f554127a68",
+    "transformation": "WebP quality 88, max width 1100, no crop"
+  },
+  {
+    "target": "/images/uvp-tof-ms-2500-lite.webp",
+    "originalFile": "images/uvp-tof-ms-2500-lite-e8bea11330.jpg",
+    "sourceUrl": "https://30805130.s21i.faiusr.com/2/ABUIABACGAAghPWrzAYo8M_xjgYwgxM45xI.jpg",
+    "sourcePage": "https://www.zhz-tech.com/h-col-103.html",
+    "sha256": "689bc256e2dd72362aebeb8d2aa24409d7185b0b8ef57cffd1ac32f554127a68",
+    "transformation": "WebP quality 88, max width 1100, no crop"
+  },
+  {
+    "target": "/images/zhz-bd950.webp",
+    "originalFile": "images/zhz-bd950-e505798846.jpg",
+    "sourceUrl": "https://30805130.s21i.faiusr.com/2/ABUIABACGAAgkrnZwwYo_KST5wIwnQY4jQY.jpg",
+    "sourcePage": "https://www.zhz-tech.com/h-col-103.html",
+    "sha256": "2fd2eeed2facaeae399fd30f70fea40458aa9b0577ac3eacae92cc5c95b6efee",
+    "transformation": "WebP quality 88, max width 1100, no crop"
+  },
+  {
+    "target": "/images/zhz-bd980.webp",
+    "originalFile": "images/zhz-bd980-fc289a1b37.jpg",
+    "sourceUrl": "https://30805130.s21i.faiusr.com/2/ABUIABACGAAgg9SLxAYo3InluQYwgAo4wg0.jpg",
+    "sourcePage": "https://www.zhz-tech.com/h-col-103.html",
+    "sha256": "9d82c22f4fab95e90affdd4d23c5ab3fc0895437e92fb4b4dd13dbd33249d2b4",
+    "transformation": "WebP quality 88, max width 1100, no crop"
+  },
+  {
+    "target": "/images/zhz-bd855.webp",
+    "originalFile": "images/zhz-bd855-b3c9a037f3.jpg",
+    "sourceUrl": "https://30805130.s21i.faiusr.com/2/ABUIABACGAAg85SJxAYo0PyXETD8BTi1Bw.jpg",
+    "sourcePage": "https://www.zhz-tech.com/h-col-103.html",
+    "sha256": "571d7907fbfbb38118f6c99b447e8c8d48677ec2d3f272bb5a2ec186a95bdb43",
+    "transformation": "WebP quality 88, max width 1100, no crop"
+  },
+  {
+    "target": "/images/zhz-fd917.webp",
+    "originalFile": "images/zhz-fd917-178cbc4a21.jpg",
+    "sourceUrl": "https://30805130.s21i.faiusr.com/2/ABUIABACGAAg2-WyxgYouszplQYwgAo41AY.jpg",
+    "sourcePage": "https://www.zhz-tech.com/h-col-103.html",
+    "sha256": "d2c01ac77eb80a29d2b863a516df324bd7bfe9f4d2c5997ac1117e618a9529c8",
+    "transformation": "WebP quality 88, max width 1100, no crop"
+  },
+  {
+    "target": "/images/zhz-fd915.webp",
+    "originalFile": "images/zhz-fd915-6709273db1.jpg",
+    "sourceUrl": "https://30805130.s21i.faiusr.com/2/ABUIABACGAAg6PCq0QYooNL0-wYwgAo4hA8.jpg",
+    "sourcePage": "https://www.zhz-tech.com/h-col-103.html",
+    "sha256": "1ae9d9ad878d54c3c151b45f4ebf04ac04fcdfd47917797c33d95b91feef0a8a",
+    "transformation": "WebP quality 88, max width 1100, no crop"
+  },
+  {
+    "target": "/images/zhz-fd882.webp",
+    "originalFile": "images/zhz-fd882-adfc68461b.png",
+    "sourceUrl": "https://30805130.s21i.faiusr.com/4/ABUIABAEGAAg7IOC0wYo2-fOsQUw6Qg4-gU.png",
+    "sourcePage": "https://www.zhz-tech.com/h-col-103.html",
+    "sha256": "54ccd69be2545af3fc457706dde26cf69625a61bcd3092779b4499c4ee5f0639",
+    "transformation": "WebP quality 88, max width 1100, no crop"
+  },
+  {
+    "target": "/images/logo.webp",
+    "originalFile": "images/home-logo-1-19623def9e.png",
+    "sourceUrl": "https://30805130.s21i.faiusr.com/4/ABUIABAEGAAgsMzYvwYompCRTjDWCjicBA.png",
+    "sourcePage": "https://www.zhz-tech.com/",
+    "sha256": "71cb30d3fa85fc8f8d06f6d6666f463b066c23f0eb9cce17d1d8e4ede303df12",
+    "transformation": "WebP quality 88, max width 1600, no crop"
+  },
+  {
+    "target": "/images/hero.webp",
+    "originalFile": "images/home-banner-2-e1200d0e44.webp",
+    "sourceUrl": "https://30805130.s21i.faiusr.com/4/ABUIABAEGAAgsd-5vwYoqvPa8AIwgCA4gBI.png.webp",
+    "sourcePage": "https://www.zhz-tech.com/",
+    "sha256": "0cca019edc099f2b6fdbc1dde3217eeca40339980ef3ff5e8849af22e8f004ab",
+    "transformation": "WebP quality 88, max width 2200, no crop"
+  },
+  {
+    "target": "/images/agriculture.webp",
+    "originalFile": "images/home-banner-3-579a2e839e.webp",
+    "sourceUrl": "https://30805130.s21i.faiusr.com/4/ABUIABAEGAAg6vX5vwYorIONmQUwgCA4gBI.png.webp",
+    "sourcePage": "https://www.zhz-tech.com/",
+    "sha256": "5192a7e750395634888bb0994b5edf58bf81a67fc6af90c63a63ce8e6788a5c1",
+    "transformation": "WebP quality 88, max width 1600, no crop"
+  },
+  {
+    "target": "/images/building.webp",
+    "originalFile": "images/company-banner-1-c7dbfa57cb.webp",
+    "sourceUrl": "https://30805130.s21i.faiusr.com/2/ABUIABACGAAgt6WqwQYo5O3U_wcwgCg42A0.jpg.webp",
+    "sourcePage": "https://www.zhz-tech.com/h-col-101.html",
+    "sha256": "3787e37a1ecea44d71e8404c2b6ab7f2ff35727bb1144c55554d336fdde322f8",
+    "transformation": "WebP quality 88, max width 1600, no crop"
+  },
+  {
+    "target": "/images/field.webp",
+    "originalFile": "images/solution-content-22daa29024.jpg",
+    "sourceUrl": "https://30805130.s21i.faiusr.com/2/ABUIABACGAAg8bXxvwYoyP7BnQEwwQ04-wk.jpg",
+    "sourcePage": "https://www.zhz-tech.com/h-col-194.html",
+    "sha256": "23ac7cdacf28ded7a0655faa6baa4c3a0e1d901b07180acf1963deff1e9f6cd8",
+    "transformation": "WebP quality 88, max width 1600, no crop"
+  },
+  {
+    "target": "/images/training.webp",
+    "originalFile": "images/solution-content-6692d20a20.jpg",
+    "sourceUrl": "https://30805130.s21i.faiusr.com/2/ABUIABACGAAg8bXxvwYohoeRqwMw8gU4twQ.jpg",
+    "sourcePage": "https://www.zhz-tech.com/h-col-194.html",
+    "sha256": "a92f9e867ea292fd8beb0c13883c64a731648d3d5b88b0a8c450ee17013962ce",
+    "transformation": "WebP quality 88, max width 1600, no crop"
+  },
+  {
+    "target": "/images/inspection.webp",
+    "originalFile": "images/solution-content-a974bd805d.jpg",
+    "sourceUrl": "https://30805130.s21i.faiusr.com/2/ABUIABACGAAg8bXxvwYogOG0xQcw1go4gAg.jpg",
+    "sourcePage": "https://www.zhz-tech.com/h-col-194.html",
+    "sha256": "ca42b357c676c904132a579e77dbab741a4606225d292f296f0e5c6dbec7ab6f",
+    "transformation": "WebP quality 88, max width 1600, no crop"
+  },
+  {
+    "target": "/images/platform.webp",
+    "originalFile": "images/solution-content-ff79fd2e92.jpg",
+    "sourceUrl": "https://30805130.s21i.faiusr.com/2/ABUIABACGAAglIWjwAYo7rHZIjCwGDjQCw.jpg",
+    "sourcePage": "https://www.zhz-tech.com/h-col-194.html",
+    "sha256": "7089a9dbe97ac70cb136936baa57cd27044d9981f003ee6c590169847bcdb923",
+    "transformation": "WebP quality 88, max width 1600, no crop"
+  },
+  {
+    "target": "/images/case-hubei-enforcement-training.webp",
+    "originalFile": "农业应用案例.doc#word/media/image2.jpeg",
+    "sourceUrl": "",
+    "sourcePage": "农业应用案例.doc（2026-09 新版案例资料）",
+    "caption": "湖北省农业综合执法培训",
+    "transformation": "WebP quality 88, max width 1600, no crop (752x564)"
+  },
+  {
+    "target": "/images/case-hubei-input-screening.webp",
+    "originalFile": "农业应用案例.doc#word/media/image3.jpeg",
+    "sourceUrl": "",
+    "sourcePage": "农业应用案例.doc（2026-09 新版案例资料）",
+    "caption": "湖北省农业投入品快检筛查活动",
+    "transformation": "WebP quality 88, max width 1600, no crop (800x514)"
+  },
+  {
+    "target": "/images/case-hubei-pesticide-crackdown.webp",
+    "originalFile": "农业应用案例.doc#word/media/image4.jpeg",
+    "sourceUrl": "",
+    "sourcePage": "农业应用案例.doc（2026-09 新版案例资料）",
+    "caption": "湖北省农药打假保障",
+    "transformation": "WebP quality 88, max width 1600, no crop (1440x1080)"
+  },
+  {
+    "target": "/images/case-zhejiang-enforcement-training.webp",
+    "originalFile": "农业应用案例.doc#word/media/image5.jpeg",
+    "sourceUrl": "",
+    "sourcePage": "农业应用案例.doc（2026-09 新版案例资料）",
+    "caption": "浙江省农业综合执法培训",
+    "transformation": "WebP quality 88, max width 1600, no crop (931x698)"
+  },
+  {
+    "target": "/images/case-zhejiang-input-supervision.webp",
+    "originalFile": "农业应用案例.doc#word/media/image6.jpeg",
+    "sourceUrl": "",
+    "sourcePage": "农业应用案例.doc（2026-09 新版案例资料）",
+    "caption": "浙江省投入品监管培训现场演示",
+    "transformation": "WebP quality 88, max width 1600, no crop (1600x1200)"
+  },
+  {
+    "target": "/images/case-moa-harbin-training.webp",
+    "originalFile": "农业应用案例.doc#word/media/image7.jpeg",
+    "sourceUrl": "",
+    "sourcePage": "农业应用案例.doc（2026-09 新版案例资料）",
+    "caption": "农业农村部执法培训（哈尔滨站）",
+    "transformation": "WebP quality 88, max width 1600, no crop (1267x950)"
+  },
+  {
+    "target": "/images/case-xiamen-farm-record-training.webp",
+    "originalFile": "农业应用案例.doc#word/media/image8.jpeg",
+    "sourceUrl": "",
+    "sourcePage": "农业应用案例.doc（2026-09 新版案例资料）",
+    "caption": "厦门农事记录溯源平台培训",
+    "transformation": "WebP quality 88, max width 1600, no crop (1440x1080)"
+  },
+  {
+    "target": "/images/case-moa-guangxi-training.webp",
+    "originalFile": "农业应用案例.doc#word/media/image9.jpeg",
+    "sourceUrl": "",
+    "sourcePage": "农业应用案例.doc（2026-09 新版案例资料）",
+    "caption": "农业农村部农资打假培训（广西站）",
+    "transformation": "WebP quality 88, max width 1600, no crop (1267x950)"
+  },
+  {
+    "target": "/images/case-fujian-fishery-training.webp",
+    "originalFile": "农业应用案例.doc#word/media/image10.jpeg",
+    "sourceUrl": "",
+    "sourcePage": "农业应用案例.doc（2026-09 新版案例资料）",
+    "caption": "福建省海洋与渔业执法培训",
+    "transformation": "WebP quality 88, max width 1600, no crop (1267x950)"
+  },
+  {
+    "target": "/images/case-huli-lab-corridor.webp",
+    "originalFile": "湖里公安案例.doc#word/media/image2.jpeg",
+    "sourceUrl": "",
+    "sourcePage": "湖里公安案例.doc（2026-09 新版案例资料）",
+    "caption": "图1 快速检测室走廊一览",
+    "transformation": "WebP quality 88, max width 1600, no crop (1600x1200)"
+  },
+  {
+    "target": "/images/case-huli-lab-corner-1.webp",
+    "originalFile": "湖里公安案例.doc#word/media/image3.jpeg",
+    "sourceUrl": "",
+    "sourcePage": "湖里公安案例.doc（2026-09 新版案例资料）",
+    "caption": "图2 快速检测室一角",
+    "transformation": "WebP quality 88, max width 1600, no crop (1600x1200)"
+  },
+  {
+    "target": "/images/case-huli-lab-corner-2.webp",
+    "originalFile": "湖里公安案例.doc#word/media/image4.jpeg",
+    "sourceUrl": "",
+    "sourcePage": "湖里公安案例.doc（2026-09 新版案例资料）",
+    "caption": "图3 快速检测室一角",
+    "transformation": "WebP quality 88, max width 1600, no crop (1600x1200)"
+  },
+  {
+    "target": "/images/case-huli-inspection-visit.webp",
+    "originalFile": "湖里公安案例.doc#word/media/image5.jpeg",
+    "sourceUrl": "",
+    "sourcePage": "湖里公安案例.doc（2026-09 新版案例资料）",
+    "caption": "图4 公安检查组参观指导",
+    "transformation": "WebP quality 88, max width 1600, no crop (1600x1200)"
+  },
+  {
+    "target": "/images/case-huli-equipment-briefing.webp",
+    "originalFile": "湖里公安案例.doc#word/media/image6.jpeg",
+    "sourceUrl": "",
+    "sourcePage": "湖里公安案例.doc（2026-09 新版案例资料）",
+    "caption": "图5 向领导讲解设备",
+    "transformation": "WebP quality 88, max width 1600, no crop (1600x1200)"
+  },
+  {
+    "target": "/images/case-huli-equipment-demo.webp",
+    "originalFile": "湖里公安案例.doc#word/media/image7.jpeg",
+    "sourceUrl": "",
+    "sourcePage": "湖里公安案例.doc（2026-09 新版案例资料）",
+    "caption": "图6 检察组领导体验设备",
+    "transformation": "WebP quality 88, max width 1600, no crop (1600x1200)"
+  },
+  {
+    "target": "/images/wechat-qrcode.png",
+    "originalFile": "公司微信公众号二维码（业务方提供剪贴板图片，2026-09-23）",
+    "sourceUrl": "http://weixin.qq.com/r/mp/PxwiOkjEmhXlrQxZ90kt",
+    "sourcePage": "首页底部「关于中合众」联系方式区",
+    "caption": "公司微信公众号二维码",
+    "transformation": "删除原图白边后补 30px 白边静区，无损 PNG（282x282），前台 unoptimized 直出以保证扫码识别率"
+  }
+]

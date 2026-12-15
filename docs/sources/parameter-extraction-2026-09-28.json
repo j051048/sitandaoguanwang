@@ -1,0 +1,1090 @@
+{
+  "date": "2026-09-28",
+  "policy": "Extracted from existing product body; no new performance claims. English translations preserve the Chinese scope and optional configurations.",
+  "products": [
+    {
+      "slug": "efd-f",
+      "sourceUrl": "https://www.zhz-tech.com/h-col-162.html",
+      "sourceFile": "src/data/products.json",
+      "rows": [
+        {
+          "label": "检测方法",
+          "value": "激光拉曼光谱分析法，结合纳米表面增强技术",
+          "englishLabel": "Detection method",
+          "englishValue": "Laser Raman spectroscopy with nanoscale surface enhancement",
+          "sourceField": "description",
+          "quote": "激光拉曼光谱分析法，结合纳米表面增强技术"
+        },
+        {
+          "label": "检测对象",
+          "value": "高风险农药残留、兽药残留、非食用化学物质、易滥用食品添加剂、有毒有害物质、保健品非法添加",
+          "englishLabel": "Test scope",
+          "englishValue": "High-risk pesticide residues, veterinary drug residues, non-food chemicals, misused food additives, toxic and harmful substances, and illegal additives in health products",
+          "sourceField": "description",
+          "quote": "高风险农药残留、兽药残留、非食用化学物质、易滥用食品添加剂、有毒有害物质、保健品非法添加"
+        },
+        {
+          "label": "机身形式",
+          "value": "一体式高度集成设计",
+          "englishLabel": "Form factor",
+          "englishValue": "Highly integrated all-in-one design",
+          "sourceField": "sections[1].text",
+          "quote": "一体式高度集成设计"
+        },
+        {
+          "label": "取证功能",
+          "value": "集成指纹、身份、电子签名等功能",
+          "englishLabel": "Evidence capture",
+          "englishValue": "Fingerprint, identity and electronic signature functions",
+          "sourceField": "sections[1].text",
+          "quote": "集成指纹、身份、电子签名等功能"
+        }
+      ]
+    },
+    {
+      "slug": "efd-f1050",
+      "sourceUrl": "https://www.zhz-tech.com/h-col-164.html",
+      "sourceFile": "src/data/products.json",
+      "rows": [
+        {
+          "label": "检测方法",
+          "value": "图像识别数字化处理技术，结合免疫荧光层析快速检测技术",
+          "englishLabel": "Detection method",
+          "englishValue": "Digital image recognition with rapid immunofluorescence chromatography",
+          "sourceField": "description",
+          "quote": "图像识别数字化处理技术，结合免疫荧光层析快速检测技术"
+        },
+        {
+          "label": "检测对象",
+          "value": "瘦肉精、兽药残留、抗生素、真菌毒素、动物疫病、食品药品非法添加",
+          "englishLabel": "Test scope",
+          "englishValue": "Clenbuterol-type substances, veterinary drug residues, antibiotics, mycotoxins, animal diseases and illegal food or drug additives",
+          "sourceField": "description",
+          "quote": "瘦肉精、兽药残留、抗生素、真菌毒素、动物疫病、食品药品非法添加"
+        },
+        {
+          "label": "检测器",
+          "value": "高精度CCD",
+          "englishLabel": "Detector",
+          "englishValue": "High-precision CCD",
+          "sourceField": "sections[1].text",
+          "quote": "高精度CCD"
+        },
+        {
+          "label": "打印输出",
+          "value": "可现场打印结果",
+          "englishLabel": "Printing",
+          "englishValue": "On-site result printing",
+          "sourceField": "sections[1].text",
+          "quote": "可现场打印结果"
+        }
+      ]
+    },
+    {
+      "slug": "efd-f600",
+      "sourceUrl": "https://www.zhz-tech.com/h-col-165.html",
+      "sourceFile": "src/data/products.json",
+      "rows": [
+        {
+          "label": "检测方法",
+          "value": "分光光度比色模块和胶体金免疫层析检测模块",
+          "englishLabel": "Detection method",
+          "englishValue": "Spectrophotometric colorimetry and colloidal gold immunochromatography",
+          "sourceField": "sections[1].text",
+          "quote": "分光光度比色模块和胶体金免疫层析检测模块"
+        },
+        {
+          "label": "机身形式",
+          "value": "手持一体机设计，可单手持握",
+          "englishLabel": "Form factor",
+          "englishValue": "Integrated handheld design for one-handed use",
+          "sourceField": "sections[1].text",
+          "quote": "手持一体机设计，可单手持握"
+        },
+        {
+          "label": "供电",
+          "value": "内置大容量锂电池",
+          "englishLabel": "Power",
+          "englishValue": "Built-in high-capacity lithium battery",
+          "sourceField": "sections[1].text",
+          "quote": "内置大容量锂电池"
+        },
+        {
+          "label": "取证功能",
+          "value": "集成录音、录像、拍照、电子签名等功能",
+          "englishLabel": "Evidence capture",
+          "englishValue": "Audio recording, video recording, photography and electronic signatures",
+          "sourceField": "sections[1].text",
+          "quote": "集成录音、录像、拍照、电子签名等功能"
+        }
+      ]
+    },
+    {
+      "slug": "efd-f1180",
+      "sourceUrl": "https://www.zhz-tech.com/h-col-166.html",
+      "sourceFile": "src/data/products.json",
+      "rows": [
+        {
+          "label": "检测方法",
+          "value": "分光光度检测技术",
+          "englishLabel": "Detection method",
+          "englishValue": "Spectrophotometry",
+          "sourceField": "description",
+          "quote": "分光光度检测技术"
+        },
+        {
+          "label": "通道架构",
+          "value": "内置多通道多波长光学模块，各通道独立控制同步检测",
+          "englishLabel": "Channel architecture",
+          "englishValue": "Built-in multi-channel multi-wavelength optical module with independent channel control",
+          "sourceField": "sections[1].text",
+          "quote": "内置多通道多波长光学模块"
+        },
+        {
+          "label": "机身形式",
+          "value": "一体式高度集成设计，手提携带至现场即刻分析",
+          "englishLabel": "Form factor",
+          "englishValue": "Highly integrated portable design for immediate on-site water analysis",
+          "sourceField": "sections[1].text",
+          "quote": "一体式高度集成设计"
+        },
+        {
+          "label": "取证选配",
+          "value": "可选配指纹、身份、电子签名等功能",
+          "englishLabel": "Optional forensics",
+          "englishValue": "Optional fingerprint, identity and electronic signature functions",
+          "sourceField": "sections[1].text",
+          "quote": "可选配指纹、身份、电子签名等功能"
+        }
+      ]
+    },
+    {
+      "slug": "efd-fs3000",
+      "sourceUrl": "https://www.zhz-tech.com/h-col-189.html",
+      "sourceFile": "src/data/products.json",
+      "rows": [
+        {
+          "label": "检测方法",
+          "value": "微流控技术平台的核酸检测法",
+          "englishLabel": "Detection method",
+          "englishValue": "Nucleic acid testing on a microfluidic platform",
+          "sourceField": "description",
+          "quote": "微流控技术平台的核酸检测法"
+        },
+        {
+          "label": "加样方式",
+          "value": "试剂预埋，无需加试剂操作",
+          "englishLabel": "Sample loading",
+          "englishValue": "Pre-embedded reagents; no manual reagent addition required",
+          "sourceField": "description",
+          "quote": "试剂预埋，无需加试剂操作"
+        },
+        {
+          "label": "并行反应",
+          "value": "一次加样自动分配至多个独立反应区同步检测",
+          "englishLabel": "Parallel reaction",
+          "englishValue": "Single sample loading evenly distributed across multiple independent reaction zones",
+          "sourceField": "sections[1].text",
+          "quote": "多个独立反应区"
+        },
+        {
+          "label": "芯片选配",
+          "value": "检测芯片可以根据需求定制多联检芯片，联检项目可选择",
+          "englishLabel": "Chip options",
+          "englishValue": "Customizable multiplex test chips with selectable target combinations",
+          "sourceField": "sections[1].text",
+          "quote": "定制多联检芯片"
+        }
+      ]
+    },
+    {
+      "slug": "food-environment-platform",
+      "sourceUrl": "https://www.zhz-tech.com/h-col-173.html",
+      "sourceFile": "src/data/products.json",
+      "rows": [
+        {
+          "label": "核心功能",
+          "value": "线索与任务管理、勘查指引、勘验流程指引、检测数据实时归集、报告与文书制作",
+          "englishLabel": "Core functions",
+          "englishValue": "Lead and task management, investigation guidance, examination workflow guidance, real-time test data collection, and report and document preparation",
+          "sourceField": "description",
+          "quote": "线索与任务管理、勘查指引、勘验流程指引、检测数据实时归集、报告与文书制作"
+        },
+        {
+          "label": "业务流程",
+          "value": "线索登记>勘查任务分类创建>检测数据采集>过程文书生成>数据案件化",
+          "englishLabel": "Workflow",
+          "englishValue": "Lead registration > classified investigation tasks > test data collection > process documents > case data",
+          "sourceField": "sections[0].text",
+          "quote": "线索登记>勘查任务分类创建>检测数据采集>过程文书生成>数据案件化"
+        },
+        {
+          "label": "知识库",
+          "value": "集成法律法规、实验教程、培训资料等相关内容",
+          "englishLabel": "Knowledge base",
+          "englishValue": "Laws and regulations, experimental tutorials and training materials",
+          "sourceField": "sections[0].text",
+          "quote": "集成法律法规、实验教程、培训资料等相关内容"
+        },
+        {
+          "label": "定制开发",
+          "value": "可以基于公安环食药侦办案流程和勘查取证业务特性定制开发",
+          "englishLabel": "Custom development",
+          "englishValue": "Custom development based on food-drug-environment case workflows and investigation requirements",
+          "sourceField": "sections[0].text",
+          "quote": "可以基于公安环食药侦办案流程和勘查取证业务特性定制开发"
+        }
+      ]
+    },
+    {
+      "slug": "device-data-platform",
+      "sourceUrl": "https://www.zhz-tech.com/h-col-174.html",
+      "sourceFile": "src/data/products.json",
+      "rows": [
+        {
+          "label": "核心功能",
+          "value": "数据可视化、检测管理、统计分析、设备管控和系统配置",
+          "englishLabel": "Core functions",
+          "englishValue": "Data visualisation, test management, statistical analysis, device management and system configuration",
+          "sourceField": "description",
+          "quote": "数据可视化、检测管理、统计分析、设备管控和系统配置"
+        },
+        {
+          "label": "数据接入",
+          "value": "数据直接读取绑定过的快检设备",
+          "englishLabel": "Data input",
+          "englishValue": "Reads data directly from registered rapid testing devices",
+          "sourceField": "sections[0].text",
+          "quote": "数据直接读取绑定过的快检设备"
+        },
+        {
+          "label": "设备管理",
+          "value": "添加、领用、归还、检定",
+          "englishLabel": "Device management",
+          "englishValue": "Addition, issue, return and verification",
+          "sourceField": "sections[0].text",
+          "quote": "添加、领用、归还、检定"
+        },
+        {
+          "label": "定制开发",
+          "value": "可以根据客户需求定制开发",
+          "englishLabel": "Custom development",
+          "englishValue": "Custom development to customer requirements",
+          "sourceField": "sections[0].text",
+          "quote": "可以根据客户需求定制开发"
+        }
+      ]
+    },
+    {
+      "slug": "agr-fpro",
+      "sourceUrl": "https://www.zhz-tech.com/h-col-169.html",
+      "sourceFile": "src/data/products.json",
+      "rows": [
+        {
+          "label": "检测模块",
+          "value": "拉曼光谱检测",
+          "englishLabel": "Detection module",
+          "englishValue": "Raman spectroscopy",
+          "sourceField": "sections[1].text",
+          "quote": "拉曼光谱检测"
+        },
+        {
+          "label": "取证功能",
+          "value": "集成指纹、身份、电子签名等功能",
+          "englishLabel": "Evidence capture",
+          "englishValue": "Fingerprint, identity and electronic signature functions",
+          "sourceField": "sections[1].text",
+          "quote": "集成指纹、身份、电子签名等功能"
+        },
+        {
+          "label": "机身形式",
+          "value": "一体式高度集成设计",
+          "englishLabel": "Form factor",
+          "englishValue": "Highly integrated all-in-one design",
+          "sourceField": "sections[1].text",
+          "quote": "一体式高度集成设计"
+        },
+        {
+          "label": "检测对象",
+          "value": "农药是否含有有效成分、是否添加其他隐形成分、农产品中有毒有害物质成分",
+          "englishLabel": "Test scope",
+          "englishValue": "Active and undeclared pesticide ingredients, and toxic or harmful substances in agricultural products",
+          "sourceField": "description",
+          "quote": "农药是否含有有效成分、是否添加其他隐形成分、农产品中有毒有害物质成分"
+        }
+      ]
+    },
+    {
+      "slug": "agr-f1510",
+      "sourceUrl": "https://www.zhz-tech.com/h-col-190.html",
+      "sourceFile": "src/data/products.json",
+      "rows": [
+        {
+          "label": "检测方法",
+          "value": "酶抑制检测模块、分光光度检测模块、胶体金免疫层析检测模块",
+          "englishLabel": "Detection method",
+          "englishValue": "Enzyme inhibition, spectrophotometry and colloidal gold immunochromatography",
+          "sourceField": "description",
+          "quote": "酶抑制检测模块、分光光度检测模块、胶体金免疫层析检测模块"
+        },
+        {
+          "label": "检测通道",
+          "value": "支持多通道独立并行配置，通道可以同时独立检测不同项目",
+          "englishLabel": "Detection channels",
+          "englishValue": "Multi-channel parallel configuration; channels independently test different items simultaneously",
+          "sourceField": "sections[1].text",
+          "quote": "支持多通道独立并行配置，通道可以同时独立检测不同项目"
+        },
+        {
+          "label": "机身形式",
+          "value": "箱仪一体化设计，方便携带，开盖即可检测",
+          "englishLabel": "Form factor",
+          "englishValue": "Portable integrated case; testing starts when opened",
+          "sourceField": "sections[1].text",
+          "quote": "箱仪一体化设计，方便携带，开盖即可检测"
+        },
+        {
+          "label": "数据管理",
+          "value": "任务下达、任务接收、任务分解、样品管理、样品检测、数据保存和上传",
+          "englishLabel": "Data management",
+          "englishValue": "Task assignment, receipt and breakdown; sample management and testing; data storage and upload",
+          "sourceField": "description",
+          "quote": "任务下达、任务接收、任务分解、样品管理、样品检测、数据保存和上传"
+        }
+      ]
+    },
+    {
+      "slug": "agr-f1560",
+      "sourceUrl": "https://www.zhz-tech.com/h-col-191.html",
+      "sourceFile": "src/data/products.json",
+      "rows": [
+        {
+          "label": "检测方法",
+          "value": "酶抑制检测模块、分光光度检测模块、胶体金免疫层析检测模块",
+          "englishLabel": "Detection method",
+          "englishValue": "Enzyme inhibition, spectrophotometry and colloidal gold immunochromatography",
+          "sourceField": "description",
+          "quote": "酶抑制检测模块、分光光度检测模块、胶体金免疫层析检测模块"
+        },
+        {
+          "label": "检测通道",
+          "value": "支持多通道独立并行配置，通道可以同时独立检测不同项目",
+          "englishLabel": "Detection channels",
+          "englishValue": "Multi-channel parallel configuration; channels independently test different items simultaneously",
+          "sourceField": "sections[1].text",
+          "quote": "支持多通道独立并行配置，通道可以同时独立检测不同项目"
+        },
+        {
+          "label": "机身形式",
+          "value": "箱仪一体化设计，方便携带，开盖即可检测",
+          "englishLabel": "Form factor",
+          "englishValue": "Portable integrated case; testing starts when opened",
+          "sourceField": "sections[1].text",
+          "quote": "箱仪一体化设计，方便携带，开盖即可检测"
+        },
+        {
+          "label": "数据管理",
+          "value": "任务下达、任务接收、任务分解、样品管理、样品检测、数据保存和上传",
+          "englishLabel": "Data management",
+          "englishValue": "Task assignment, receipt and breakdown; sample management and testing; data storage and upload",
+          "sourceField": "description",
+          "quote": "任务下达、任务接收、任务分解、样品管理、样品检测、数据保存和上传"
+        }
+      ]
+    },
+    {
+      "slug": "agr-f1060",
+      "sourceUrl": "https://www.zhz-tech.com/h-col-192.html",
+      "sourceFile": "src/data/products.json",
+      "rows": [
+        {
+          "label": "检测方法",
+          "value": "酶抑制检测模块、分光光度检测模块、胶体金免疫层析检测模块",
+          "englishLabel": "Detection method",
+          "englishValue": "Enzyme inhibition, spectrophotometry and colloidal gold immunochromatography",
+          "sourceField": "description",
+          "quote": "酶抑制检测模块、分光光度检测模块、胶体金免疫层析检测模块"
+        },
+        {
+          "label": "机身形式",
+          "value": "箱仪一体便携式设计",
+          "englishLabel": "Form factor",
+          "englishValue": "Portable integrated case",
+          "sourceField": "description",
+          "quote": "箱仪一体便携式设计"
+        },
+        {
+          "label": "检测器",
+          "value": "高精度CCD",
+          "englishLabel": "Detector",
+          "englishValue": "High-precision CCD",
+          "sourceField": "sections[1].text",
+          "quote": "高精度CCD"
+        },
+        {
+          "label": "打印输出",
+          "value": "可现场打印结果",
+          "englishLabel": "Printing",
+          "englishValue": "On-site result printing",
+          "sourceField": "sections[1].text",
+          "quote": "可现场打印结果"
+        }
+      ]
+    },
+    {
+      "slug": "agr-f600",
+      "sourceUrl": "https://www.zhz-tech.com/h-col-193.html",
+      "sourceFile": "src/data/products.json",
+      "rows": [
+        {
+          "label": "检测方法",
+          "value": "分光光度比色模块和胶体金免疫层析检测模块",
+          "englishLabel": "Detection method",
+          "englishValue": "Spectrophotometric colorimetry and colloidal gold immunochromatography",
+          "sourceField": "sections[1].text",
+          "quote": "分光光度比色模块和胶体金免疫层析检测模块"
+        },
+        {
+          "label": "机身形式",
+          "value": "手持一体机设计，可单手持握",
+          "englishLabel": "Form factor",
+          "englishValue": "Integrated handheld design for one-handed use",
+          "sourceField": "sections[1].text",
+          "quote": "手持一体机设计，可单手持握"
+        },
+        {
+          "label": "供电",
+          "value": "内置大容量锂电池",
+          "englishLabel": "Power",
+          "englishValue": "Built-in high-capacity lithium battery",
+          "sourceField": "sections[1].text",
+          "quote": "内置大容量锂电池"
+        },
+        {
+          "label": "取证功能",
+          "value": "集成录音、录像、拍照、电子签名等功能",
+          "englishLabel": "Evidence capture",
+          "englishValue": "Audio recording, video recording, photography and electronic signatures",
+          "sourceField": "sections[1].text",
+          "quote": "集成录音、录像、拍照、电子签名等功能"
+        }
+      ]
+    },
+    {
+      "slug": "agr-e10s",
+      "sourceUrl": "https://www.zhz-tech.com/h-col-179.html",
+      "sourceFile": "src/data/products.json",
+      "rows": [
+        {
+          "label": "集成装备",
+          "value": "移动执法终端、平板电脑、执法记录仪、便携打印机、录音笔、移动电源",
+          "englishLabel": "Integrated equipment",
+          "englishValue": "Mobile enforcement terminal, tablet, body camera, portable printer, voice recorder and portable power supply",
+          "sourceField": "description",
+          "quote": "移动执法终端、平板电脑、执法记录仪、便携打印机、录音笔、移动电源"
+        },
+        {
+          "label": "文书制作",
+          "value": "关键词速查，智能语音录入，自动生成文书代替手写，一键打印",
+          "englishLabel": "Document preparation",
+          "englishValue": "Keyword lookup, voice input, automatic document generation and one-click printing",
+          "sourceField": "sections[1].text",
+          "quote": "关键词速查，智能语音录入，自动生成文书代替手写，一键打印"
+        },
+        {
+          "label": "联网方式",
+          "value": "可实时上传(支持脱机离线执法)",
+          "englishLabel": "Connectivity",
+          "englishValue": "Real-time upload with support for offline enforcement",
+          "sourceField": "sections[1].text",
+          "quote": "可实时上传(支持脱机离线执法)"
+        },
+        {
+          "label": "模板配置",
+          "value": "可自定义设置模板",
+          "englishLabel": "Template configuration",
+          "englishValue": "Customisable templates",
+          "sourceField": "sections[1].text",
+          "quote": "可自定义设置模板"
+        }
+      ]
+    },
+    {
+      "slug": "smart-agriculture",
+      "sourceUrl": "https://www.zhz-tech.com/h-col-181.html",
+      "sourceFile": "src/data/products.json",
+      "rows": [
+        {
+          "label": "系统架构",
+          "value": "以“124+N”为基本架构",
+          "englishLabel": "System architecture",
+          "englishValue": "Based on a “124+N” architecture",
+          "sourceField": "description",
+          "quote": "以“124+N”为基本架构"
+        },
+        {
+          "label": "核心功能",
+          "value": "农业数据资源中心、农业云服务管理平台和指挥调度平台",
+          "englishLabel": "Core functions",
+          "englishValue": "Agricultural data resource centre, agricultural cloud service management and command scheduling",
+          "sourceField": "description",
+          "quote": "农业数据资源中心、农业云服务管理平台和指挥调度平台"
+        },
+        {
+          "label": "空间信息",
+          "value": "基于GIS的天空地信息管理系统",
+          "englishLabel": "Spatial information",
+          "englishValue": "GIS-based air-space-ground information management system",
+          "sourceField": "sections[0].text",
+          "quote": "基于GIS的天空地信息管理系统"
+        }
+      ]
+    },
+    {
+      "slug": "farm-records",
+      "sourceUrl": "https://www.zhz-tech.com/h-col-182.html",
+      "sourceFile": "src/data/products.json",
+      "rows": [
+        {
+          "label": "客户端",
+          "value": "管理平台、微信公众号及小程序三端",
+          "englishLabel": "Clients",
+          "englishValue": "Management platform, WeChat official account and mini-program",
+          "sourceField": "description",
+          "quote": "管理平台、微信公众号及小程序三端"
+        },
+        {
+          "label": "核心功能",
+          "value": "基地管理、投入品管控、作业记录、检测追溯、补贴申请",
+          "englishLabel": "Core functions",
+          "englishValue": "Base management, input control, operation records, testing traceability and subsidy applications",
+          "sourceField": "description",
+          "quote": "基地管理、投入品管控、作业记录、检测追溯、补贴申请"
+        },
+        {
+          "label": "空间数据",
+          "value": "种植补贴地块轨迹采集",
+          "englishLabel": "Spatial data",
+          "englishValue": "Plot trajectory collection for planting subsidies",
+          "sourceField": "description",
+          "quote": "种植补贴地块轨迹采集"
+        },
+        {
+          "label": "库存管理",
+          "value": "仓库管理模块动态监控种子、农药库存",
+          "englishLabel": "Stock management",
+          "englishValue": "Warehouse module monitors seed and pesticide stock",
+          "sourceField": "sections[0].text",
+          "quote": "仓库管理模块动态监控种子、农药库存"
+        }
+      ]
+    },
+    {
+      "slug": "agricultural-enforcement-platform",
+      "sourceUrl": "https://www.zhz-tech.com/h-col-183.html",
+      "sourceFile": "src/data/products.json",
+      "rows": [
+        {
+          "label": "客户端",
+          "value": "管理平台（Web 端）和安卓端应用",
+          "englishLabel": "Clients",
+          "englishValue": "Web management platform and Android application",
+          "sourceField": "description",
+          "quote": "管理平台（Web 端）和安卓端应用"
+        },
+        {
+          "label": "核心功能",
+          "value": "案件管理、业务查询、任务调度、设备管理",
+          "englishLabel": "Core functions",
+          "englishValue": "Case management, business queries, task scheduling and device management",
+          "sourceField": "description",
+          "quote": "案件管理、业务查询、任务调度、设备管理"
+        },
+        {
+          "label": "移动业务",
+          "value": "移动执法、双随机抽查、文书电子化",
+          "englishLabel": "Mobile functions",
+          "englishValue": "Mobile enforcement, random selection of inspection targets and inspectors, and electronic documents",
+          "sourceField": "description",
+          "quote": "移动执法、双随机抽查、文书电子化"
+        },
+        {
+          "label": "数据协同",
+          "value": "Web 端与移动端数据互通",
+          "englishLabel": "Data synchronisation",
+          "englishValue": "Data sharing between web and mobile clients",
+          "sourceField": "sections[0].text",
+          "quote": "Web 端与移动端数据互通"
+        }
+      ]
+    },
+    {
+      "slug": "soil-survey",
+      "sourceUrl": "https://www.zhz-tech.com/h-col-184.html",
+      "sourceFile": "src/data/products.json",
+      "rows": [
+        {
+          "label": "核心功能",
+          "value": "基地信息管理、专家配方推荐、地力数据采集、基础数据维护和系统管理",
+          "englishLabel": "Core functions",
+          "englishValue": "Base information management, expert formula recommendations, soil fertility data collection, reference data maintenance and system management",
+          "sourceField": "description",
+          "quote": "基地信息管理、专家配方推荐、地力数据采集、基础数据维护和系统管理"
+        },
+        {
+          "label": "空间信息",
+          "value": "集成 GIS 地图可视化展示",
+          "englishLabel": "Spatial information",
+          "englishValue": "Integrated GIS map visualisation",
+          "sourceField": "sections[0].text",
+          "quote": "集成 GIS 地图可视化展示"
+        },
+        {
+          "label": "数据交换",
+          "value": "支持批量数据导入导出",
+          "englishLabel": "Data exchange",
+          "englishValue": "Batch data import and export",
+          "sourceField": "sections[0].text",
+          "quote": "支持批量数据导入导出"
+        },
+        {
+          "label": "调查范围",
+          "value": "耕地地力调查、重金属污染监测、测土配方施肥",
+          "englishLabel": "Survey scope",
+          "englishValue": "Farmland soil fertility surveys, heavy metal pollution monitoring and soil-test-based fertilisation",
+          "sourceField": "description",
+          "quote": "耕地地力调查、重金属污染监测、测土配方施肥"
+        }
+      ]
+    },
+    {
+      "slug": "market-testing",
+      "sourceUrl": "https://www.zhz-tech.com/h-col-185.html",
+      "sourceFile": "src/data/products.json",
+      "rows": [
+        {
+          "label": "客户端",
+          "value": "管理后台、移动应用、商户终端和智能检测设备",
+          "englishLabel": "Clients",
+          "englishValue": "Management backend, mobile application, merchant terminals and intelligent testing devices",
+          "sourceField": "description",
+          "quote": "管理后台、移动应用、商户终端和智能检测设备"
+        },
+        {
+          "label": "核心功能",
+          "value": "商户档案管理、食品安全检测、数据统计分析",
+          "englishLabel": "Core functions",
+          "englishValue": "Merchant records, food safety testing and statistical analysis",
+          "sourceField": "description",
+          "quote": "商户档案管理、食品安全检测、数据统计分析"
+        },
+        {
+          "label": "权限配置",
+          "value": "按角色分配功能，支持菜单、检测参数等自定义配置",
+          "englishLabel": "Access configuration",
+          "englishValue": "Role-based functions with configurable menus and test parameters",
+          "sourceField": "sections[0].text",
+          "quote": "按角色分配功能，支持菜单、检测参数等自定义配置"
+        },
+        {
+          "label": "结果公示",
+          "value": "商户屏展示检测结果、资质信息",
+          "englishLabel": "Result display",
+          "englishValue": "Merchant screens display test results and qualification information",
+          "sourceField": "sections[0].text",
+          "quote": "商户屏展示检测结果、资质信息"
+        }
+      ]
+    },
+    {
+      "slug": "shfri-mfd02f",
+      "sourceUrl": "https://www.zhz-tech.com/h-col-186.html",
+      "sourceFile": "src/data/products.json",
+      "rows": [
+        {
+          "label": "检测方法",
+          "value": "光谱检测、气体检测和放射性检测",
+          "englishLabel": "Detection method",
+          "englishValue": "Spectroscopic, gas and radiation detection",
+          "sourceField": "description",
+          "quote": "光谱检测、气体检测和放射性检测"
+        },
+        {
+          "label": "谱库范围",
+          "value": "海量易燃易爆物质、常见有机溶剂、危险化学品数据库",
+          "englishLabel": "Spectral library",
+          "englishValue": "Extensive database of flammable or explosive substances, organic solvents and hazardous chemicals",
+          "sourceField": "sections[1].text",
+          "quote": "海量易燃易爆物质、常见有机溶剂、危险化学品数据库"
+        },
+        {
+          "label": "安全信息",
+          "value": "提供详尽的MSDS信息，提供物性、防护、毒理及消防措施信息",
+          "englishLabel": "Safety information",
+          "englishValue": "MSDS information covering physical properties, protection, toxicology and firefighting measures",
+          "sourceField": "sections[1].text",
+          "quote": "提供详尽的MSDS信息，提供物性、防护、毒理及消防措施信息"
+        },
+        {
+          "label": "检测选配",
+          "value": "选配的痕量物质测试芯片",
+          "englishLabel": "Optional testing",
+          "englishValue": "Optional trace substance test chips",
+          "sourceField": "sections[1].text",
+          "quote": "选配的痕量物质测试芯片"
+        }
+      ]
+    },
+    {
+      "slug": "ptr-tof-ms-6500-vocs",
+      "sourceUrl": "https://www.zhz-tech.com/h-col-187.html",
+      "sourceFile": "src/data/products.json",
+      "rows": [
+        {
+          "label": "响应能力",
+          "value": "具备实时在线快速响应能力",
+          "englishLabel": "Response capability",
+          "englishValue": "Real-time rapid online response",
+          "sourceField": "description",
+          "quote": "具备实时在线快速响应能力"
+        },
+        {
+          "label": "样品处理",
+          "value": "无需样品预分离",
+          "englishLabel": "Sample preparation",
+          "englishValue": "No sample pre-separation required",
+          "sourceField": "sections[1].text",
+          "quote": "无需样品预分离"
+        },
+        {
+          "label": "机身形式",
+          "value": "采用全部集成化设计无需外置前级真空泵，便于车载运用",
+          "englishLabel": "Form factor",
+          "englishValue": "Fully integrated vehicle-ready design without an external backing pump",
+          "sourceField": "sections[1].text",
+          "quote": "采用全部集成化设计无需外置前级真空泵"
+        },
+        {
+          "label": "操作终端",
+          "value": "仪器内置触屏计算机",
+          "englishLabel": "Control terminal",
+          "englishValue": "Built-in touch-screen computer",
+          "sourceField": "sections[1].text",
+          "quote": "仪器内置触屏计算机"
+        }
+      ]
+    },
+    {
+      "slug": "uvp-tof-ms-2500-lite",
+      "sourceUrl": "https://www.zhz-tech.com/h-col-196.html",
+      "sourceFile": "src/data/products.json",
+      "rows": [
+        {
+          "label": "检测对象",
+          "value": "多种类挥发性有机化合物",
+          "englishLabel": "Test scope",
+          "englishValue": "Broad spectrum of volatile organic compounds",
+          "sourceField": "sections[1].text",
+          "quote": "多种类挥发性有机化合物"
+        },
+        {
+          "label": "样品处理",
+          "value": "无需样品预分离",
+          "englishLabel": "Sample preparation",
+          "englishValue": "No sample pre-separation required",
+          "sourceField": "description",
+          "quote": "无需样品预分离"
+        },
+        {
+          "label": "机身形式",
+          "value": "车载集成化设计",
+          "englishLabel": "Form factor",
+          "englishValue": "Integrated vehicle-mounted design",
+          "sourceField": "description",
+          "quote": "车载集成化设计"
+        },
+        {
+          "label": "操作终端",
+          "value": "仪器内置触屏计算机",
+          "englishLabel": "Control terminal",
+          "englishValue": "Built-in touch-screen computer",
+          "sourceField": "sections[1].text",
+          "quote": "仪器内置触屏计算机"
+        }
+      ]
+    },
+    {
+      "slug": "zhz-bd950",
+      "sourceUrl": "https://www.zhz-tech.com/h-col-209.html",
+      "sourceFile": "src/data/products.json",
+      "rows": [
+        {
+          "label": "测量模式",
+          "value": "动态等当点测量（DET）、等量等当点测量（MET）和终点设定测量（SET)",
+          "englishLabel": "Measurement modes",
+          "englishValue": "Dynamic equivalence-point (DET), monotonic equivalence-point (MET) and preset endpoint (SET) titration",
+          "sourceField": "description",
+          "quote": "动态等当点测量（DET）、等量等当点测量（MET）和终点设定测量（SET)"
+        },
+        {
+          "label": "滴定通道",
+          "value": "双通道平行滴定功能（Parallel Titration）",
+          "englishLabel": "Titration channels",
+          "englishValue": "Dual-channel parallel titration",
+          "sourceField": "description",
+          "quote": "双通道平行滴定功能（Parallel Titration）"
+        },
+        {
+          "label": "自动化能力",
+          "value": "支持自动化批量样品序列分析，预留多路外设扩展串行接口",
+          "englishLabel": "Automation",
+          "englishValue": "Automated batch sample sequence analysis with multi-port peripheral expansion",
+          "sourceField": "sections[1].text",
+          "quote": "支持自动化批量样品序列分析"
+        },
+        {
+          "label": "数据存储",
+          "value": "网络或LIMS系统中直接存储数据和结果",
+          "englishLabel": "Data storage",
+          "englishValue": "Stores data and results directly on a network or in a LIMS",
+          "sourceField": "sections[1].text",
+          "quote": "网络或LIMS系统中直接存储数据和结果"
+        }
+      ]
+    },
+    {
+      "slug": "zhz-bd980",
+      "sourceUrl": "https://www.zhz-tech.com/h-col-210.html",
+      "sourceFile": "src/data/products.json",
+      "rows": [
+        {
+          "label": "滴定通道",
+          "value": "在两个不同滴定杯中进行相同或者不同的滴定反应进行顺序测定",
+          "englishLabel": "Titration channels",
+          "englishValue": "Sequential measurement of the same or different titration reactions in two vessels",
+          "sourceField": "sections[1].text",
+          "quote": "在两个不同滴定杯中进行相同或者不同的滴定反应进行顺序测定"
+        },
+        {
+          "label": "操作终端",
+          "value": "全彩触摸屏面板",
+          "englishLabel": "Control terminal",
+          "englishValue": "Full-colour touch-screen panel",
+          "sourceField": "description",
+          "quote": "全彩触摸屏面板"
+        },
+        {
+          "label": "自动化能力",
+          "value": "支持自动化批量样品序列分析，预留多路外设扩展串行接口",
+          "englishLabel": "Automation",
+          "englishValue": "Automated batch sample sequence analysis with multi-port peripheral expansion",
+          "sourceField": "sections[1].text",
+          "quote": "支持自动化批量样品序列分析"
+        },
+        {
+          "label": "数据存储",
+          "value": "网络或LIMS系统中直接存储数据和结果",
+          "englishLabel": "Data storage",
+          "englishValue": "Stores data and results directly on a network or in a LIMS",
+          "sourceField": "sections[1].text",
+          "quote": "网络或LIMS系统中直接存储数据和结果"
+        }
+      ]
+    },
+    {
+      "slug": "zhz-bd855",
+      "sourceUrl": "https://www.zhz-tech.com/h-col-211.html",
+      "sourceFile": "src/data/products.json",
+      "rows": [
+        {
+          "label": "机身形式",
+          "value": "将自动样品处理器和滴定分析完全有机的融为一体",
+          "englishLabel": "Form factor",
+          "englishValue": "Integrated automatic sample processor and titration analyser",
+          "sourceField": "sections[1].text",
+          "quote": "将自动样品处理器和滴定分析完全有机的融为一体"
+        },
+        {
+          "label": "测量模式",
+          "value": "动态等当点测量（DET）、等量等当点测量（MET）、终点设定测量（SET)和恒PH滴定测量（STAT）",
+          "englishLabel": "Measurement modes",
+          "englishValue": "Dynamic equivalence-point (DET), monotonic equivalence-point (MET), preset endpoint (SET) and constant-pH (STAT) titration",
+          "sourceField": "description",
+          "quote": "动态等当点测量（DET）、等量等当点测量（MET）、终点设定测量（SET)和恒PH滴定测量（STAT）"
+        },
+        {
+          "label": "自动化能力",
+          "value": "支持自动化批量样品序列分析，全流程自动样品处理、进样、滴定",
+          "englishLabel": "Automation",
+          "englishValue": "Automated batch sequence analysis with end-to-end sample handling and dosing",
+          "sourceField": "sections[1].text",
+          "quote": "支持自动化批量样品序列分析"
+        },
+        {
+          "label": "数据存储",
+          "value": "网络或LIMS系统中直接存储数据和结果",
+          "englishLabel": "Data storage",
+          "englishValue": "Stores data and results directly on a network or in a LIMS",
+          "sourceField": "sections[1].text",
+          "quote": "网络或LIMS系统中直接存储数据和结果"
+        }
+      ]
+    },
+    {
+      "slug": "zhz-fd917",
+      "sourceUrl": "https://www.zhz-tech.com/h-col-212.html",
+      "sourceFile": "src/data/products.json",
+      "rows": [
+        {
+          "label": "分析对象",
+          "value": "微量水含量分析",
+          "englishLabel": "Test scope",
+          "englishValue": "Trace water content analysis",
+          "sourceField": "description",
+          "quote": "微量水含量分析"
+        },
+        {
+          "label": "测量模式",
+          "value": "极化电流和极化电压两个模式",
+          "englishLabel": "Measurement modes",
+          "englishValue": "Polarisation current and polarisation voltage",
+          "sourceField": "description",
+          "quote": "极化电流和极化电压两个模式"
+        },
+        {
+          "label": "自动化选配",
+          "value": "可连接全自动多工位卡式加热炉，实现序列批量样品分析",
+          "englishLabel": "Optional automation",
+          "englishValue": "Supports an automatic multi-position Karl Fischer oven for batch sequence analysis",
+          "sourceField": "sections[1].text",
+          "quote": "可连接全自动多工位卡式加热炉"
+        },
+        {
+          "label": "数据存储",
+          "value": "网络或LIMS系统中直接存储数据和结果",
+          "englishLabel": "Data storage",
+          "englishValue": "Stores data and results directly on a network or in a LIMS",
+          "sourceField": "sections[1].text",
+          "quote": "网络或LIMS系统中直接存储数据和结果"
+        }
+      ]
+    },
+    {
+      "slug": "zhz-fd915",
+      "sourceUrl": "https://www.zhz-tech.com/h-col-221.html",
+      "sourceFile": "src/data/products.json",
+      "rows": [
+        {
+          "label": "分析对象",
+          "value": "常量水含量分析",
+          "englishLabel": "Test scope",
+          "englishValue": "Routine macro water content analysis",
+          "sourceField": "description",
+          "quote": "常量水含量分析"
+        },
+        {
+          "label": "测量模式",
+          "value": "极化电流和极化电压两个模式",
+          "englishLabel": "Measurement modes",
+          "englishValue": "Polarisation current and polarisation voltage",
+          "sourceField": "description",
+          "quote": "极化电流和极化电压两个模式"
+        },
+        {
+          "label": "自动化选配",
+          "value": "可连接全自动多工位卡式加热炉，实现序列批量样品分析",
+          "englishLabel": "Optional automation",
+          "englishValue": "Supports an automatic multi-position Karl Fischer oven for batch sequence analysis",
+          "sourceField": "sections[1].text",
+          "quote": "可连接全自动多工位卡式加热炉"
+        },
+        {
+          "label": "数据存储",
+          "value": "网络或LIMS系统中直接存储数据和结果",
+          "englishLabel": "Data storage",
+          "englishValue": "Stores data and results directly on a network or in a LIMS",
+          "sourceField": "sections[1].text",
+          "quote": "网络或LIMS系统中直接存储数据和结果"
+        }
+      ]
+    },
+    {
+      "slug": "zhz-fd882",
+      "sourceUrl": "https://www.zhz-tech.com/h-col-222.html",
+      "sourceFile": "src/data/products.json",
+      "rows": [
+        {
+          "label": "测量方法",
+          "value": "库仑法/容量法两种卡氏水分滴定方法",
+          "englishLabel": "Measurement methods",
+          "englishValue": "Coulometric and volumetric Karl Fischer titration",
+          "sourceField": "description",
+          "quote": "库仑法/容量法两种卡氏水分滴定方法"
+        },
+        {
+          "label": "操作终端",
+          "value": "软件或触摸屏控制",
+          "englishLabel": "Control terminal",
+          "englishValue": "Software or touch-screen control",
+          "sourceField": "description",
+          "quote": "软件或触摸屏控制"
+        },
+        {
+          "label": "自动化选配",
+          "value": "可连接全自动多工位卡式加热炉，兼容常规样品和醛酮样品",
+          "englishLabel": "Optional automation",
+          "englishValue": "Supports an automatic multi-position Karl Fischer oven; compatible with aldehyde and ketone samples",
+          "sourceField": "sections[1].text",
+          "quote": "可连接全自动多工位卡式加热炉"
+        },
+        {
+          "label": "数据存储",
+          "value": "网络或LIMS系统中直接存储数据和结果",
+          "englishLabel": "Data storage",
+          "englishValue": "Stores data and results directly on a network or in a LIMS",
+          "sourceField": "sections[1].text",
+          "quote": "网络或LIMS系统中直接存储数据和结果"
+        }
+      ]
+    },
+    {
+      "slug": "fe-f1120",
+      "sourceUrl": "https://www.zhz-tech.com/h-col-104.html",
+      "sourceFile": "src/data/products.json",
+      "rows": [
+        {
+          "label": "检测方法",
+          "value": "分光光度检测技术，多通道独立控温控光同步检测",
+          "englishLabel": "Detection method",
+          "englishValue": "Spectrophotometry with independent temperature and light control across parallel channels",
+          "sourceField": "description",
+          "quote": "分光光度检测技术"
+        },
+        {
+          "label": "产品形态",
+          "value": "防水、抗压、防撞击、防腐蚀箱体设计，开箱即检",
+          "englishLabel": "Form factor",
+          "englishValue": "Three-proof portable integrated case ready for immediate field testing",
+          "sourceField": "sections[2].text",
+          "quote": "防水、抗压、防撞击、防腐蚀箱体设计"
+        },
+        {
+          "label": "定位通讯",
+          "value": "内置 GPS / 北斗双模定位，支持多制式无线通讯实时上传",
+          "englishLabel": "Positioning & upload",
+          "englishValue": "Built-in GPS/BeiDou positioning with multi-mode wireless real-time upload",
+          "sourceField": "sections[4].text",
+          "quote": "内置 GPS / 北斗双模定位"
+        },
+        {
+          "label": "打印输出",
+          "value": "内置微型热敏打印机，支持不干胶标签即时打印与外接报告输出",
+          "englishLabel": "Print output",
+          "englishValue": "Built-in miniature thermal printer for instant labels and external report printing",
+          "sourceField": "sections[5].text",
+          "quote": "内置微型热敏打印机"
+        }
+      ]
+    }
+  ]
+}

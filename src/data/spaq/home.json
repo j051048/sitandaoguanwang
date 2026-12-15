@@ -1,0 +1,34 @@
+{
+ "banners": [
+  {
+   "desktop": "/spaq/media/209cdda27fa299.webp",
+   "mobile": "/spaq/media/2e25684b0e0875.webp",
+   "href": "/products/422",
+   "alt": "iSEA 走航式（实验室）海水营养盐自动分析仪"
+  },
+  {
+   "desktop": "/spaq/media/bf2632526390bd.webp",
+   "mobile": "/spaq/media/5e5146942570b6.webp",
+   "href": "/products/category/in-situ",
+   "alt": "海水原位监测装备"
+  },
+  {
+   "desktop": "/spaq/media/48ac55115d8891.webp",
+   "mobile": "/spaq/media/afdffdd48cc6e3.webp",
+   "href": "/products/category/in-situ",
+   "alt": "海洋生态监测装备"
+  },
+  {
+   "desktop": "/spaq/media/a1ad2d947cd418.webp",
+   "mobile": "/spaq/media/5bbe3d36278193.webp",
+   "href": "/products/category/in-situ",
+   "alt": "海洋监测系统"
+  },
+  {
+   "desktop": "/spaq/media/5c8352a94d3f13.webp",
+   "mobile": "/spaq/media/557aadf9306673.webp",
+   "href": "/products/431",
+   "alt": "水库（饮用水源）垂直剖面小浮标"
+  }
+ ]
+}

@@ -1,0 +1,153 @@
+{
+ "documents": [
+  {
+   "slug": "food-safety-instruments",
+   "title": "“斯坦道”食品安全仪器产品介绍",
+   "description": "涵盖 STD-7300、STD-7100、HSTD-9300、STD-8300、STD-7000、CSIC-SO201、STD-9000、STD-8100、TSTD-7100 等食品安全检测仪器，以及餐饮单位与学校食品安全智慧管理平台介绍。",
+   "file": "/spaq/materials/standards-food-safety-instruments.docx",
+   "fileLabel": "DOCX 文档",
+   "size": "27.5 MB",
+   "images": [
+    {
+     "src": "/spaq/materials/food-01.webp",
+     "thumb": "/spaq/materials/food-01-sm.webp",
+     "label": "STD-7300"
+    },
+    {
+     "src": "/spaq/materials/food-02.webp",
+     "thumb": "/spaq/materials/food-02-sm.webp",
+     "label": "STD-7100"
+    },
+    {
+     "src": "/spaq/materials/food-03.webp",
+     "thumb": "/spaq/materials/food-03-sm.webp",
+     "label": "HSTD-9300"
+    },
+    {
+     "src": "/spaq/materials/food-04.webp",
+     "thumb": "/spaq/materials/food-04-sm.webp",
+     "label": "HSTD-9300"
+    },
+    {
+     "src": "/spaq/materials/food-05.webp",
+     "thumb": "/spaq/materials/food-05-sm.webp",
+     "label": "STD-8300"
+    },
+    {
+     "src": "/spaq/materials/food-06.webp",
+     "thumb": "/spaq/materials/food-06-sm.webp",
+     "label": "STD-7000"
+    },
+    {
+     "src": "/spaq/materials/food-07.webp",
+     "thumb": "/spaq/materials/food-07-sm.webp",
+     "label": "CSIC-SO201"
+    },
+    {
+     "src": "/spaq/materials/food-08.webp",
+     "thumb": "/spaq/materials/food-08-sm.webp",
+     "label": "食品安全智慧管理平台"
+    },
+    {
+     "src": "/spaq/materials/food-09.webp",
+     "thumb": "/spaq/materials/food-09-sm.webp",
+     "label": "食品安全智慧管理平台"
+    },
+    {
+     "src": "/spaq/materials/food-10.webp",
+     "thumb": "/spaq/materials/food-10-sm.webp",
+     "label": "食品安全智慧管理平台"
+    },
+    {
+     "src": "/spaq/materials/food-11.webp",
+     "thumb": "/spaq/materials/food-11-sm.webp",
+     "label": "食品安全智慧管理平台"
+    },
+    {
+     "src": "/spaq/materials/food-12.webp",
+     "thumb": "/spaq/materials/food-12-sm.webp",
+     "label": "STD-8100"
+    },
+    {
+     "src": "/spaq/materials/food-13.webp",
+     "thumb": "/spaq/materials/food-13-sm.webp",
+     "label": "食品安全智慧管理平台"
+    }
+   ]
+  },
+  {
+   "slug": "oil-quality-instruments",
+   "title": "8100、劣质油等产品介绍",
+   "description": "包含 STD-8100 手持式食品安全检测仪、STD-6000 劣质油检测仪、HSTD-XG 重金属检测仪及 STD-8300 等产品介绍。",
+   "file": "/spaq/materials/standards-oil-quality-instruments.docx",
+   "fileLabel": "DOCX 文档",
+   "size": "7.7 MB",
+   "images": [
+    {
+     "src": "/spaq/materials/oil-01.webp",
+     "thumb": "/spaq/materials/oil-01-sm.webp",
+     "label": "STD-8300"
+    },
+    {
+     "src": "/spaq/materials/oil-02.webp",
+     "thumb": "/spaq/materials/oil-02-sm.webp",
+     "label": "STD-8300"
+    },
+    {
+     "src": "/spaq/materials/oil-03.webp",
+     "thumb": "/spaq/materials/oil-03-sm.webp",
+     "label": "STD-8100"
+    },
+    {
+     "src": "/spaq/materials/oil-04.webp",
+     "thumb": "/spaq/materials/oil-04-sm.webp",
+     "label": "STD-6000 劣质油检测仪"
+    },
+    {
+     "src": "/spaq/materials/oil-05.webp",
+     "thumb": "/spaq/materials/oil-05-sm.webp",
+     "label": "STD-6000 劣质油检测仪"
+    },
+    {
+     "src": "/spaq/materials/oil-06.webp",
+     "thumb": "/spaq/materials/oil-06-sm.webp",
+     "label": "HSTD-XG 重金属检测仪"
+    },
+    {
+     "src": "/spaq/materials/oil-07.webp",
+     "thumb": "/spaq/materials/oil-07-sm.webp",
+     "label": "HSTD-XG 重金属检测仪"
+    },
+    {
+     "src": "/spaq/materials/oil-08.webp",
+     "thumb": "/spaq/materials/oil-08-sm.webp",
+     "label": "HSTD-XG 重金属检测仪"
+    },
+    {
+     "src": "/spaq/materials/oil-09.webp",
+     "thumb": "/spaq/materials/oil-09-sm.webp",
+     "label": "HSTD-XG 重金属检测仪"
+    },
+    {
+     "src": "/spaq/materials/oil-10.webp",
+     "thumb": "/spaq/materials/oil-10-sm.webp",
+     "label": "STD-7100"
+    },
+    {
+     "src": "/spaq/materials/oil-11.webp",
+     "thumb": "/spaq/materials/oil-11-sm.webp",
+     "label": "STD-9000"
+    }
+   ]
+  },
+  {
+   "slug": "isea-nutrient-analyzer",
+   "title": "iSEA-斯坦道海水营养盐自动分析仪",
+   "description": "STD 900 走航式海水营养盐自动分析仪完整产品资料：5 项营养盐参数、船载通用参数、检测原理、应用场景、核心特点、适配标准与常见问题。",
+   "file": "/spaq/materials/isea-nutrient-analyzer.docx",
+   "fileLabel": "DOCX 文档",
+   "size": "6.4 MB",
+   "images": []
+  }
+ ]
+}

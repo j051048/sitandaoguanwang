@@ -1,0 +1,10 @@
+.service-status { padding: 14px 24px; background: #fff6dc; color: #65470d; text-align: center; }
+.header-placeholder { min-height: 90px; }
+#inquiry-form { scroll-margin-top: 110px; }
+.inquiry-context { padding: 12px 16px; margin: 0 0 20px; background: var(--pale, #f0f6f7); border-left: 3px solid var(--blue); overflow-wrap: anywhere; }
+.inquiry-unavailable { padding: 24px; background: #f4f8f9; border: 1px solid var(--line); }
+.inquiry-unavailable a { display: inline-block; margin: 16px 18px 0 0; }
+@media (max-width: 700px) {
+  .header-placeholder { min-height: 70px; }
+  #inquiry-form { scroll-margin-top: 86px; }
+}

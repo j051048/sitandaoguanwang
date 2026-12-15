@@ -1,0 +1,835 @@
+[
+ {
+  "id": "422",
+  "title": "走航式（实验室）海水营养盐自动分析仪",
+  "category": "walk",
+  "categoryLabel": "走航海洋生态监测仪",
+  "subcategory": null,
+  "summary": "iSEA-斯坦道 STD 900 走航式（实验室）海水营养盐自动分析仪，5 参数同步检测，适用于科考船、近海与河口走航监测及实验室分析。",
+  "cover": "/spaq/media/859ab7684cc205.webp",
+  "coverThumb": "/spaq/media/859ab7684cc205-sm.webp",
+  "introHtml": "<h3>产品简介：</h3>\n<p>iSEA系列走航式（实验室）海水营养盐自动分析仪系厦门斯坦道科学仪器与厦门大学产学研成果转化，可实现海水中痕量-常量营养盐参数的实验室或船载监测分析。iSEA基于经典分光光度法和流动序批式技术（FBA），结合高精度注射泵实现纳摩尔级别浓度准确测量，是模块化和集成一体式的全自动化学分析仪器。已在国内外多个航次的走航监测及水质监测站连续监测应用。</p>",
+  "contentHtml": "<p>\n<img alt=\"\" class=\"spaq-richtext-img\" decoding=\"async\" loading=\"lazy\" src=\"/spaq/media/ce648ede9ede58.webp\"/>\n</p>\n<p>\n<img alt=\"\" class=\"spaq-richtext-img\" decoding=\"async\" loading=\"lazy\" src=\"/spaq/media/8d028eb64f42b1.webp\"/>\n</p>\n<section class=\"spaq-doc\">\n  <p class=\"spaq-doc-kicker\">iSEA · STD 900</p>\n  <h2>海水营养盐自动分析仪</h2>\n  <p class=\"spaq-doc-lead\">iSEA-斯坦道走航式海水营养盐自动分析仪是厦门斯坦道科学仪器股份有限公司转化厦门大学环境与生态学院科研成果，在流动注射分析法基础上升级开发的新一代走航式流动分析仪。仪器采用三套并行的湿化学流路模块，结合高效注射泵与在线过滤，可对流动样品中的多个营养盐参数进行同步、稳定检测，并内置曲线中间点、空白样和质控样等质控模式。</p>\n  <dl class=\"spaq-spec-grid\">\n    <div><dt>仪器名称</dt><dd>海水营养盐自动分析仪</dd></div>\n    <div><dt>品牌</dt><dd>iSEA-斯坦道</dd></div>\n    <div><dt>型号</dt><dd>STD 900</dd></div>\n    <div><dt>规格</dt><dd>5 参数</dd></div>\n    <div><dt>研制单位</dt><dd>厦门大学</dd></div>\n    <div><dt>生产单位</dt><dd>厦门斯坦道科学仪器股份有限公司</dd></div>\n  </dl>\n  <h3>产品概述</h3>\n  <p>iSEA-斯坦道走航式海水营养盐自动分析仪是厦门斯坦道科学仪器股份有限公司转化厦门大学环境与生态学院成熟科研成果，在流动注射分析法的基础上升级开发的新一代走航式流动分析仪。仪器采用经典分析方法，三套并行的湿化学流路模块，结合高效注射泵，注入经在线过滤后的海水样品，并与标准化试剂在线混合，经受控的反应显色、高灵敏度的瞬态检测，实现流动样品多个营养盐参数的同步稳定检测。仪器内置多种质控模式，包括曲线中间点、空白样和质控样测试等，保证走航全过程数据质量。</p>\n  <p>STD 900 仪器广泛应用于大洋、近海、河口的营养盐走航在线连续检测，是海洋科考和海洋化学调查的重要设备。结合自动进样器，也适用于实验室样品检测和教学科研。仪器具有良好的检出限、RSD、加标回收性能，在实现超痕量营养盐高通量精准测定的同时，兼具自动化和智能化。</p>\n  <h3>检测指标与性能参数</h3>\n  <div class=\"spaq-table-wrap\"><table>\n    <thead><tr><th>检测项目</th><th>量程范围（mg/L）</th><th>检出限（μg/L）</th><th>重复性</th></tr></thead>\n    <tbody>\n      <tr><td>硝酸盐氮 NO₃⁻-N</td><td>0～5.0</td><td>1.5</td><td>≤3%</td></tr>\n      <tr><td>亚硝酸盐氮 NO₂⁻-N</td><td>0～1.0</td><td>1.0</td><td>≤3%</td></tr>\n      <tr><td>铵盐氮 NH₄⁺-N</td><td>0～3.0</td><td>1.8</td><td>≤3%</td></tr>\n      <tr><td>活性磷酸盐 PO₄³⁻-P</td><td>0～1.0</td><td>1.0</td><td>≤3%</td></tr>\n      <tr><td>活性硅酸盐 SiO₃²⁻-Si</td><td>0～12.0</td><td>2.0</td><td>≤3%</td></tr>\n    </tbody>\n  </table></div>\n  <h3>船载通用参数</h3>\n  <div class=\"spaq-table-wrap\"><table>\n    <thead><tr><th>项目</th><th>参数</th><th>备注</th></tr></thead>\n    <tbody>\n      <tr><td rowspan=\"2\">船舶类型</td><td>专业科考船</td><td>可根据需要选配自动采水装置</td></tr>\n      <tr><td>普通商业船舶</td><td>须增配室外专用机柜</td></tr>\n      <tr><td rowspan=\"2\">安装方式</td><td>专业科考船</td><td>室内实验台面固定</td></tr>\n      <tr><td>普通商业船舶</td><td>结合机柜，安放在室外甲板，并固定</td></tr>\n      <tr><td rowspan=\"2\">供电</td><td>24V 直流电</td><td>船载电源或蓄电池</td></tr>\n      <tr><td>220V 交流电</td><td>实验室正常市电</td></tr>\n      <tr><td>通讯</td><td colspan=\"2\">4G、5G 或北斗</td></tr>\n      <tr><td>定位</td><td colspan=\"2\">可选配北斗或 GPS 定位系统；可预先设定采水点位，仪器根据经纬度自动进行定点采水</td></tr>\n      <tr><td>采水</td><td>水下 1.1 米左右</td><td>科考船统一采水或根据需要选配自动采水装置</td></tr>\n      <tr><td>过滤</td><td>可选配 2 或 3 级过滤系统</td><td>过滤系统涵盖 5.0 和 0.45μm 过滤</td></tr>\n      <tr><td>自动化</td><td>7～15 天基本无人值守</td><td>走航前完成标曲制作、试剂标样管路和水样连接等基础配置工作即可；第 7～8 天须进行一次更换试剂维护</td></tr>\n    </tbody>\n  </table></div>\n  <h3>检测原理</h3>\n  <p>iSEA-斯坦道走航式海水营养盐自动分析仪采用升级版的流动注射分析方法，三套并行的湿化学流路模块，结合高效注射泵，连续注入经在线过滤后的海水样品，并与标准化试剂在线混合，经受控的反应显色和高灵敏度瞬态检测，实现流动样品 5 个营养盐参数的连续稳定检测。</p>\n  <h3>应用场景</h3>\n  <ul>\n    <li>科考船和海洋调查船走航连续检测</li>\n    <li>实验室检测、海洋监测站人工采样（须手动过滤）</li>\n    <li>普通商业船舶对近海、海湾、河口、养殖区生态进行连续监测</li>\n    <li>对河口、海洋生态修复效果进行连续监测</li>\n  </ul>\n  <h3>核心特点</h3>\n  <ul>\n    <li><strong>走航式：</strong>针对国内大部分监测船，集成设计水样采集和预处理单元、分析单元、控制单元、数据采集与传输单元，可实现各种海洋监测船舶的走航式连续流动检测。</li>\n    <li><strong>在线过滤：</strong>在线对采水单元的水样进行 5.0 和 0.45μm 自动过滤，去除浮游动植物、颗粒物，消除浊度影响。</li>\n    <li><strong>质量控制：</strong>内置曲线中间点、空白样和质控标液核查等多种质控模式，确保全过程数据质量；走航时仪器可定时或在夜间待机状态时自动进行空白和标液核查等质控。</li>\n    <li><strong>盐度补偿：</strong>仪器自带盐度传感器，可以实现硝氮、磷酸盐等的盐度实时补偿，支持海水高盐基体，自动补偿盐度干扰。</li>\n    <li><strong>智能化：</strong>仪器具对标样核查、检测异常、试剂余量、纯水余量、接近 GPS 点位等进行感知、智能分析和指向具体行动。</li>\n    <li><strong>自动化：</strong>完成仪器配置和标准曲线后，可以实现 7～15 天基本无人值守的走航监测，智能适应走航过程的异常状况。</li>\n  </ul>\n  <h3>适配标准</h3>\n  <p>HY/T 147.0-2013 海洋监测技术规程 第 1 部分：海水</p>\n  <h3>常见问题</h3>\n  <div class=\"spaq-faq\">\n    <div><h4>可以检测哪几个指标？</h4><p>硝酸盐、亚硝酸盐、氨氮、活性磷酸盐和硅酸盐等 5 个参数，可串联扩展检测水温、盐度、pH、溶解氧、浊度和叶绿素 a。</p></div>\n    <div><h4>检出限能满足一类海水限值标准的检测要求吗？</h4><p>能满足。长光程的磷酸盐检测模块，检出限低于 1μg/L，满足大洋寡营养盐海域的水样检测。</p></div>\n    <div><h4>能不能上船走航？</h4><p>STD 900 仪器主要针对船载走航连续自动监测设计开发，装置充分考虑走航时实验人员操作的不便和困难，集成设计水样采集与预处理单元、分析单元、控制单元、数据采集与传输单元，以实现基本的无人值守走航监测，适应科考调查船和普通小型商用船舶。仪器也兼容船载走航和实验室检测 2 种场景。</p></div>\n    <div><h4>对海水盐度有没有要求？</h4><p>没有。仪器自带盐度传感器，可实现盐度实时自动补偿，适用于不同盐度海水样品。</p></div>\n    <div><h4>多久更换一次试剂？</h4><p>一般连续 500 个样品或连续走航检测 7 天须更换试剂。</p></div>\n    <div><h4>需要对样品进行预处理过滤吗？</h4><p>走航版可自动过滤，实验室版样品须先经人工 0.45μm 过滤。</p></div>\n    <div><h4>仪器数据可以接入海洋环境监测平台吗？</h4><p>原始数据可由自动监测系统直接导出。走航测试的所有数据可实时传输，数据格式符合海洋中心对接传输协议，可将系统控制软件接入海洋中心指定系统，确保船载走航自动监测系统工作视频、监测数据等实时传输到监测平台。</p></div>\n  </div>\n  <p class=\"spaq-doc-download\"><a href=\"/spaq/materials/isea-nutrient-analyzer.docx\" download>下载 iSEA 产品资料（DOCX）</a></p>\n</section>\n",
+  "gallery": [
+   {
+    "src": "/spaq/media/859ab7684cc205.webp",
+    "thumb": "/spaq/media/859ab7684cc205-sm.webp"
+   }
+  ],
+  "sourceUrl": "https://www.spaq.com.cn/Water/info.aspx?itemid=422"
+ },
+ {
+  "id": "42",
+  "title": "海水原位多参数分析仪",
+  "category": "in-situ",
+  "categoryLabel": "原位海洋监测装备",
+  "subcategory": null,
+  "summary": "海水原位多参数分析仪，系2012年斯坦道科学仪器转化厦门大学863项目基础上，在厦门海洋局支持下，自主研发的产品。产品经过多次升级迭代，产品稳定可靠，已在国内多个海域广泛应用。产品基于光学、电化学、纳米材料学等原理，适...",
+  "cover": "/spaq/media/c982693dbfabd1.webp",
+  "coverThumb": "/spaq/media/c982693dbfabd1-sm.webp",
+  "introHtml": "<h3>产品简介：</h3>\n<p>海水原位多参数分析仪，系2012年斯坦道科学仪器转化厦门大学863项目基础上，在厦门海洋局支持下，自主研发的产品。产品经过多次升级迭代，产品稳定可靠，已在国内多个海域广泛应用。产品基于光学、电化学、纳米材料学等原理，适用于海洋生态环境的长期原位稳定监测，可监测溶解氧、温度、pH、盐度、浊度、叶绿素a、蓝绿藻等多个参数。</p>",
+  "contentHtml": "<div>\n<img alt=\"\" class=\"spaq-richtext-img\" decoding=\"async\" loading=\"lazy\" src=\"/spaq/media/923b843370a730.webp\"/><br/>\n</div>",
+  "gallery": [
+   {
+    "src": "/spaq/media/f5f08f95a4e81f.webp",
+    "thumb": "/spaq/media/f5f08f95a4e81f-sm.webp"
+   },
+   {
+    "src": "/spaq/media/caf6692056f87f.webp",
+    "thumb": "/spaq/media/caf6692056f87f-sm.webp"
+   }
+  ],
+  "sourceUrl": "https://www.spaq.com.cn/sea1/info.aspx?itemid=42"
+ },
+ {
+  "id": "45",
+  "title": "海水原位营养盐分析仪",
+  "category": "in-situ",
+  "categoryLabel": "原位海洋监测装备",
+  "subcategory": null,
+  "summary": "海水原位营养盐分析仪是一款用于监测近海、入海口、海水养殖等水体中的水质营养盐浓度的在线监测设备，可用于船载走航式监测，亦可集成于浮标、渔排基等系统，进行无人值守的原位在线监测，为客户实现水体富营养化研究及赤潮...",
+  "cover": "/spaq/media/0b59d2ac227651.webp",
+  "coverThumb": "/spaq/media/0b59d2ac227651-sm.webp",
+  "introHtml": "<h3>产品简介：</h3>\n<p>海水原位营养盐分析仪是一款用于监测近海、入海口、海水养殖等水体中的水质营养盐浓度的在线监测设备，可用于船载走航式监测，亦可集成于浮标、渔排基等系统，进行无人值守的原位在线监测，为客户实现水体富营养化研究及赤潮预警、养殖水体预警监测和环境变化监测等。</p>",
+  "contentHtml": "<div>\n<img alt=\"\" class=\"spaq-richtext-img\" decoding=\"async\" loading=\"lazy\" src=\"/spaq/media/d44b9e5a899714.webp\"/><br/>\n</div>",
+  "gallery": [
+   {
+    "src": "/spaq/media/ecb676d9864f4d.webp",
+    "thumb": "/spaq/media/ecb676d9864f4d-sm.webp"
+   },
+   {
+    "src": "/spaq/media/dc9cac45b1867d.webp",
+    "thumb": "/spaq/media/dc9cac45b1867d-sm.webp"
+   }
+  ],
+  "sourceUrl": "https://www.spaq.com.cn/sea1/info.aspx?itemid=45"
+ },
+ {
+  "id": "304",
+  "title": "浮标监测系统",
+  "category": "in-situ",
+  "categoryLabel": "原位海洋监测装备",
+  "subcategory": null,
+  "summary": "浮标监测系统采用实时、原位在线自动监测技术及多参数集成技术，以浮标为载体，搭载多种传感器与仪器设备，实现水质、水文、气象一体化实时在线监测。",
+  "cover": "/spaq/media/666a98168668a4.webp",
+  "coverThumb": "/spaq/media/666a98168668a4-sm.webp",
+  "introHtml": "<h3>产品简介：</h3>\n<p>浮标监测系统采用实时、原位在线自动监测技术及多参数集成技术，以浮标为载体，搭载多种传感器与仪器设备，实现水质、水文、气象一体化实时在线监测。</p>",
+  "contentHtml": "<p>\n<span><strong>系统概述&gt;&gt;</strong></span><span></span>\n</p>\n<blockquote>\n<span>浮标监测系统采用实时、原位在线自动监测技术及多参数集成技术，以浮标为载体，搭载多种传感器与仪器设备，实现水质、水文、气象一体化实时</span><span>在线监测，</span>\n</blockquote>\n<blockquote>\n<span><span></span><span>数据通过无线网络（</span></span><span>GPRS/CDMA/</span><span>北斗</span><span>/3G/4G</span><span>）传输至接收终端，实现对海洋、湖泊、水库等水体的长期监测与综合评价，系统能</span><span>在恶劣的</span><span>环境</span><span>下进行长期、连</span>\n</blockquote>\n<blockquote>\n<span>续、全天候工作，并可根据需要进行回收和改造。</span>\n</blockquote>\n\n<blockquote>\n\n<blockquote>\n<p>\n<img alt=\"\" class=\"spaq-richtext-img\" decoding=\"async\" loading=\"lazy\" src=\"/spaq/media/766e7297b6f7e2.webp\"/>\n</p>\n</blockquote>\n\n</blockquote>\n<blockquote>\n<p>\n<span><strong><span>系统优势&gt;&gt;</span></strong></span>\n</p>\n</blockquote>\n<blockquote>\n<p>\n<b><span>（</span><span>1</span></b><b><span>）原位监测，数据更具代表性</span></b>\n</p>\n<p>\n<span><span>Ø 原位监测，水质监测数据代表性更强；</span></span>\n</p>\n<p>\n<span>Ø 浸没式安装，充分利用水体的比热容，对仪器进行保温。</span>\n</p>\n<p>\n<b><span>（</span><span>2</span></b><b><span>）产品全，功耗低，供电能力强</span></b>\n</p>\n<p>\n<span><span>Ø 我司具备</span></span><span>0.85~3m</span><span>浮标的建设能力，可根据项目情况提供定制化服务；</span>\n</p>\n<p>\n<span>Ø 搭载的仪器设备体积小，系统功耗低，可快速更换备用机；</span>\n</p>\n<p>\n<span>Ø 供电单元能力强，保证</span><span>30</span><span>天阴雨天</span><span>/</span><span>太阳能板损坏情况下系统连续稳定运行。</span>\n</p>\n<p>\n<b><span>（</span><span>3</span></b><b><span>）耐腐蚀、耐碰撞、防玷污</span></b>\n</p>\n<p>\n<span><span>Ø 采用高强度的聚脲材质浮体，耐腐蚀，耐碰撞；</span></span>\n</p>\n<p>\n<span>Ø 安装特殊材质仪器管、喷涂防玷污涂料，有效防止水生物附着，保证监测数据的准确性。</span>\n</p>\n<p>\n<b><span>（</span><span>4</span></b><b><span>）兼容性强</span></b>\n</p>\n<p>\n<span><span>Ø </span><span>可兼容所有数据管理平台，实现数据无缝对接，同时预留仪器井，方便后期增加监测项目。</span></span>\n</p>\n\n</blockquote>\n<blockquote>\n<span></span><span><strong>监测参数&gt;&gt;</strong></span>\n</blockquote>\n\n\n<div class=\"spaq-table-wrap\"><table>\n<tbody>\n<tr>\n<td>\n<p>\n<span><span>类别</span><span></span> </span>\n</p>\n</td>\n<td colspan=\"2\">\n<p>\n<span><span>监测项目</span><span></span> </span>\n</p>\n</td>\n</tr>\n<tr>\n<td rowspan=\"3\">\n<p>\n<span><span>水质</span><span></span> </span>\n</p>\n</td>\n<td>\n<p>\n<span><span>海水常规项指标</span><span></span> </span>\n</p>\n</td>\n<td>\n<p>\n<span><span>水深、温度、</span><span>pH</span><span>、溶解氧、电导率、盐度、浊度、叶绿素、蓝绿藻</span><span></span> </span>\n</p>\n<p>\n<span><span>氨氮、硝酸盐氮、亚硝酸盐氮、磷酸盐</span><span></span> </span>\n</p>\n</td>\n</tr>\n<tr>\n<td>\n<p>\n<span><span>淡水常规指标</span><span></span> </span>\n</p>\n</td>\n<td>\n<p>\n<span><span>温度、</span><span>pH</span><span>、溶解氧、电导率、浊度、氨氮、高锰酸钾盐指数、总磷、总氮、化学需氧量、叶绿素、藻密度</span><span></span> </span>\n</p>\n</td>\n</tr>\n<tr>\n<td>\n<p>\n<span><span>选配指标</span><span></span> </span>\n</p>\n</td>\n<td>\n<p>\n<span><span>藻分类、硫化物、氟化物、</span><span>ORP</span><span>、重金属、挥发酚等</span><span></span> </span>\n</p>\n</td>\n</tr>\n<tr>\n<td>\n<p>\n<span><span>水文</span><span></span> </span>\n</p>\n</td>\n<td colspan=\"2\">\n<p>\n<span><span>流速、流向、流量、水位</span><span><span>......</span></span> </span>\n</p>\n</td>\n</tr>\n<tr>\n<td>\n<p>\n<span><span>气象</span><span></span> </span>\n</p>\n</td>\n<td colspan=\"2\">\n<p>\n<span><span>风速、风向、空气温度、相对湿度、大气压力、降雨量</span><span><span>......</span></span> </span>\n</p>\n</td>\n</tr>\n<tr>\n<td>\n<p>\n<span><span>其他</span><span></span> </span>\n</p>\n</td>\n<td colspan=\"2\">\n<p>\n<span><span>溢油、核辐射</span><span><span>......</span></span> </span>\n</p>\n</td>\n</tr>\n</tbody>\n</table></div>\n\n<blockquote>\n<p>\n<b><span><span>适用范围&gt;&gt;</span></span></b>\n</p>\n</blockquote>\n<blockquote>\n<p>\n<span>近岸海域水质监测</span>\n</p>\n<p>\n<span>淡水湖泊、水库水质监测</span>\n</p>\n<p>\n<span>赤潮、水华事件预警</span>\n</p>\n</blockquote>",
+  "gallery": [
+   {
+    "src": "/spaq/media/f1c70b8e96e007.webp",
+    "thumb": "/spaq/media/f1c70b8e96e007-sm.webp"
+   },
+   {
+    "src": "/spaq/media/c515c4f8598fc6.webp",
+    "thumb": "/spaq/media/c515c4f8598fc6-sm.webp"
+   },
+   {
+    "src": "/spaq/media/31d64b4c99990e.webp",
+    "thumb": "/spaq/media/31d64b4c99990e-sm.webp"
+   },
+   {
+    "src": "/spaq/media/f2209ee26778a5.webp",
+    "thumb": "/spaq/media/f2209ee26778a5-sm.webp"
+   }
+  ],
+  "sourceUrl": "https://www.spaq.com.cn/sea1/info.aspx?itemid=304"
+ },
+ {
+  "id": "415",
+  "title": "渔排基剖面监测系统",
+  "category": "in-situ",
+  "categoryLabel": "原位海洋监测装备",
+  "subcategory": null,
+  "summary": "渔排基剖面监测系统可安装在现有养殖渔排设施或新建浮台上,准确、稳定地对养殖水体各项参数进行全天候、长期连续的定点无人值守在线监测，替换手工抽检方式,解决传统养殖过程中,水质监测抽检次数频繁、监测数据间断、人力...",
+  "cover": "/spaq/media/8556211011e3d9.webp",
+  "coverThumb": "/spaq/media/8556211011e3d9-sm.webp",
+  "introHtml": "<h3>产品简介：</h3>\n<p>渔排基剖面监测系统可安装在现有养殖渔排设施或新建浮台上,准确、稳定地对养殖水体各项参数进行全天候、长期连续的定点无人值守在线监测，替换手工抽检方式,解决传统养殖过程中,水质监测抽检次数频繁、监测数据间断、人力成本高等弊端,为开展海洋生态与资源防灾减灾、环境承载力和养殖容量等综合评价、关联分析和预警预测等提供重要数据支撑。</p>",
+  "contentHtml": "<img alt=\"\" class=\"spaq-richtext-img\" decoding=\"async\" loading=\"lazy\" src=\"/spaq/media/1a7a22017301b8.webp\"/>",
+  "gallery": [
+   {
+    "src": "/spaq/media/aa15b094cfcff7.webp",
+    "thumb": "/spaq/media/aa15b094cfcff7-sm.webp"
+   },
+   {
+    "src": "/spaq/media/5f733ae2ae600f.webp",
+    "thumb": "/spaq/media/5f733ae2ae600f-sm.webp"
+   },
+   {
+    "src": "/spaq/media/8297cdbf1a18e9.webp",
+    "thumb": "/spaq/media/8297cdbf1a18e9-sm.webp"
+   }
+  ],
+  "sourceUrl": "https://www.spaq.com.cn/sea1/info.aspx?itemid=415"
+ },
+ {
+  "id": "331",
+  "title": "养殖尾水在线监测仪",
+  "category": "aquaculture",
+  "categoryLabel": "海水养殖监测仪器",
+  "subcategory": null,
+  "summary": "养殖尾水在线监测仪由厦门斯坦道科学仪器股份有限公司自主研发设计集成。仪器采用当今先进的材料技术、监测技术、无线通信技术、数字式水质遥测遥报技术等，并结合丰富的运行和维护经验，实现养殖尾水水质各项参数全天候、长...",
+  "cover": "/spaq/media/4282d88c37a504.webp",
+  "coverThumb": "/spaq/media/4282d88c37a504-sm.webp",
+  "introHtml": "<h3>产品简介：</h3>\n<p>养殖尾水在线监测仪由厦门斯坦道科学仪器股份有限公司自主研发设计集成。仪器采用当今先进的材料技术、监测技术、无线通信技术、数字式水质遥测遥报技术等，并结合丰富的运行和维护经验，实现养殖尾水水质各项参数全天候、长期连续的定点在线监测。</p>",
+  "contentHtml": "<p>\n<img alt=\"\" class=\"spaq-richtext-img\" decoding=\"async\" loading=\"lazy\" src=\"/spaq/media/5ce9ad54352648.webp\"/>\n</p>",
+  "gallery": [
+   {
+    "src": "/spaq/media/6dc5408e6c820e.webp",
+    "thumb": "/spaq/media/6dc5408e6c820e-sm.webp"
+   }
+  ],
+  "sourceUrl": "https://www.spaq.com.cn/fish/info.aspx?itemid=331"
+ },
+ {
+  "id": "329",
+  "title": "海水养殖在线监测仪",
+  "category": "aquaculture",
+  "categoryLabel": "海水养殖监测仪器",
+  "subcategory": null,
+  "summary": "海水养殖在线监测仪采用模块化设计安装，将水样采集、样品前处理、湿化学法检测、数据采集和发送为一体，外壳采用防水耐腐蚀设计，满足海水养殖过程中的氨氮、亚硝酸盐氮的监测需求。",
+  "cover": "/spaq/media/1b5b105ee2fafe.webp",
+  "coverThumb": "/spaq/media/1b5b105ee2fafe-sm.webp",
+  "introHtml": "<h3>产品简介：</h3>\n<p>海水养殖在线监测仪采用模块化设计安装，将水样采集、样品前处理、湿化学法检测、数据采集和发送为一体，外壳采用防水耐腐蚀设计，满足海水养殖过程中的氨氮、亚硝酸盐氮的监测需求。</p>",
+  "contentHtml": "<img alt=\"\" class=\"spaq-richtext-img\" decoding=\"async\" loading=\"lazy\" src=\"/spaq/media/2fb2f6f9a694a9.webp\"/>",
+  "gallery": [
+   {
+    "src": "/spaq/media/2a778bf2918338.webp",
+    "thumb": "/spaq/media/2a778bf2918338-sm.webp"
+   }
+  ],
+  "sourceUrl": "https://www.spaq.com.cn/fish/info.aspx?itemid=329"
+ },
+ {
+  "id": "330",
+  "title": "原位多参数水质分析仪",
+  "category": "aquaculture",
+  "categoryLabel": "海水养殖监测仪器",
+  "subcategory": null,
+  "summary": "原位多参数水质分析仪是一款用于监测海水水产养殖过程水体的在线监测设备。仪器基于光学、电化学等技术原理，能够同时测量溶解氧、浊度、水温、pH、电导率、叶绿素a等参数。",
+  "cover": "/spaq/media/daceeb7fffa443.webp",
+  "coverThumb": "/spaq/media/daceeb7fffa443-sm.webp",
+  "introHtml": "<h3>产品简介：</h3>\n<p>原位多参数水质分析仪是一款用于监测海水水产养殖过程水体的在线监测设备。仪器基于光学、电化学等技术原理，能够同时测量溶解氧、浊度、水温、pH、电导率、叶绿素a等参数。</p>",
+  "contentHtml": "<img alt=\"\" class=\"spaq-richtext-img\" decoding=\"async\" loading=\"lazy\" src=\"/spaq/media/9866e993d6643a.webp\"/>",
+  "gallery": [
+   {
+    "src": "/spaq/media/bc59c17f64a525.webp",
+    "thumb": "/spaq/media/bc59c17f64a525-sm.webp"
+   }
+  ],
+  "sourceUrl": "https://www.spaq.com.cn/fish/info.aspx?itemid=330"
+ },
+ {
+  "id": "328",
+  "title": "溶解氧传感器",
+  "category": "aquaculture",
+  "categoryLabel": "海水养殖监测仪器",
+  "subcategory": null,
+  "summary": "溶解氧传感器利用发光二极管（LED）发出的蓝光照射在荧光帽内表面的荧光物质上，使其受到蓝光激发后发射红光，通过检测两次荧光的相位差，根据模型计算获得氧分子的浓度，并结合温度和气压自动补偿输出结果。该款光学传感器...",
+  "cover": "/spaq/media/0173b7f47157fe.webp",
+  "coverThumb": "/spaq/media/0173b7f47157fe-sm.webp",
+  "introHtml": "<h3>产品简介：</h3>\n<p>溶解氧传感器利用发光二极管（LED）发出的蓝光照射在荧光帽内表面的荧光物质上，使其受到蓝光激发后发射红光，通过检测两次荧光的相位差，根据模型计算获得氧分子的浓度，并结合温度和气压自动补偿输出结果。该款光学传感器采用耐腐蚀性壳体，适用于各种工作环境。</p>",
+  "contentHtml": "<p>\n<img alt=\"\" class=\"spaq-richtext-img\" decoding=\"async\" loading=\"lazy\" src=\"/spaq/media/2144214bed0802.webp\"/>\n</p>",
+  "gallery": [
+   {
+    "src": "/spaq/media/d48db2d2b3945a.webp",
+    "thumb": "/spaq/media/d48db2d2b3945a-sm.webp"
+   }
+  ],
+  "sourceUrl": "https://www.spaq.com.cn/fish/info.aspx?itemid=328"
+ },
+ {
+  "id": "327",
+  "title": "pH传感器",
+  "category": "aquaculture",
+  "categoryLabel": "海水养殖监测仪器",
+  "subcategory": null,
+  "summary": "pH传感器将指示电极与参比电极结合一体，底部玻璃球泡对水体H+敏感，球内填充有一定浓度的缓冲溶液，可以在玻璃球的内表面稳定地结合H+离子。玻璃球的外表面暴露在不同H+离子浓度的被测溶液当中，参比电极的稳定的电势和玻...",
+  "cover": "/spaq/media/16a295ef17f434.webp",
+  "coverThumb": "/spaq/media/16a295ef17f434-sm.webp",
+  "introHtml": "<h3>产品简介：</h3>\n<p>pH传感器将指示电极与参比电极结合一体，底部玻璃球泡对水体H+敏感，球内填充有一定浓度的缓冲溶液，可以在玻璃球的内表面稳定地结合H+离子。玻璃球的外表面暴露在不同H+离子浓度的被测溶液当中，参比电极的稳定的电势和玻璃球电极产生的电势之间的差值被传感器内部的电路读取并作为测量结果，用于表征被测溶液的pH值。传感器采用耐腐蚀性壳体，适用于各种工作环境。</p>",
+  "contentHtml": "<p>\n<img alt=\"\" class=\"spaq-richtext-img\" decoding=\"async\" loading=\"lazy\" src=\"/spaq/media/8990b0f31f3e72.webp\"/>\n</p>",
+  "gallery": [
+   {
+    "src": "/spaq/media/ab12bf3ad9f4a9.webp",
+    "thumb": "/spaq/media/ab12bf3ad9f4a9-sm.webp"
+   }
+  ],
+  "sourceUrl": "https://www.spaq.com.cn/fish/info.aspx?itemid=327"
+ },
+ {
+  "id": "326",
+  "title": "电导率传感器",
+  "category": "aquaculture",
+  "categoryLabel": "海水养殖监测仪器",
+  "subcategory": null,
+  "summary": "电导率传感器基于四电极技术，创新性开发盘片极化补偿技术使测量不受电极状态影响，有效提高测量精度。传感器采用 RS485 通讯接口，标准 Modbus 协议，便于集成。耐腐蚀性壳体，适用于各种工作环境。",
+  "cover": "/spaq/media/1853293a14e779.webp",
+  "coverThumb": "/spaq/media/1853293a14e779-sm.webp",
+  "introHtml": "<h3>产品简介：</h3>\n<p>电导率传感器基于四电极技术，创新性开发盘片极化补偿技术使测量不受电极状态影响，有效提高测量精度。传感器采用 RS485 通讯接口，标准 Modbus 协议，便于集成。耐腐蚀性壳体，适用于各种工作环境。</p>",
+  "contentHtml": "<img alt=\"\" class=\"spaq-richtext-img\" decoding=\"async\" loading=\"lazy\" src=\"/spaq/media/d3b917d78de1de.webp\"/>",
+  "gallery": [
+   {
+    "src": "/spaq/media/447727cf4445b0.webp",
+    "thumb": "/spaq/media/447727cf4445b0-sm.webp"
+   }
+  ],
+  "sourceUrl": "https://www.spaq.com.cn/fish/info.aspx?itemid=326"
+ },
+ {
+  "id": "322",
+  "title": "浊度传感器",
+  "category": "aquaculture",
+  "categoryLabel": "海水养殖监测仪器",
+  "subcategory": null,
+  "summary": "浊度传感器使用红外 LED 作为光源，不受水样色度影响；数字调制滤波技术，消除环境光影响；长寿命红外 LED 光源，长达 10 年以上；采用 RS485 通讯接口，标准 Modbus 协议，便于集成。耐腐蚀性壳体，适用于各种工作环境。",
+  "cover": "/spaq/media/f91b4e3b3004da.webp",
+  "coverThumb": "/spaq/media/f91b4e3b3004da-sm.webp",
+  "introHtml": "<h3>产品简介：</h3>\n<p>浊度传感器使用红外 LED 作为光源，不受水样色度影响；数字调制滤波技术，消除环境光影响；长寿命红外 LED 光源，长达 10 年以上；采用 RS485 通讯接口，标准 Modbus 协议，便于集成。耐腐蚀性壳体，适用于各种工作环境。</p>",
+  "contentHtml": "<img alt=\"\" class=\"spaq-richtext-img\" decoding=\"async\" loading=\"lazy\" src=\"/spaq/media/8f8d4d56249a51.webp\"/>",
+  "gallery": [
+   {
+    "src": "/spaq/media/5c50b6c8335e6c.webp",
+    "thumb": "/spaq/media/5c50b6c8335e6c-sm.webp"
+   }
+  ],
+  "sourceUrl": "https://www.spaq.com.cn/fish/info.aspx?itemid=322"
+ },
+ {
+  "id": "431",
+  "title": "水库(饮用水源)垂直剖面小浮标",
+  "category": "estuary",
+  "categoryLabel": "入海口在线监测仪",
+  "subcategory": null,
+  "summary": "水库作为城市主要供水源头之一， 藻类的监测是对保障供水安全具有重要意义。 利用搭载藻类、溶解氧等传感器的生态浮标，对水源地安全状况的及时感知，数据上传平台，结合光照、温度等数据，结合水华预警模块，实现湖泊水库防...",
+  "cover": "/spaq/media/95a3eef836c32f.webp",
+  "coverThumb": "/spaq/media/95a3eef836c32f-sm.webp",
+  "introHtml": "<h3>产品简介：</h3>\n<p>水库作为城市主要供水源头之一， 藻类的监测是对保障供水安全具有重要意义。 \n利用搭载藻类、溶解氧等传感器的生态浮标，对水源地安全状况的及时感知，数据上传平台，结合光照、温度等数据，结合水华预警模块，实现湖泊水库防灾减灾预警综合评价。 \n斯坦道自研的多参数藻类传感器，以及生态监测浮标(剖面模块)通过对水体表层及剖面进行监测，可实时感知藻类在不同水层的梯度变化，辅为水利部门门进行分析、预测，保障水源地生态安全。</p>",
+  "contentHtml": "<img alt=\"\" class=\"spaq-richtext-img\" decoding=\"async\" loading=\"lazy\" src=\"/spaq/media/7204badff9ba43.webp\"/>",
+  "gallery": [
+   {
+    "src": "/spaq/media/21049da355b1e1.webp",
+    "thumb": "/spaq/media/21049da355b1e1-sm.webp"
+   },
+   {
+    "src": "/spaq/media/5438e3395a0adb.webp",
+    "thumb": "/spaq/media/5438e3395a0adb-sm.webp"
+   },
+   {
+    "src": "/spaq/media/8324bbe9b9018b.webp",
+    "thumb": "/spaq/media/8324bbe9b9018b-sm.webp"
+   },
+   {
+    "src": "/spaq/media/efa9cd98919595.webp",
+    "thumb": "/spaq/media/efa9cd98919595-sm.webp"
+   },
+   {
+    "src": "/spaq/media/c18e755d199b77.webp",
+    "thumb": "/spaq/media/c18e755d199b77-sm.webp"
+   }
+  ],
+  "sourceUrl": "https://www.spaq.com.cn/waterquality/info.aspx?itemid=431"
+ },
+ {
+  "id": "296",
+  "title": "一体化微型水质监测系统",
+  "category": "estuary",
+  "categoryLabel": "入海口在线监测仪",
+  "subcategory": null,
+  "summary": "一体化微型水质监测系统采用模块化设计，具有占地面积小、监测参数配置齐全、集成度高、低能耗、建设成本低等特点，适用于解决高密度的水质监测网建设，满足河道精细化管理的需要。",
+  "cover": "/spaq/media/d80b04ed0453fc.webp",
+  "coverThumb": "/spaq/media/d80b04ed0453fc-sm.webp",
+  "introHtml": "<h3>产品简介：</h3>\n<p>一体化微型水质监测系统采用模块化设计，具有占地面积小、监测参数配置齐全、集成度高、低能耗、建设成本低等特点，适用于解决高密度的水质监测网建设，满足河道精细化管理的需要。</p>",
+  "contentHtml": "<img alt=\"\" class=\"spaq-richtext-img\" decoding=\"async\" loading=\"lazy\" src=\"/spaq/media/8dca79916eb6b6.webp\"/>",
+  "gallery": [
+   {
+    "src": "/spaq/media/1fb5c6687db000.webp",
+    "thumb": "/spaq/media/1fb5c6687db000-sm.webp"
+   },
+   {
+    "src": "/spaq/media/5a79c7d326ef2d.webp",
+    "thumb": "/spaq/media/5a79c7d326ef2d-sm.webp"
+   },
+   {
+    "src": "/spaq/media/8e209cdcc4e5a9.webp",
+    "thumb": "/spaq/media/8e209cdcc4e5a9-sm.webp"
+   },
+   {
+    "src": "/spaq/media/906fa91cc8a0c7.webp",
+    "thumb": "/spaq/media/906fa91cc8a0c7-sm.webp"
+   },
+   {
+    "src": "/spaq/media/0a08a0fd7ec124.webp",
+    "thumb": "/spaq/media/0a08a0fd7ec124-sm.webp"
+   }
+  ],
+  "sourceUrl": "https://www.spaq.com.cn/waterquality/info.aspx?itemid=296"
+ },
+ {
+  "id": "11",
+  "title": "浮船式水质监测系统",
+  "category": "estuary",
+  "categoryLabel": "入海口在线监测仪",
+  "subcategory": null,
+  "summary": "我司自主研发的浮船式水质监测系统以浮船为载体，搭载多种传感器与仪器设备，通过无线网络进行数据传输，实现水质、水文、气象一体化实时在线监测。适用于无市电供应、采水工程复杂的大面积河、湖库流域水质监测，满足湖泊、水...",
+  "cover": "/spaq/media/5889926c70ebcc.webp",
+  "coverThumb": "/spaq/media/5889926c70ebcc-sm.webp",
+  "introHtml": "<h3>产品简介：</h3>\n<p>我司自主研发的浮船式水质监测系统以浮船为载体，搭载多种传感器与仪器设备，通过无线网络进行数据传输，实现水质、水文、气象一体化实时在线监测。适用于无市电供应、采水工程复杂的大面积河、湖库流域水质监测，满足湖泊、水库等水体的水质监测和安全保障应用需求。</p>",
+  "contentHtml": "<p>\n<img alt=\"\" class=\"spaq-richtext-img\" decoding=\"async\" loading=\"lazy\" src=\"/spaq/media/64690e277cc750.webp\"/>\n</p>",
+  "gallery": [
+   {
+    "src": "/spaq/media/718d6a40254ea0.webp",
+    "thumb": "/spaq/media/718d6a40254ea0-sm.webp"
+   }
+  ],
+  "sourceUrl": "https://www.spaq.com.cn/waterquality/info.aspx?itemid=11"
+ },
+ {
+  "id": "270",
+  "title": "溶解氧/温度传感器",
+  "category": "estuary",
+  "categoryLabel": "入海口在线监测仪",
+  "subcategory": null,
+  "summary": "溶解氧/温度传感器基于物理学中特定的物质对活性荧光的猝灭原理，内置温度传感器，实现自动温度补偿，具有准确度高、运行稳定、低功耗、安装简便、能实时掌控水质最新状态等特点。传感器可用于野外、实验室、在线等场景，可用于...",
+  "cover": "/spaq/media/cc4bd927f88e72.webp",
+  "coverThumb": "/spaq/media/cc4bd927f88e72-sm.webp",
+  "introHtml": "<h3>产品简介：</h3>\n<p>溶解氧/温度传感器基于物理学中特定的物质对活性荧光的猝灭原理，内置温度传感器，实现自动温度补偿，具有准确度高、运行稳定、低功耗、安装简便、能实时掌控水质最新状态等特点。传感器可用于野外、实验室、在线等场景，可用于岸基、原位及走航测量，可集成于微型站、小型站、简易站、固定站、浮船、浮标等各类水质监测平台，适用于地表水、饮用水源地、地下水、海洋、水产养殖、工业过程、工业污染源等水体的监测。</p>",
+  "contentHtml": "<p>\n<span><strong>产品简介&gt;&gt;</strong></span>\n</p>\n<blockquote>\n<p>\n<span>溶解氧</span><span>/</span><span>温度传感器基于物理学中特定的物质对活性荧光的猝灭原理，内置温度传感器，实现自动温度补偿，具有准确度高、运行稳定、低功耗、安装简便、</span>\n</p>\n<p>\n<span>能实时掌控水质最新状态等特点。传感器可用于野外、实验室、在线等场景，可用于岸基、原位及走航测量，可集成于微型站、小型站、简易站、固定站、浮船、</span>\n</p>\n<p>\n<span>浮标等各类水质监测平台，适用于地表水、饮用水源地、</span><span>地下水、海洋、水产养殖、工业过程、工业污染源等水体的监测。</span>\n</p>\n\n</blockquote>\n\n<p>\n<span><strong>技术参数&gt;&gt;</strong></span><span></span>\n</p>\n<div class=\"spaq-table-wrap\"><table>\n<tbody>\n<tr>\n<td>\n<p>\n<span>测定原理</span><span></span>\n</p>\n</td>\n<td>\n<p>\n<span> 荧光法</span><span></span>\n</p>\n</td>\n</tr>\n<tr>\n<td>\n<p>\n<span>测定范围</span><span></span>\n</p>\n</td>\n<td>\n<p>\n<span> 0~20 mg/L</span>\n</p>\n</td>\n</tr>\n<tr>\n<td>\n<p>\n<span>准确度</span><span></span>\n</p>\n</td>\n<td>\n<p>\n<span> ±</span><span>0.3 mg/L</span>\n</p>\n</td>\n</tr>\n<tr>\n<td>\n<p>\n<span>重复性</span><span></span>\n</p>\n</td>\n<td>\n<p>\n<span> ≤</span><span>0.15 mg/L</span>\n</p>\n</td>\n</tr>\n<tr>\n<td>\n<p>\n<span>分辨率</span><span></span>\n</p>\n</td>\n<td>\n<p>\n<span> 0.01 mg/L</span><span></span>\n</p>\n</td>\n</tr>\n<tr>\n<td>\n<p>\n<span>零点漂移（</span><span>24h</span><span>）</span><span></span>\n</p>\n</td>\n<td>\n<p>\n<span> ±</span><span>0.3 mg/L</span>\n</p>\n</td>\n</tr>\n<tr>\n<td>\n<p>\n<span>量程漂移（</span><span>24h</span><span>）</span><span></span>\n</p>\n</td>\n<td>\n<p>\n<span> ±</span><span>0.3 mg/L</span>\n</p>\n</td>\n</tr>\n<tr>\n<td>\n<p>\n<span>温度补偿精度</span><span></span>\n</p>\n</td>\n<td>\n<p>\n<span> ±</span><span>0.3mg/L</span>\n</p>\n</td>\n</tr>\n<tr>\n<td>\n<p>\n<span>响应时间</span>\n</p>\n</td>\n<td>\n<p>\n<span> ≤</span><span>120 s</span>\n</p>\n</td>\n</tr>\n<tr>\n<td>\n<p>\n<span>零值误差</span><span></span>\n</p>\n</td>\n<td>\n<p>\n<span> ±0.10 mg/L</span>\n</p>\n</td>\n</tr>\n<tr>\n<td>\n<p>\n<span>MTBF</span>\n</p>\n</td>\n<td>\n<p>\n<span> ≥</span><span>1440 h/</span><span>次</span><span></span>\n</p>\n</td>\n</tr>\n<tr>\n<td>\n<p>\n<span>防护等级</span><span></span>\n</p>\n</td>\n<td>\n<p>\n<span> IP68</span>\n</p>\n</td>\n</tr>\n<tr>\n<td>\n<p>\n<span>校准</span><span></span>\n</p>\n</td>\n<td>\n<p>\n<span> 单点</span><span>/</span><span>两点校准</span><span></span>\n</p>\n</td>\n</tr>\n<tr>\n<td>\n<p>\n<span>信号输出</span><span></span>\n</p>\n</td>\n<td>\n<p>\n<span> RS485</span><span></span>\n</p>\n</td>\n</tr>\n<tr>\n<td>\n<p>\n<span>外壳材质</span><span></span>\n</p>\n</td>\n<td>\n<p>\n<span> POM</span><span>材质</span><span></span>\n</p>\n</td>\n</tr>\n<tr>\n<td>\n<p>\n<span>安装方式</span><span></span>\n</p>\n</td>\n<td>\n<p>\n<span> 浸入式安装</span><span></span>\n</p>\n</td>\n</tr>\n</tbody>\n</table></div>",
+  "gallery": [
+   {
+    "src": "/spaq/media/c79a96fd0c0094.webp",
+    "thumb": "/spaq/media/c79a96fd0c0094-sm.webp"
+   }
+  ],
+  "sourceUrl": "https://www.spaq.com.cn/waterquality/info.aspx?itemid=270"
+ },
+ {
+  "id": "268",
+  "title": "电导率传感器",
+  "category": "estuary",
+  "categoryLabel": "入海口在线监测仪",
+  "subcategory": null,
+  "summary": "电导率传感器基于国际领先的四电极技术，创新性开发盘片极化补偿技术使测量不受电极状态影响，有效提高测量精度。传感器可用于野外、实验室、在线等场景，可用于岸基、原位及走航测量，可集成于微型站、小型站、简易站、固定站、...",
+  "cover": "/spaq/media/4eeb269269fa97.webp",
+  "coverThumb": "/spaq/media/4eeb269269fa97-sm.webp",
+  "introHtml": "<h3>产品简介：</h3>\n<p>电导率传感器基于国际领先的四电极技术，创新性开发盘片极化补偿技术使测量不受电极状态影响，有效提高测量精度。传感器可用于野外、实验室、在线等场景，可用于岸基、原位及走航测量，可集成于微型站、小型站、简易站、固定站、浮船、浮标等各类水质监测平台，适用于地表水、饮用水源地、地下水、海洋、水产养殖、工业过程、工业污染源等水体的监测。</p>",
+  "contentHtml": "<p>\n<span><span><strong>产品介绍</strong></span><span><strong>&gt;&gt;</strong></span><span></span></span>\n</p>\n<blockquote>\n<p>\n<span>电导率传感器基于国际领先的四电极技术，创新性开发盘片极化补偿技术使测量不受电极状态影响，有效提高测量精度。</span>\n</p>\n<p>\n<span>传感器可用于野外、实验室、在线等场景，可用于岸基、原位及走航测量，可集成于微型站、小型站、简易站、固定站、</span>\n</p>\n<p>\n<span>浮船、浮标等各类水质监测平台，适用于地表水、饮用水源地、地下水、海洋、水产养殖、工业过程、工业污染源等水体的监测。</span>\n</p>\n</blockquote>\n\n<p>\n<span><strong>技术参数&gt;&gt;</strong></span>\n</p>\n<div class=\"spaq-table-wrap\"><table>\n<tbody>\n<tr>\n<td>\n<p>\n<span>测定原理</span><span></span>\n</p>\n</td>\n<td>\n<p>\n<span> 石墨四极式电极法</span><span></span>\n</p>\n</td>\n</tr>\n<tr>\n<td>\n<p>\n<span>测量范围</span><span></span>\n</p>\n</td>\n<td>\n<p>\n<span> 0~100 mS/cm</span><span>，可调可扩展</span><span></span>\n</p>\n</td>\n</tr>\n<tr>\n<td>\n<p>\n<span>准确度</span><span></span>\n</p>\n</td>\n<td>\n<p>\n<span> ±</span><span>1 %</span>\n</p>\n</td>\n</tr>\n<tr>\n<td>\n<p>\n<span>重复性</span><span></span>\n</p>\n</td>\n<td>\n<p>\n<span> ±</span><span>1 %</span>\n</p>\n</td>\n</tr>\n<tr>\n<td>\n<p>\n<span>响应时间</span><span></span>\n</p>\n</td>\n<td>\n<p>\n<span> ≤</span><span>0.5 min</span>\n</p>\n</td>\n</tr>\n<tr>\n<td>\n<p>\n<span>分辨率</span><span></span>\n</p>\n</td>\n<td>\n<p>\n<span> 0.01 µS/cm</span>\n</p>\n</td>\n</tr>\n<tr>\n<td>\n<p>\n<span>零点漂移（</span><span>24h</span><span>）</span><span></span>\n</p>\n</td>\n<td>\n<p>\n<span> ±</span><span>1 %</span>\n</p>\n</td>\n</tr>\n<tr>\n<td>\n<p>\n<span>量程漂移（</span><span>24h</span><span>）</span><span></span>\n</p>\n</td>\n<td>\n<p>\n<span> ±</span><span>1 %</span>\n</p>\n</td>\n</tr>\n<tr>\n<td>\n<p>\n<span>温度补偿精度</span><span></span>\n</p>\n</td>\n<td>\n<p>\n<span> ±</span><span>1 %</span>\n</p>\n</td>\n</tr>\n<tr>\n<td>\n<p>\n<span>MTBF</span>\n</p>\n</td>\n<td>\n<p>\n<span> ≥</span><span>1440 h/</span><span>次</span><span></span>\n</p>\n</td>\n</tr>\n<tr>\n<td>\n<p>\n<span>防护等级</span><span></span>\n</p>\n</td>\n<td>\n<p>\n<span> IP68</span>\n</p>\n</td>\n</tr>\n<tr>\n<td>\n<p>\n<span>校准</span><span></span>\n</p>\n</td>\n<td>\n<p>\n<span> 单点校准</span><span></span>\n</p>\n</td>\n</tr>\n<tr>\n<td>\n<p>\n<span>信号输出</span><span></span>\n</p>\n</td>\n<td>\n<p>\n<span> RS485</span><span></span>\n</p>\n</td>\n</tr>\n<tr>\n<td>\n<p>\n<span>外壳材质</span><span></span>\n</p>\n</td>\n<td>\n<p>\n<span> POM</span><span>材质</span><span></span>\n</p>\n</td>\n</tr>\n<tr>\n<td>\n<p>\n<span>安装方式</span><span></span>\n</p>\n</td>\n<td>\n<p>\n<span> 浸入式安装</span><span></span>\n</p>\n</td>\n</tr>\n</tbody>\n</table></div>",
+  "gallery": [
+   {
+    "src": "/spaq/media/4f78a2ad988cca.webp",
+    "thumb": "/spaq/media/4f78a2ad988cca-sm.webp"
+   }
+  ],
+  "sourceUrl": "https://www.spaq.com.cn/waterquality/info.aspx?itemid=268"
+ },
+ {
+  "id": "269",
+  "title": "pH传感器",
+  "category": "estuary",
+  "categoryLabel": "入海口在线监测仪",
+  "subcategory": null,
+  "summary": "pH反映了水体的酸碱状态，是水质最重要的理化参数之一。pH传感器不存在基线漂移现象，具有准确度高、精密度高、功率低等特点。传感器可用于野外、实验室、在线等场景，可用于岸基、原位及走航测量，可集成于微型站、小型站、简易站...",
+  "cover": "/spaq/media/07403a18c39b01.webp",
+  "coverThumb": "/spaq/media/07403a18c39b01-sm.webp",
+  "introHtml": "<h3>产品简介：</h3>\n<p>pH反映了水体的酸碱状态，是水质最重要的理化参数之一。pH传感器不存在基线漂移现象，具有准确度高、精密度高、功率低等特点。传感器可用于野外、实验室、在线等场景，可用于岸基、原位及走航测量，可集成于微型站、小型站、简易站、固定站、浮船、浮标等各类水质监测平台，适用于地表水、饮用水源地、地下水、海洋、水产养殖、工业过程、工业污染源等水体的监测。</p>",
+  "contentHtml": "<p>\n<span><strong>产品介绍&gt;&gt;</strong></span>\n</p>\n<blockquote>\n<p>\n<span>pH</span><span>反映了水体的酸碱状态，是水质最重要的理化参数之一。</span><span>pH</span><span>传感器不存在基线漂移现象，具有准确度高、精密度高、功率低等特点。</span>\n</p>\n<p>\n<span>传感器可用于野外、实验室、在线等场景，可用于岸基、原位及走航测量，可集成于微型站、小型站、简易站、固定站、浮船、浮标等</span>\n</p>\n<p>\n<span>各类水质监测平台，适用于地表水、饮用水源地、地下水、海洋、水产养殖、工业过程、工业污染源等水体的监测。</span>\n</p>\n\n</blockquote>\n\n<p>\n<span><strong>技术参数&gt;&gt;</strong></span><span></span>\n</p>\n<div class=\"spaq-table-wrap\"><table>\n<tbody>\n<tr>\n<td>\n<p>\n<span>测定原理</span><span></span>\n</p>\n</td>\n<td>\n<p>\n<span> 玻璃电极法</span><span></span>\n</p>\n</td>\n</tr>\n<tr>\n<td>\n<p>\n<span>测量范围</span><span></span>\n</p>\n</td>\n<td>\n<p>\n<span> pH 0~14</span>\n</p>\n</td>\n</tr>\n<tr>\n<td>\n<p>\n<span>准确度</span><span></span>\n</p>\n</td>\n<td>\n<p>\n<span> ±</span><span>0.1 pH</span>\n</p>\n</td>\n</tr>\n<tr>\n<td>\n<p>\n<span>重复性</span><span></span>\n</p>\n</td>\n<td>\n<p>\n<span> ±</span><span>0.1 pH</span>\n</p>\n</td>\n</tr>\n<tr>\n<td>\n<p>\n<span>分辨率</span><span></span>\n</p>\n</td>\n<td>\n<p>\n<span> 0.01 pH</span>\n</p>\n</td>\n</tr>\n<tr>\n<td>\n<p>\n<span>漂移</span><span></span>\n</p>\n</td>\n<td>\n<p>\n<span> ±</span><span>0.1 pH</span>\n</p>\n</td>\n</tr>\n<tr>\n<td>\n<p>\n<span>响应时间</span><span></span>\n</p>\n</td>\n<td>\n<p>\n<span> ≤</span><span>0.5 min</span>\n</p>\n</td>\n</tr>\n<tr>\n<td>\n<p>\n<span>温度补偿精度</span><span></span>\n</p>\n</td>\n<td>\n<p>\n<span> ±</span><span>0.1 pH</span>\n</p>\n</td>\n</tr>\n<tr>\n<td>\n<p>\n<span>MTBF</span>\n</p>\n</td>\n<td>\n<p>\n<span> ≥</span><span>1440 h/</span><span>次</span><span></span>\n</p>\n</td>\n</tr>\n<tr>\n<td>\n<p>\n<span>防护等级</span><span></span>\n</p>\n</td>\n<td>\n<p>\n<span> IP68</span>\n</p>\n</td>\n</tr>\n<tr>\n<td>\n<p>\n<span>校准</span><span></span>\n</p>\n</td>\n<td>\n<p>\n<span> 两点校准</span><span></span>\n</p>\n</td>\n</tr>\n<tr>\n<td>\n<p>\n<span>信号输出</span><span></span>\n</p>\n</td>\n<td>\n<p>\n<span> RS485</span><span></span>\n</p>\n</td>\n</tr>\n<tr>\n<td>\n<p>\n<span>外壳材质</span><span></span>\n</p>\n</td>\n<td>\n<p>\n<span> POM</span><span>材质</span><span></span>\n</p>\n</td>\n</tr>\n<tr>\n<td>\n<p>\n<span>安装方式</span><span></span>\n</p>\n</td>\n<td>\n<p>\n<span> 浸入式安装</span><span></span>\n</p>\n</td>\n</tr>\n</tbody>\n</table></div>",
+  "gallery": [
+   {
+    "src": "/spaq/media/d73b8bd08519bf.webp",
+    "thumb": "/spaq/media/d73b8bd08519bf-sm.webp"
+   }
+  ],
+  "sourceUrl": "https://www.spaq.com.cn/waterquality/info.aspx?itemid=269"
+ },
+ {
+  "id": "271",
+  "title": "浊度传感器",
+  "category": "estuary",
+  "categoryLabel": "入海口在线监测仪",
+  "subcategory": null,
+  "summary": "浊度传感器采用光散射法，比常规浊度传感器抗外界光干扰能力更强，内置温度传感器，可实现自动温度补偿。传感器可用于野外、实验室、在线等场景，可用于岸基、原位及走航测量，可集成于微型站、小型站、简易站、固定站、浮船、浮标...",
+  "cover": "/spaq/media/8d5b5cc3fd3e8c.webp",
+  "coverThumb": "/spaq/media/8d5b5cc3fd3e8c-sm.webp",
+  "introHtml": "<h3>产品简介：</h3>\n<p>浊度传感器采用光散射法，比常规浊度传感器抗外界光干扰能力更强，内置温度传感器，可实现自动温度补偿。传感器可用于野外、实验室、在线等场景，可用于岸基、原位及走航测量，可集成于微型站、小型站、简易站、固定站、浮船、浮标等各类水质监测平台，适用于地表水、饮用水源地、地下水、海洋、水产养殖、工业过程、工业污染源等水体的监测。</p>",
+  "contentHtml": "<p>\n<span><strong>产品简介&gt;&gt;</strong></span>\n</p>\n<blockquote>\n<p>\n<span>浊度传感器采用光散射法，比常规浊度传感器抗外界光干扰能力更强，内置温度传感器，可实现自动温</span><span>度补偿。</span>\n</p>\n<p>\n<span>传感器可用于野外、实验室、在线等场景，可用于岸基、原位及走航测量，可集成于微型站、小型站、简易站、</span>\n</p>\n<p>\n<span>固定站、浮船、浮标等各类水质监测平台，适用于地表水、饮用水源地、地下水、海洋、水产养殖、工业过程、工业污染源等水体的监测。</span>\n</p>\n</blockquote>\n\n\n<p>\n<span><span><strong>技术参数</strong></span><span><strong>&gt;&gt;</strong></span><span></span></span><span></span>\n</p>\n<div class=\"spaq-table-wrap\"><table>\n<tbody>\n<tr>\n<td>\n<p>\n<span>测定原理</span><span></span>\n</p>\n</td>\n<td>\n<p>\n<span> 光散射法</span><span></span>\n</p>\n</td>\n</tr>\n<tr>\n<td>\n<p>\n<span>测定范围</span><span></span>\n</p>\n</td>\n<td>\n<p>\n<span> 0~1000 NTU</span>\n</p>\n</td>\n</tr>\n<tr>\n<td>\n<p>\n<span>准确度</span><span></span>\n</p>\n</td>\n<td>\n<p>\n<span> ±</span><span>10 %</span>\n</p>\n</td>\n</tr>\n<tr>\n<td>\n<p>\n<span>重复性</span><span></span>\n</p>\n</td>\n<td>\n<p>\n<span> ±</span><span>5 %</span>\n</p>\n</td>\n</tr>\n<tr>\n<td>\n<p>\n<span>分辨率</span><span></span>\n</p>\n</td>\n<td>\n<p>\n<span> 0.01 NTU</span>\n</p>\n</td>\n</tr>\n<tr>\n<td>\n<p>\n<span>零点漂移（</span><span>24h</span><span>）</span><span></span>\n</p>\n</td>\n<td>\n<p>\n<span> ±</span><span>3 %</span>\n</p>\n</td>\n</tr>\n<tr>\n<td>\n<p>\n<span>量程漂移（</span><span>24h</span><span>）</span><span></span>\n</p>\n</td>\n<td>\n<p>\n<span> ±</span><span>5 %</span>\n</p>\n</td>\n</tr>\n<tr>\n<td>\n<p>\n<span>线性误差</span><span></span>\n</p>\n</td>\n<td>\n<p>\n<span> ±</span><span>5%</span>\n</p>\n</td>\n</tr>\n<tr>\n<td>\n<p>\n<span>MTBF</span>\n</p>\n</td>\n<td>\n<p>\n<span> ≥</span><span>1440 h/</span><span>次</span><span></span>\n</p>\n</td>\n</tr>\n<tr>\n<td>\n<p>\n<span>防护等级</span><span></span>\n</p>\n</td>\n<td>\n<p>\n<span> IP68</span>\n</p>\n</td>\n</tr>\n<tr>\n<td>\n<p>\n<span>校准</span><span></span>\n</p>\n</td>\n<td>\n<p>\n<span> 两点</span><span>/</span><span>三点校准</span><span></span>\n</p>\n</td>\n</tr>\n<tr>\n<td>\n<p>\n<span>信号输出</span><span></span>\n</p>\n</td>\n<td>\n<p>\n<span> RS485</span><span></span>\n</p>\n</td>\n</tr>\n<tr>\n<td>\n<p>\n<span>外壳材质</span><span></span>\n</p>\n</td>\n<td>\n<p>\n<span> POM</span><span>材质</span><span></span>\n</p>\n</td>\n</tr>\n<tr>\n<td>\n<p>\n<span>安装方式</span><span></span>\n</p>\n</td>\n<td>\n<p>\n<span> 浸入式安装</span><span></span>\n</p>\n</td>\n</tr>\n</tbody>\n</table></div>",
+  "gallery": [
+   {
+    "src": "/spaq/media/ae2d4af7dcc644.webp",
+    "thumb": "/spaq/media/ae2d4af7dcc644-sm.webp"
+   }
+  ],
+  "sourceUrl": "https://www.spaq.com.cn/waterquality/info.aspx?itemid=271"
+ },
+ {
+  "id": "239",
+  "title": "叶绿素传感器",
+  "category": "estuary",
+  "categoryLabel": "入海口在线监测仪",
+  "subcategory": null,
+  "summary": "叶绿素传感器采用荧光法，测量过程中不会对细胞的生命活动造成干扰，内置温度传感器，可实现自动温度补偿，具有准确度高、检出限低、不受浊度和水中溶解性有机物的干扰等优势。传感器可用于野外、实验室、在线等场景，可用于岸...",
+  "cover": "/spaq/media/e9bd581133eb6c.webp",
+  "coverThumb": "/spaq/media/e9bd581133eb6c-sm.webp",
+  "introHtml": "<h3>产品简介：</h3>\n<p>叶绿素传感器采用荧光法，测量过程中不会对细胞的生命活动造成干扰，内置温度传感器，可实现自动温度补偿，具有准确度高、检出限低、不受浊度和水中溶解性有机物的干扰等优势。传感器可用于野外、实验室、在线等场景，可用于岸基、原位及走航测量，可集成于微型站、小型站、简易站、固定站、浮船、浮标等各类水质监测平台，适用于地表水、饮用水源地、海洋等水体的监测。</p>",
+  "contentHtml": "<p>\n<b><span>产品简介&gt;&gt;</span></b>\n</p>\n<blockquote>\n<p>\n<span>叶绿素传感器采用荧光法，测量过程中不会对细胞的生命活动造成干扰，内置温度传感器，可实现自动温度补偿，具有准确度高、检出限低、</span>\n</p>\n<p>\n<span>不受浊度和水中溶解性有机物的干扰等优势。传感器可用于野外、实验室、在线等场景，可用于岸基、原位及走航测量，可集成于微型站、</span>\n</p>\n<p>\n<span>小型站、简易站、固定站、浮船、浮标等各类水质监测平台，适用于地表水、饮用水源地、海洋等水体的监测。</span>\n</p>\n</blockquote>\n\n\n<p>\n<span><span><strong>技术参数</strong></span><span><strong>&gt;&gt;</strong></span></span><span></span>\n</p>\n<div class=\"spaq-table-wrap\"><table>\n<tbody>\n<tr>\n<td>\n<p>\n<span>测定原理</span><span></span>\n</p>\n</td>\n<td>\n<p>\n<span> 荧光法</span><span></span>\n</p>\n</td>\n</tr>\n<tr>\n<td>\n<p>\n<span>测定范围</span><span></span>\n</p>\n</td>\n<td>\n<p>\n<span> 0~500 μg/L</span>\n</p>\n</td>\n</tr>\n<tr>\n<td>\n<p>\n<span>准确度</span><span></span>\n</p>\n</td>\n<td>\n<p>\n<span> ±</span><span>3 %</span>\n</p>\n</td>\n</tr>\n<tr>\n<td>\n<p>\n<span>重复性</span><span></span>\n</p>\n</td>\n<td>\n<p>\n<span> ≤</span><span>2 %</span>\n</p>\n</td>\n</tr>\n<tr>\n<td>\n<p>\n<span>分辨率</span><span></span>\n</p>\n</td>\n<td>\n<p>\n<span> 0.01 μg/L</span>\n</p>\n</td>\n</tr>\n<tr>\n<td>\n<p>\n<span>检出限</span><span></span>\n</p>\n</td>\n<td>\n<p>\n<span> 0.05 μg/L</span>\n</p>\n</td>\n</tr>\n<tr>\n<td>\n<p>\n<span>MTBF</span>\n</p>\n</td>\n<td>\n<p>\n<span> ≥1440 h/</span><span>次</span><span></span>\n</p>\n</td>\n</tr>\n<tr>\n<td>\n<p>\n<span>防护等级</span><span></span>\n</p>\n</td>\n<td>\n<p>\n<span> IP68</span>\n</p>\n</td>\n</tr>\n<tr>\n<td>\n<p>\n<span>校准</span><span></span>\n</p>\n</td>\n<td>\n<p>\n<span> 单点</span><span>/</span><span>两点</span><span>/</span><span>三点校准</span><span></span>\n</p>\n</td>\n</tr>\n<tr>\n<td>\n<p>\n<span>外壳材质</span><span></span>\n</p>\n</td>\n<td>\n<p>\n<span> POM</span><span>材质</span><span></span>\n</p>\n</td>\n</tr>\n<tr>\n<td>\n<p>\n<span>信号输出</span><span></span>\n</p>\n</td>\n<td>\n<p>\n<span> RS485</span><span></span>\n</p>\n</td>\n</tr>\n<tr>\n<td>\n<p>\n<span>外壳材质</span><span></span>\n</p>\n</td>\n<td>\n<p>\n<span> POM</span><span>材质</span><span></span>\n</p>\n</td>\n</tr>\n<tr>\n<td>\n<p>\n<span>安装方式</span><span></span>\n</p>\n</td>\n<td>\n<p>\n<span> 浸入式安装</span><span></span>\n</p>\n</td>\n</tr>\n</tbody>\n</table></div>",
+  "gallery": [
+   {
+    "src": "/spaq/media/d1a508cd7f4411.webp",
+    "thumb": "/spaq/media/d1a508cd7f4411-sm.webp"
+   }
+  ],
+  "sourceUrl": "https://www.spaq.com.cn/waterquality/info.aspx?itemid=239"
+ },
+ {
+  "id": "272",
+  "title": "藻密度/总藻/蓝绿藻传感器",
+  "category": "estuary",
+  "categoryLabel": "入海口在线监测仪",
+  "subcategory": null,
+  "summary": "藻密度/总藻/蓝绿藻传感器采用荧光法，测量过程中不会对细胞的生命活动造成干扰，内置温度传感器，可实现自动温度补偿，具有准确度高、检出限低、不受浊度和水中溶解性有机物的干扰等优势。传感器可用于野外、实验室、在线等场...",
+  "cover": "/spaq/media/b8568e6ea91775.webp",
+  "coverThumb": "/spaq/media/b8568e6ea91775-sm.webp",
+  "introHtml": "<h3>产品简介：</h3>\n<p>藻密度/总藻/蓝绿藻传感器采用荧光法，测量过程中不会对细胞的生命活动造成干扰，内置温度传感器，可实现自动温度补偿，具有准确度高、检出限低、不受浊度和水中溶解性有机物的干扰等优势。传感器可用于野外、实验室、在线等场景，可用于岸基、原位及走航测量，可集成于微型站、小型站、简易站、固定站、浮船、浮标等各类水质监测平台，适用于地表水、饮用水源地、海洋等水体的监测。</p>",
+  "contentHtml": "<p>\n<span><strong> 产品介绍&gt;&gt;</strong></span>\n</p>\n<blockquote>\n<p>\n<span>藻密度</span><span>/</span><span>总藻</span><span>/</span><span>蓝绿藻传感器采用荧光法，测量过程中不会对细胞的生命活动造成干扰，内置温度传感器，可实现自动温度补偿，具有准确度高、</span>\n</p>\n<p>\n<span>检出限低、不受浊度和水中溶解性有机物的干扰等优势。传感器可用于野外、实验室、在线等场景，可用于岸基、原位及走航测量，可集成于微</span>\n</p>\n<p>\n<span>型站、小型站、简易站、固定站、浮船、浮标等各类水质监测平台，适用于地表水、饮用水源地、海洋等水体的监测。</span>\n</p>\n</blockquote>\n\n\n<blockquote>\n<p>\n<span><span><strong></strong></span></span><span><strong>技术参数</strong></span><span><strong>&gt;&gt;</strong></span>\n</p>\n</blockquote>\n<div class=\"spaq-table-wrap\"><table>\n<tbody>\n<tr>\n<td>\n<p>\n<span>测定原理</span><span></span>\n</p>\n</td>\n<td>\n<p>\n<span> 荧光法</span><span></span>\n</p>\n</td>\n</tr>\n<tr>\n<td>\n<p>\n<span>测定范围</span><span></span>\n</p>\n</td>\n<td>\n<p>\n<span> 0~200000 cells/mL</span>\n</p>\n</td>\n</tr>\n<tr>\n<td>\n<p>\n<span>准确度</span><span></span>\n</p>\n</td>\n<td>\n<p>\n<span> ±</span><span>3 %</span>\n</p>\n</td>\n</tr>\n<tr>\n<td>\n<p>\n<span>重复性</span><span></span>\n</p>\n</td>\n<td>\n<p>\n<span> ≤</span><span>2 %</span>\n</p>\n</td>\n</tr>\n<tr>\n<td>\n<p>\n<span>分辨率</span><span></span>\n</p>\n</td>\n<td>\n<p>\n<span> 1 cells/mL</span>\n</p>\n</td>\n</tr>\n<tr>\n<td>\n<p>\n<span>检出限</span><span></span>\n</p>\n</td>\n<td>\n<p>\n<span> ≤</span><span>200 cells/mL</span>\n</p>\n</td>\n</tr>\n<tr>\n<td>\n<p>\n<span>MTBF</span>\n</p>\n</td>\n<td>\n<p>\n<span> ≥1440 h/</span><span>次</span><span></span>\n</p>\n</td>\n</tr>\n<tr>\n<td>\n<p>\n<span>防护等级</span><span></span>\n</p>\n</td>\n<td>\n<p>\n<span> IP68</span>\n</p>\n</td>\n</tr>\n<tr>\n<td>\n<p>\n<span>校准</span><span></span>\n</p>\n</td>\n<td>\n<p>\n<span> 单点</span><span>/</span><span>两点</span><span>/</span><span>三点校准</span><span></span>\n</p>\n</td>\n</tr>\n<tr>\n<td>\n<p>\n<span>信号输出</span><span></span>\n</p>\n</td>\n<td>\n<p>\n<span> RS485</span><span></span>\n</p>\n</td>\n</tr>\n<tr>\n<td>\n<p>\n<span>外壳材质</span><span></span>\n</p>\n</td>\n<td>\n<p>\n<span> POM</span><span>材质</span><span></span>\n</p>\n</td>\n</tr>\n<tr>\n<td>\n<p>\n<span>安装方式</span><span></span>\n</p>\n</td>\n<td>\n<p>\n<span> 浸入式安装</span><span></span>\n</p>\n</td>\n</tr>\n</tbody>\n</table></div>\n<br/>",
+  "gallery": [
+   {
+    "src": "/spaq/media/d2f9e01372ebb8.webp",
+    "thumb": "/spaq/media/d2f9e01372ebb8-sm.webp"
+   }
+  ],
+  "sourceUrl": "https://www.spaq.com.cn/waterquality/info.aspx?itemid=272"
+ },
+ {
+  "id": "437",
+  "title": "TSTD-7103茶叶安全速测仪 ￥59800元/套",
+  "category": "food-safety",
+  "categoryLabel": "食品安全检测仪器",
+  "subcategory": {
+   "lcid": 70,
+   "label": "行业专业定制系列"
+  },
+  "summary": "TSTD-7103茶叶安全速测仪可快速检测各类茶叶中的有机氯农药、有机磷农药、菊酯类农药等项目。适用于白茶、岩茶。绿茶、红茶、花茶和乌龙茶等各种茶叶的现场快速定量检测使用。",
+  "cover": "/spaq/media/145026106c0b5c.webp",
+  "coverThumb": "/spaq/media/145026106c0b5c-sm.webp",
+  "introHtml": "<h3>产品简介：</h3>\n<p>TSTD-7103茶叶安全速测仪可快速检测各类茶叶中的有机氯农药、有机磷农药、菊酯类农药等项目。适用于白茶、岩茶。绿茶、红茶、花茶和乌龙茶等各种茶叶的现场快速定量检测使用。</p>",
+  "contentHtml": "<p>\n<b>【</b><b>技术参数</b><b>】</b>\n</p>\n<p> \n 1. <span>基本概述：箱仪一体化，采用防水、抗压、防撞击、防腐蚀箱体设计，可手提、满足车载环境、无电源环境以及户外检测需求</span>。 \n</p>\n<p> \n 2. <span>▲</span><span>屏幕：</span>10.1<span>英寸以上高清全视角</span><span>IPS</span><span>屏，电容屏，分辨率</span><span>1920*1200</span><span>，可拆卸式电容屏设计，可移动屏幕通过蓝牙实现无线控制</span>。 \n</p>\n<p> \n 3. ★<span>输入方式：电容屏、触摸输入、支持多点触控</span>。 \n</p>\n<p> \n 4. ★<span>操作系统：</span>Android 4.0<span>以上</span>。 \n</p>\n<p> \n 5. <span>运行内存：</span>3GB<span>，存储容量</span><span>3</span>2G。 \n</p>\n<p> \n 6. <span>▲</span><span>现场取证功能：仪器具有</span>500<span>万以上防抖、自动对焦高清摄像头，对检测实样进行现场拍照取证</span>。 \n</p>\n<p> \n 7. ★<span>打印：内置微型热敏打印机，可随时打印检测结果</span>。 \n</p>\n<p> \n 8. <span>接口：</span>USB A<span>型接口、</span><span>USB B</span><span>型接口、</span><span>RS232</span><span>接口、</span><span>SD</span><span>接口、</span><span>SIM</span><span>卡插槽、以太网口</span>。 \n</p>\n<p> \n 9. <span>通讯接口：</span>WIFI<span>、蓝牙通讯接口、</span><span>3G/4G</span><span>模块，保证移动数据传输，内置</span><span>GPS</span><span>精准定位</span>。 \n</p>\n<p> \n 10. <span>内置大容量可充电锂电池，可连续工作</span>5<span>小时以上</span>。 \n</p>\n<p> \n 11. <span>▲</span><span>仪器具有蓝牙状态指示灯、电池电量指示灯</span>。 \n</p>\n<p> \n 12. <span>★</span><span>仪器轻巧便携，所有的检测模块共用电源、屏幕、插口等，集成度高。</span>\n</p>\n<p> \n 13. <span>★</span><span>模块更换快速，直接软件界面点击相应的模块，即切换成功，无需更换硬件。</span>\n</p>\n<p> \n 14. 仪器<span>检测仓上方有盖子保护。</span>\n</p>\n<p> \n 15. <span>▲</span><span>仪器包含分光光度模块、胶体金卡检测模块等，技术指标如下：</span>\n</p>\n<p> \n 15.1<span>分光光度检测模块指标如下：</span>\n</p>\n<p> \n 1) ★<span>检测通道数：</span>≥10通道，且可实现至少10通道同时检测；<span>；</span>\n</p>\n<p> \n 2) <span>光源：分立固态高亮度</span>LED<span>光源，</span><span>400-760 nm</span><span>多波长满足不同项目检测需要；</span>\n</p>\n<p> \n 3) <span>吸光度范围：</span>0.000<span>～</span><span>3.500 Abs</span><span>；</span>\n</p>\n<p> \n 4) <span>透射比示值误差：</span><span>≤1.5%</span><span>；</span>\n</p>\n<p> \n 5) <span>透射比重复性：</span><span>≤0.5%</span><span>；</span>\n</p>\n<p> \n 6) <span>光电流稳定度：</span><span>≤0.2%</span>。 \n</p>\n<p> \n 15.<span>2</span><span>▲</span>胶体金<span>模块指标如下：</span>\n</p>\n<p> \n 1) <span>检测通道数：</span>≥2<span>通道</span>，平行式<span>插入；</span>\n</p>\n<p> \n 2) <span>光源：</span>LED <span>，波长：</span><span>495~530nm</span><span>；</span>\n</p>\n<p> \n 3) <span>检测方式：采用</span>CMOS<span>侦测器，自动智能扫描分析；</span>\n</p>\n<p> \n 4) <span>检测功能：支持胶体金卡</span>和干式试纸<span>；</span>\n</p>\n<p> \n 5) <span>检测方式：拍照成像并保存，将检测结果以数字化形式显示，并可根据参考限值自动判断检测结果；</span>\n</p>\n<p> \n 6) <span>检测仓可升降，</span><span>通道口可遮挡，避免使用后卡片遗留</span><span>于仪器上</span><span>；避免闲置时通道内混入异物；</span>\n</p>\n<p> \n 16. <span>设备具备检测项目扩展功能，必要时可进行升级。</span>\n</p>\n<p> \n 17. <span>检测项目配备操作视频、操作流程，方便操作人员边操作边学习。</span>\n</p>\n<p>\n<span>检测数据直接上传至监管平台，无需中转站，方便、快捷，便于大数据分析。</span><b></b>\n</p>\n<p>\n<b>【检测项目】</b><b></b>\n</p>\n<p> \n 有机磷、有机氯、拟除虫菊酯<b></b>\n</p>\n<p>\n<b>【适用样品】</b><b></b>\n</p>\n<p> \n 白茶、绿茶、红茶、花茶和乌龙茶等各种茶叶茶青、干茶 \n</p>\n<p>\n<b>【检测条件】</b><b></b>\n</p>\n<p> \n 适用于非专业人员现场快速检测，无须特殊实验条件 \n</p>\n<p>\n<b>【技术参数】</b><b></b>\n</p>\n<p> \n ― 有机磷检出限0.<span>2</span>mg/kg \n</p>\n<p> \n ― <span>拟除虫菊酯检出限：</span>0.<span>5</span>mg/kg<b></b>\n</p>\n<p> \n ― 有机氯<span>检出限：</span>0.<span>2</span>mg/kg<b></b>\n</p>",
+  "gallery": [
+   {
+    "src": "/spaq/media/219be4acce4759.webp",
+    "thumb": "/spaq/media/219be4acce4759-sm.webp"
+   }
+  ],
+  "sourceUrl": "https://www.spaq.com.cn/FoodSafety/info.aspx?itemid=437"
+ },
+ {
+  "id": "378",
+  "title": "食品安全综合分析仪（检察院专用）",
+  "category": "food-safety",
+  "categoryLabel": "食品安全检测仪器",
+  "subcategory": {
+   "lcid": 70,
+   "label": "行业专业定制系列"
+  },
+  "summary": "食品安全综合分析仪（检察院专用）将干化学分析、湿法比色、免疫层析、阳极溶出等多种分析技术有机整合，针对社会关注的食品安全热点、难点问题及食物链中的关键控制点而研发的创新性设备。整机配备可视化、信息化平台，为检察...",
+  "cover": "/spaq/media/2d895537621a52.webp",
+  "coverThumb": "/spaq/media/2d895537621a52-sm.webp",
+  "introHtml": "<h3>产品简介：</h3>\n<p>食品安全综合分析仪（检察院专用）将干化学分析、湿法比色、免疫层析、阳极溶出等多种分析技术有机整合，针对社会关注的食品安全热点、难点问题及食物链中的关键控制点而研发的创新性设备。整机配备可视化、信息化平台，为检察院量身定做，融入多项专利技术，配套检测方法获得中国分析测试协会CAIA标准立项，并通过多家权威检测机构的复核验证。</p>",
+  "contentHtml": "<img alt=\"\" class=\"spaq-richtext-img\" decoding=\"async\" loading=\"lazy\" src=\"/spaq/media/25b2c669293fd2.webp\"/>",
+  "gallery": [
+   {
+    "src": "/spaq/media/0d89973d4feb08.webp",
+    "thumb": "/spaq/media/0d89973d4feb08-sm.webp"
+   }
+  ],
+  "sourceUrl": "https://www.spaq.com.cn/FoodSafety/info.aspx?itemid=378"
+ },
+ {
+  "id": "377",
+  "title": "便携式食品安全分析仪（公安系统专用）",
+  "category": "food-safety",
+  "categoryLabel": "食品安全检测仪器",
+  "subcategory": {
+   "lcid": 70,
+   "label": "行业专业定制系列"
+  },
+  "summary": "分析仪采用防水、抗压、防撞击、防腐蚀一体化机箱设计，具有功能全面、精准快速、操作简单、便携坚固等特点，满足公安机关实战需求，用于食药样品中有毒有害物质的快速筛查。",
+  "cover": "/spaq/media/3ec64368e7746a.webp",
+  "coverThumb": "/spaq/media/3ec64368e7746a-sm.webp",
+  "introHtml": "<h3>产品简介：</h3>\n<p>分析仪采用防水、抗压、防撞击、防腐蚀一体化机箱设计，具有功能全面、精准快速、操作简单、便携坚固等特点，满足公安机关实战需求，用于食药样品中有毒有害物质的快速筛查。</p>",
+  "contentHtml": "<img alt=\"\" class=\"spaq-richtext-img\" decoding=\"async\" loading=\"lazy\" src=\"/spaq/media/057ce90d874ad5.webp\"/>",
+  "gallery": [
+   {
+    "src": "/spaq/media/9f7d05c1989148.webp",
+    "thumb": "/spaq/media/9f7d05c1989148-sm.webp"
+   }
+  ],
+  "sourceUrl": "https://www.spaq.com.cn/FoodSafety/info.aspx?itemid=377"
+ },
+ {
+  "id": "376",
+  "title": "多功能食品安全分析仪（海关专用）",
+  "category": "food-safety",
+  "categoryLabel": "食品安全检测仪器",
+  "subcategory": {
+   "lcid": 70,
+   "label": "行业专业定制系列"
+  },
+  "summary": "多功能食品安全分析仪（海关专用）适用于海关系统针对出入境食品中有毒有害物质的检测，整机一体化便携式设计，集成干式农残、湿法比色和胶体金免疫层析检测模块，适应多条件下的现场检测。在海关系统中应用食品行业标准和快...",
+  "cover": "/spaq/media/310f9ed5854c5e.webp",
+  "coverThumb": "/spaq/media/310f9ed5854c5e-sm.webp",
+  "introHtml": "<h3>产品简介：</h3>\n<p>多功能食品安全分析仪（海关专用）适用于海关系统针对出入境食品中有毒有害物质的检测，整机一体化便携式设计，集成干式农残、湿法比色和胶体金免疫层析检测模块，适应多条件下的现场检测。在海关系统中应用食品行业标准和快检技术进行依法把关为维护国家经济利益和安全提供了技术支撑。</p>",
+  "contentHtml": "<img alt=\"\" class=\"spaq-richtext-img\" decoding=\"async\" loading=\"lazy\" src=\"/spaq/media/7c61c06aba5403.webp\"/>",
+  "gallery": [
+   {
+    "src": "/spaq/media/da4300193becfe.webp",
+    "thumb": "/spaq/media/da4300193becfe-sm.webp"
+   }
+  ],
+  "sourceUrl": "https://www.spaq.com.cn/FoodSafety/info.aspx?itemid=376"
+ },
+ {
+  "id": "375",
+  "title": "食品安全快速检测仪（高校科研教学专用）",
+  "category": "food-safety",
+  "categoryLabel": "食品安全检测仪器",
+  "subcategory": {
+   "lcid": 70,
+   "label": "行业专业定制系列"
+  },
+  "summary": "食品安全快速检测仪采用精密光电分析系统，创新性开发化学与生化分析方法，全方位配合高校开展科研工作，进行准确、高效、低成本的快速检测。",
+  "cover": "/spaq/media/d0fc7761b3ff41.webp",
+  "coverThumb": "/spaq/media/d0fc7761b3ff41-sm.webp",
+  "introHtml": "<h3>产品简介：</h3>\n<p>食品安全快速检测仪采用精密光电分析系统，创新性开发化学与生化分析方法，全方位配合高校开展科研工作，进行准确、高效、低成本的快速检测。</p>",
+  "contentHtml": "<img alt=\"\" class=\"spaq-richtext-img\" decoding=\"async\" loading=\"lazy\" src=\"/spaq/media/10cdb960428fec.webp\"/>",
+  "gallery": [
+   {
+    "src": "/spaq/media/87f5b6c010d4dd.webp",
+    "thumb": "/spaq/media/87f5b6c010d4dd-sm.webp"
+   }
+  ],
+  "sourceUrl": "https://www.spaq.com.cn/FoodSafety/info.aspx?itemid=375"
+ },
+ {
+  "id": "374",
+  "title": "食品安全多功能检测仪（农批市场专用）",
+  "category": "food-safety",
+  "categoryLabel": "食品安全检测仪器",
+  "subcategory": {
+   "lcid": 70,
+   "label": "行业专业定制系列"
+  },
+  "summary": "食品安全多功能检测仪集成分光光度法、干式化学法、胶体金法等多种检测分析技术，成功实现一机多用的高效益。具有功能齐全、精准快速、操作简单、便携坚固等特点，全面满足农批市场多种样品（涵盖农产品、水产品、猪肉、各种干活...",
+  "cover": "/spaq/media/6e7123302b75ca.webp",
+  "coverThumb": "/spaq/media/6e7123302b75ca-sm.webp",
+  "introHtml": "<h3>产品简介：</h3>\n<p>食品安全多功能检测仪集成分光光度法、干式化学法、胶体金法等多种检测分析技术，成功实现一机多用的高效益。具有功能齐全、精准快速、操作简单、便携坚固等特点，全面满足农批市场多种样品（涵盖农产品、水产品、猪肉、各种干活、调味品等）的快速检测需求。</p>",
+  "contentHtml": "<img alt=\"\" class=\"spaq-richtext-img\" decoding=\"async\" loading=\"lazy\" src=\"/spaq/media/cf347550620cac.webp\"/>",
+  "gallery": [
+   {
+    "src": "/spaq/media/6f5f0286086430.webp",
+    "thumb": "/spaq/media/6f5f0286086430-sm.webp"
+   }
+  ],
+  "sourceUrl": "https://www.spaq.com.cn/FoodSafety/info.aspx?itemid=374"
+ },
+ {
+  "id": "373",
+  "title": "手持式执法检测仪（市场监管专用）",
+  "category": "food-safety",
+  "categoryLabel": "食品安全检测仪器",
+  "subcategory": {
+   "lcid": 70,
+   "label": "行业专业定制系列"
+  },
+  "summary": "手持式执法检测仪集成分光光度、胶体金/干式试纸检测模块，用于检测蔬菜、水果、畜禽、禽蛋、养殖水产品中农药残留、兽药残留、非法添加剂等项目。仪器体积小，重量轻，手持式一体化设计理念，检测速度快，试剂操作简单，测量准确度...",
+  "cover": "/spaq/media/74659d80e31680.webp",
+  "coverThumb": "/spaq/media/74659d80e31680-sm.webp",
+  "introHtml": "<h3>产品简介：</h3>\n<p>手持式执法检测仪集成分光光度、胶体金/干式试纸检测模块，用于检测蔬菜、水果、畜禽、禽蛋、养殖水产品中农药残留、兽药残留、非法添加剂等项目。仪器体积小，重量轻，手持式一体化设计理念，检测速度快，试剂操作简单，测量准确度高，并且能够保证系统软件的兼容性和数据的安全性，满足方便执法人员随时携带，现场快速执法。</p>",
+  "contentHtml": "<img alt=\"\" class=\"spaq-richtext-img\" decoding=\"async\" loading=\"lazy\" src=\"/spaq/media/67180adf29caad.webp\"/>",
+  "gallery": [
+   {
+    "src": "/spaq/media/107af42ec37bf2.webp",
+    "thumb": "/spaq/media/107af42ec37bf2-sm.webp"
+   }
+  ],
+  "sourceUrl": "https://www.spaq.com.cn/FoodSafety/info.aspx?itemid=373"
+ },
+ {
+  "id": "372",
+  "title": "康熙银针",
+  "category": "food-safety",
+  "categoryLabel": "食品安全检测仪器",
+  "subcategory": {
+   "lcid": 69,
+   "label": "油类质量监测系列"
+  },
+  "summary": "康熙银针团队联合厦门大学化学专家和浙江大学数学科学家，基于20年的食品安全科研及对食用油复杂成分的大量数据研究，创新性地结合分析科学与数学建模技术，开发出对食用油健康因子、风险因子实现快速准确检测的小型智能...",
+  "cover": "/spaq/media/93273f94a566fd.webp",
+  "coverThumb": "/spaq/media/93273f94a566fd-sm.webp",
+  "introHtml": "<h3>产品简介：</h3>\n<p>康熙银针团队联合厦门大学化学专家和浙江大学数学科学家，基于20年的食品安全科研及对食用油复杂成分的大量数据研究，创新性地结合分析科学与数学建模技术，开发出对食用油健康因子、风险因子实现快速准确检测的小型智能分析仪器。</p>",
+  "contentHtml": "<img alt=\"\" class=\"spaq-richtext-img\" decoding=\"async\" loading=\"lazy\" src=\"/spaq/media/cee0109e2e94e8.webp\"/>",
+  "gallery": [
+   {
+    "src": "/spaq/media/f1f7404f4ceba1.webp",
+    "thumb": "/spaq/media/f1f7404f4ceba1-sm.webp"
+   }
+  ],
+  "sourceUrl": "https://www.spaq.com.cn/FoodSafety/info.aspx?itemid=372"
+ },
+ {
+  "id": "371",
+  "title": "劣质油监测仪",
+  "category": "food-safety",
+  "categoryLabel": "食品安全检测仪器",
+  "subcategory": {
+   "lcid": 69,
+   "label": "油类质量监测系列"
+  },
+  "summary": "劣质油检测仪通过对食用油在加工、存储、使用等过程中产生的食用油复杂特征物进行检测分析，从而实现食用油品质的快速筛查。可有效减少劣质油流入餐桌的现象，保障消费者餐饮安全。",
+  "cover": "/spaq/media/ab06aedcd01539.webp",
+  "coverThumb": "/spaq/media/ab06aedcd01539-sm.webp",
+  "introHtml": "<h3>产品简介：</h3>\n<p>劣质油检测仪通过对食用油在加工、存储、使用等过程中产生的食用油复杂特征物进行检测分析，从而实现食用油品质的快速筛查。可有效减少劣质油流入餐桌的现象，保障消费者餐饮安全。</p>",
+  "contentHtml": "<img alt=\"\" class=\"spaq-richtext-img\" decoding=\"async\" loading=\"lazy\" src=\"/spaq/media/7cc5625f1f0ac9.webp\"/>",
+  "gallery": [
+   {
+    "src": "/spaq/media/a659937ceb1830.webp",
+    "thumb": "/spaq/media/a659937ceb1830-sm.webp"
+   }
+  ],
+  "sourceUrl": "https://www.spaq.com.cn/FoodSafety/info.aspx?itemid=371"
+ },
+ {
+  "id": "370",
+  "title": "食用油质量安全检测仪",
+  "category": "food-safety",
+  "categoryLabel": "食品安全检测仪器",
+  "subcategory": {
+   "lcid": 69,
+   "label": "油类质量监测系列"
+  },
+  "summary": "食用油质量安全检测仪采用先进的光学技术和紧密的数学算法，建立逻辑分析系统，对反复使用的油品或掺伪劣质油中极性组分、黄曲霉毒素B1、苯并芘、酸价、过氧化值等特征项目逐一检测，实现对食用油品质的多指标鉴定。",
+  "cover": "/spaq/media/3f8cbc48d6a389.webp",
+  "coverThumb": "/spaq/media/3f8cbc48d6a389-sm.webp",
+  "introHtml": "<h3>产品简介：</h3>\n<p>食用油质量安全检测仪采用先进的光学技术和紧密的数学算法，建立逻辑分析系统，对反复使用的油品或掺伪劣质油中极性组分、黄曲霉毒素B1、苯并芘、酸价、过氧化值等特征项目逐一检测，实现对食用油品质的多指标鉴定。</p>",
+  "contentHtml": "<img alt=\"\" class=\"spaq-richtext-img\" decoding=\"async\" loading=\"lazy\" src=\"/spaq/media/568666a30bffc1.webp\"/>",
+  "gallery": [
+   {
+    "src": "/spaq/media/5118d7b50a5b06.webp",
+    "thumb": "/spaq/media/5118d7b50a5b06-sm.webp"
+   }
+  ],
+  "sourceUrl": "https://www.spaq.com.cn/FoodSafety/info.aspx?itemid=370"
+ },
+ {
+  "id": "369",
+  "title": "粮食重金属快速检测仪（政采版）",
+  "category": "food-safety",
+  "categoryLabel": "食品安全检测仪器",
+  "subcategory": {
+   "lcid": 68,
+   "label": "粮食质量检测系列"
+  },
+  "summary": "粮食重金属快速检测仪是一款应用于粮食中重金属污染以及陈化粮等重点污染项目筛查检测的便携式快检设备。仪器内置包含但不限于分光光度模块、电化学模块、内嵌式数字化管理模块、无线通讯模块等，实现检测数据归集，并实时...",
+  "cover": "/spaq/media/5a7cb0acc3ebe6.webp",
+  "coverThumb": "/spaq/media/5a7cb0acc3ebe6-sm.webp",
+  "introHtml": "<h3>产品简介：</h3>\n<p>粮食重金属快速检测仪是一款应用于粮食中重金属污染以及陈化粮等重点污染项目筛查检测的便携式快检设备。仪器内置包含但不限于分光光度模块、电化学模块、内嵌式数字化管理模块、无线通讯模块等，实现检测数据归集，并实时上传至监管信息平台。仪器体积小、便携、准确性高、重复性好、性价比高、操作简单快速，获得用户的一致认可。</p>",
+  "contentHtml": "<img alt=\"\" class=\"spaq-richtext-img\" decoding=\"async\" loading=\"lazy\" src=\"/spaq/media/a59b7a4d7d59c4.webp\"/>",
+  "gallery": [
+   {
+    "src": "/spaq/media/efd899f1adcbda.webp",
+    "thumb": "/spaq/media/efd899f1adcbda-sm.webp"
+   }
+  ],
+  "sourceUrl": "https://www.spaq.com.cn/FoodSafety/info.aspx?itemid=369"
+ },
+ {
+  "id": "368",
+  "title": "粮食重金属快速检测仪（企业版）",
+  "category": "food-safety",
+  "categoryLabel": "食品安全检测仪器",
+  "subcategory": {
+   "lcid": 68,
+   "label": "粮食质量检测系列"
+  },
+  "summary": "粮食重金属快速检测仪采用阳极溶出伏安法（ASV），配备先进的萃取降解方法，可高效快速萃取出大米中重金属元素，无需其他处理，可直接上机检测。广泛应用于铅、砷、汞、镉、锌、铜、铬等多种重金属的检测。",
+  "cover": "/spaq/media/1dd948a7edb865.webp",
+  "coverThumb": "/spaq/media/1dd948a7edb865-sm.webp",
+  "introHtml": "<h3>产品简介：</h3>\n<p>粮食重金属快速检测仪采用阳极溶出伏安法（ASV），配备先进的萃取降解方法，可高效快速萃取出大米中重金属元素，无需其他处理，可直接上机检测。广泛应用于铅、砷、汞、镉、锌、铜、铬等多种重金属的检测。</p>",
+  "contentHtml": "<img alt=\"\" class=\"spaq-richtext-img\" decoding=\"async\" loading=\"lazy\" src=\"/spaq/media/38ff712e2f3c40.webp\"/>",
+  "gallery": [
+   {
+    "src": "/spaq/media/0189cec3713d62.webp",
+    "thumb": "/spaq/media/0189cec3713d62-sm.webp"
+   }
+  ],
+  "sourceUrl": "https://www.spaq.com.cn/FoodSafety/info.aspx?itemid=368"
+ },
+ {
+  "id": "367",
+  "title": "食用农产品快速检测仪",
+  "category": "food-safety",
+  "categoryLabel": "食品安全检测仪器",
+  "subcategory": {
+   "lcid": 67,
+   "label": "农产品/水产品质量安全"
+  },
+  "summary": "食用农产品快速检测仪具有内嵌式数字化管理模块、分光光度检测模块、干式农残检测模块、胶体金免疫层析检测模块、智能定位模块、无线通讯等模块，整机一体化便携式设计，不插拔检测模块即可实现所有项目的快速检测、数据归集...",
+  "cover": "/spaq/media/e00d39b2d714ac.webp",
+  "coverThumb": "/spaq/media/e00d39b2d714ac-sm.webp",
+  "introHtml": "<h3>产品简介：</h3>\n<p>食用农产品快速检测仪具有内嵌式数字化管理模块、分光光度检测模块、干式农残检测模块、胶体金免疫层析检测模块、智能定位模块、无线通讯等模块，整机一体化便携式设计，不插拔检测模块即可实现所有项目的快速检测、数据归集与实时上传。该款设备广泛应用于食用农产品中农药残留、兽药残留、非法添加物、真菌毒素等项目的快速检测。</p>",
+  "contentHtml": "<img alt=\"\" class=\"spaq-richtext-img\" decoding=\"async\" loading=\"lazy\" src=\"/spaq/media/6956b80891d261.webp\"/>",
+  "gallery": [
+   {
+    "src": "/spaq/media/54f6a47b9ce31e.webp",
+    "thumb": "/spaq/media/54f6a47b9ce31e-sm.webp"
+   }
+  ],
+  "sourceUrl": "https://www.spaq.com.cn/FoodSafety/info.aspx?itemid=367"
+ },
+ {
+  "id": "366",
+  "title": "农药残留快速检测仪",
+  "category": "food-safety",
+  "categoryLabel": "食品安全检测仪器",
+  "subcategory": {
+   "lcid": 67,
+   "label": "农产品/水产品质量安全"
+  },
+  "summary": "农药残留快速检测仪应用于果蔬等农产品中有机磷和氨基甲酸酯类农药残留的快速检测，采用微电脑控制，实时控温，无需专人监督，保证反应在稳定温度进行，检测快速简单。",
+  "cover": "/spaq/media/aac2aa5415248a.webp",
+  "coverThumb": "/spaq/media/aac2aa5415248a-sm.webp",
+  "introHtml": "<h3>产品简介：</h3>\n<p>农药残留快速检测仪应用于果蔬等农产品中有机磷和氨基甲酸酯类农药残留的快速检测，采用微电脑控制，实时控温，无需专人监督，保证反应在稳定温度进行，检测快速简单。</p>",
+  "contentHtml": "<img alt=\"\" class=\"spaq-richtext-img\" decoding=\"async\" loading=\"lazy\" src=\"/spaq/media/4e27a2cfaebe56.webp\"/>",
+  "gallery": [
+   {
+    "src": "/spaq/media/45867bd02143d9.webp",
+    "thumb": "/spaq/media/45867bd02143d9-sm.webp"
+   }
+  ],
+  "sourceUrl": "https://www.spaq.com.cn/FoodSafety/info.aspx?itemid=366"
+ },
+ {
+  "id": "365",
+  "title": "兽药残留快速检测仪",
+  "category": "food-safety",
+  "categoryLabel": "食品安全检测仪器",
+  "subcategory": {
+   "lcid": 67,
+   "label": "农产品/水产品质量安全"
+  },
+  "summary": "兽药残留快速检测仪采用多通道胶体金检测法，可以快速检测肉类、水产品中的兽药残留，该款产品支持多通道、多联卡，适应市场发展趋势。",
+  "cover": "/spaq/media/a9201e479b2d8f.webp",
+  "coverThumb": "/spaq/media/a9201e479b2d8f-sm.webp",
+  "introHtml": "<h3>产品简介：</h3>\n<p>兽药残留快速检测仪采用多通道胶体金检测法，可以快速检测肉类、水产品中的兽药残留，该款产品支持多通道、多联卡，适应市场发展趋势。</p>",
+  "contentHtml": "<img alt=\"\" class=\"spaq-richtext-img\" decoding=\"async\" loading=\"lazy\" src=\"/spaq/media/ce970e4155d703.webp\"/>",
+  "gallery": [
+   {
+    "src": "/spaq/media/aadecc5ad7e7a9.webp",
+    "thumb": "/spaq/media/aadecc5ad7e7a9-sm.webp"
+   }
+  ],
+  "sourceUrl": "https://www.spaq.com.cn/FoodSafety/info.aspx?itemid=365"
+ },
+ {
+  "id": "364",
+  "title": "水质重金属分析仪",
+  "category": "food-safety",
+  "categoryLabel": "食品安全检测仪器",
+  "subcategory": {
+   "lcid": 67,
+   "label": "农产品/水产品质量安全"
+  },
+  "summary": "水质重金属分析仪是由斯坦道公司与厦门大学合作研发，采用电化学、比色联合等检测技术，实现对水质中常见的各类重金属、理化指标、毒理学指标的快速检测。仪器可配合水质分析实验进行水样的快速筛查，与实验室分析仪器形成有...",
+  "cover": "/spaq/media/3fc9a026a7b9ed.webp",
+  "coverThumb": "/spaq/media/3fc9a026a7b9ed-sm.webp",
+  "introHtml": "<h3>产品简介：</h3>\n<p>水质重金属分析仪是由斯坦道公司与厦门大学合作研发，采用电化学、比色联合等检测技术，实现对水质中常见的各类重金属、理化指标、毒理学指标的快速检测。仪器可配合水质分析实验进行水样的快速筛查，与实验室分析仪器形成有效互补，节约检测时间和成本。广泛应用于饮用水、地表水等的快速检测。</p>",
+  "contentHtml": "<img alt=\"\" class=\"spaq-richtext-img\" decoding=\"async\" loading=\"lazy\" src=\"/spaq/media/b6880ceb3300ff.webp\"/>",
+  "gallery": [
+   {
+    "src": "/spaq/media/02c5869364e2fd.webp",
+    "thumb": "/spaq/media/02c5869364e2fd-sm.webp"
+   }
+  ],
+  "sourceUrl": "https://www.spaq.com.cn/FoodSafety/info.aspx?itemid=364"
+ },
+ {
+  "id": "363",
+  "title": "食品安全快速检测箱",
+  "category": "food-safety",
+  "categoryLabel": "食品安全检测仪器",
+  "subcategory": {
+   "lcid": 67,
+   "label": "农产品/水产品质量安全"
+  },
+  "summary": "食品安全快速检测箱外型小巧、庄重大方、内部布局整齐合理，携带方便。检测箱可用于快速检测药品、化妆品、保健品及食品中的问题指标。项目包括有机磷及氨基甲酸酯类、甲醛、吊白块、亚硝酸盐、二氧化硫、瘦肉精三项等。",
+  "cover": "/spaq/media/cfdcd041057425.webp",
+  "coverThumb": "/spaq/media/cfdcd041057425-sm.webp",
+  "introHtml": "<h3>产品简介：</h3>\n<p>食品安全快速检测箱外型小巧、庄重大方、内部布局整齐合理，携带方便。检测箱可用于快速检测药品、化妆品、保健品及食品中的问题指标。项目包括有机磷及氨基甲酸酯类、甲醛、吊白块、亚硝酸盐、二氧化硫、瘦肉精三项等。</p>",
+  "contentHtml": "<img alt=\"\" class=\"spaq-richtext-img\" decoding=\"async\" loading=\"lazy\" src=\"/spaq/media/598df7ef0d2399.webp\"/>",
+  "gallery": [
+   {
+    "src": "/spaq/media/53d23223ea11c6.webp",
+    "thumb": "/spaq/media/53d23223ea11c6-sm.webp"
+   }
+  ],
+  "sourceUrl": "https://www.spaq.com.cn/FoodSafety/info.aspx?itemid=363"
+ }
+]

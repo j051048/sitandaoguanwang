@@ -1,0 +1,99 @@
+name: Website checks
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: website-checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      NEXT_TELEMETRY_DISABLED: '1'
+      NEXT_PUBLIC_SITE_URL: http://localhost:3399
+      SITE_INDEXABLE: 'false'
+      # An intentionally unconfigured CMS uses committed preview content.
+      # This job does not migrate, seed, submit enquiries or contact a live database.
+      DATABASE_URL: ''
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.5'
+          cache: npm
+      - name: Install locked dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Generate Next.js route types
+        run: npx --no-install next typegen
+      - name: Verify generated types, original route and static derivatives
+        run: |
+          npm run generate:types
+          git diff --exit-code -- src/payload-types.ts
+          test -s 'src/app/api/media/original/[id]/route.ts'
+          node scripts/image-variants.mjs --check
+      - name: Check TypeScript
+        run: npm run check
+      - name: Run unit tests
+        run: npm test
+      - name: Lint maintainable sources
+        run: npm run lint
+      - name: Enforce core coverage baseline
+        run: npm run test:coverage
+      - name: Verify content and local assets
+        run: npm run verify:content
+      - name: Audit production dependencies
+        run: npm audit --omit=dev
+      - name: Build static preview
+        env:
+          ALLOW_NON_PUBLIC_BUILD: 'true'
+        run: npm run build
+
+      - name: Verify the built public pages
+        env:
+          SMOKE_STATIC: 'true'
+          SMOKE_EXPECT_INDEXABLE: 'false'
+          SMOKE_EXPECT_DEFAULTS: 'true'
+          SMOKE_BASE_URL: http://127.0.0.1:3400
+        run: |
+          npx --no-install playwright install --with-deps chromium
+          npx --no-install next start -H 127.0.0.1 -p 3400 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          curl --retry 15 --retry-delay 1 --retry-connrefused --fail --silent --output /dev/null "$SMOKE_BASE_URL/"
+          npm run verify:release
+
+  isolated-backend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      NEXT_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.5'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npx --no-install playwright install --with-deps chromium
+      - name: Verify fresh and upgraded schema, CMS, browser flows, release and P1 on loopback
+        env:
+          SELF_HOSTED_IMAGES: '1'
+          NEXT_PUBLIC_SCHOOL_SELECTOR: '1'
+          SCHEDULED_PUBLISH_ENABLED: 'true'
+          ZHZ_VERIFY_BUILD: '1'
+          GIT_COMMIT_SHA: ${{ github.sha }}
+        run: npm run verify:backend -- --browser
