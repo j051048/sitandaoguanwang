@@ -975,7 +975,7 @@
      reserves several in-flow shadow layers. In our grid we let the slot place
      the lens instead, so the instrument stays planted and only the glass
      surface + SVG refraction remain. */
-  body.public-site .hero-telemetry-slot > :not(.hero-glass-root) {
+  body.public-site .hero-telemetry-slot > :not(.hero-glass-root):not(.hero-glass-fallback) {
     display: none !important;
   }
 
@@ -1023,6 +1023,32 @@
     z-index: 1;
     width: 100%;
     color: #f2fbff;
+  }
+
+  /* Static, zero-JS glass surface for phones/tablets/reduced-motion and while
+     the desktop enhancement chunk loads. Same geometry as the LiquidGlass surface. */
+  body.public-site .hero-glass-fallback {
+    position: relative;
+    width: 100%;
+    padding: 24px 26px;
+    overflow: hidden;
+    box-sizing: border-box;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    border-radius: 28px;
+    background:
+      linear-gradient(140deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.03) 42%, rgba(126, 221, 236, 0.08)),
+      linear-gradient(135deg, rgba(9, 38, 60, 0.76), rgba(8, 44, 66, 0.58) 55%, rgba(22, 72, 92, 0.52));
+    box-shadow:
+      0 34px 72px -30px rgba(0, 10, 20, 0.72),
+      inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  }
+
+  body.public-site .hero-glass-fallback::before {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, rgba(255, 255, 255, 0.08), transparent 34%);
+    content: "";
+    pointer-events: none;
   }
 
   body.public-site .hero-glass__top {
@@ -1457,8 +1483,14 @@
     border-radius: inherit;
     background: linear-gradient(90deg, #0b4f9c, #28b8ce);
     content: "";
-    transform: scaleX(var(--carousel-progress, 0));
+    transform: scaleX(0);
     transform-origin: left center;
+    animation: puCarouselProgress 6s linear forwards;
+  }
+
+  body.public-site .application-carousel[data-paused="true"] .application-dot[aria-current="true"]::after {
+    animation: none;
+    transform: scaleX(0);
   }
 
   body.public-site .application-nav-buttons {
@@ -3179,6 +3211,47 @@
     height: 340px;
   }
 
+  body.public-site .nutrient-chart__bars {
+    display: none;
+  }
+
+  body.public-site .nutrient-bars__row {
+    display: grid;
+    grid-template-columns: minmax(82px, 34%) minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 8px;
+    min-height: 24px;
+  }
+
+  body.public-site .nutrient-bars__name {
+    color: #173a52;
+    font-size: 10.5px;
+    font-weight: 600;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+
+  body.public-site .nutrient-bars__track {
+    display: block;
+    height: 12px;
+    border-radius: 0 8px 8px 0;
+    background: linear-gradient(90deg, rgba(11, 79, 156, 0.07), rgba(32, 184, 199, 0.07));
+  }
+
+  body.public-site .nutrient-bars__track i {
+    display: block;
+    height: 100%;
+    border-radius: 0 8px 8px 0;
+    background: linear-gradient(90deg, #0b4f9c, #20b8c7);
+  }
+
+  body.public-site .nutrient-bars__row strong {
+    color: #071f30;
+    font-size: 10.5px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
   body.public-site .nutrient-chart__fallback {
     margin: 8px 0 0;
     color: #8a6b55;
@@ -4303,6 +4376,11 @@
   }
 
   /* Motion keyframes */
+  @keyframes puCarouselProgress {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+
   @keyframes puFade {
     from { opacity: 0; }
     to { opacity: 1; }
@@ -5659,6 +5737,129 @@
 
     body.public-site .home-industry-links {
       grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  /* ---------- Mobile performance mode ----------
+     Touch / small screens get zero backdrop-filter compositing, no SVG glass
+     runtime and no looping hero paint animations. Surfaces remain legible via
+     slightly more opaque solid tints instead of live blur. */
+  @media (max-width: 900px), (hover: none) and (pointer: coarse) {
+    body.public-site *,
+    body.public-site *::before,
+    body.public-site *::after {
+      -webkit-backdrop-filter: none !important;
+      backdrop-filter: none !important;
+    }
+
+    body.public-site .site-header {
+      background: #f6fbfd;
+      transition: border-color 0.2s ease;
+    }
+
+    html[data-scrolled="true"] body.public-site .site-header {
+      background: #f6fbfd;
+    }
+
+    body.public-site .hero-telemetry-slot {
+      animation: none;
+    }
+
+    body.public-site .hero-trust-pill i,
+    body.public-site .hero-glass__bars i {
+      animation: none !important;
+    }
+
+    /* Paint above-the-fold content immediately on phones; keep the static
+       composition instead of running entrance / progress keyframes. */
+    body.public-site .home-hero .hero-image,
+    body.public-site .home-hero .hero-copy,
+    body.public-site .home-hero .hero-telemetry-slot {
+      animation: none !important;
+    }
+
+    body.public-site .application-dot[aria-current="true"]::after {
+      animation: none !important;
+      transform: scaleX(1);
+    }
+
+    body.public-site .hero-glass-fallback {
+      background:
+        linear-gradient(140deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.02) 42%, rgba(126, 221, 236, 0.06)),
+        linear-gradient(135deg, rgba(8, 35, 56, 0.88), rgba(7, 43, 64, 0.74) 58%, rgba(16, 63, 80, 0.7));
+      box-shadow:
+        0 22px 48px -28px rgba(0, 10, 20, 0.64),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    }
+
+    body.public-site .mobile-panel {
+      background: #f7fbfd;
+    }
+
+    body.public-site .mobile-panel[open] {
+      animation-duration: 0.26s;
+    }
+
+    body.public-site .mobile-panel::backdrop {
+      background: rgba(3, 18, 31, 0.58);
+    }
+
+    body.public-site .qs-overlay {
+      background: rgba(3, 16, 28, 0.62);
+    }
+
+    body.public-site .qs-dialog {
+      background: #f8fcfe;
+    }
+
+    body.public-site .compare-dock {
+      background: #071b2d;
+    }
+
+    body.public-site .back-to-top {
+      background: #061d2f;
+    }
+
+    /* Surfaces that float above scrolling content must stay opaque once the
+       live backdrop blur is removed; otherwise text ghosts through them. */
+    body.public-site .detail-nav-bar {
+      background: #f4f9fc;
+      box-shadow: 0 10px 20px -24px rgba(4, 27, 46, 0.5);
+    }
+
+    body.public-site .product-mobile-cta-bar {
+      background: #ffffff;
+    }
+
+    body.public-site .product-case-card__badge {
+      background: rgba(5, 27, 44, 0.9);
+    }
+  }
+
+  @media (max-width: 700px), (hover: none) and (pointer: coarse) {
+    body.public-site .nutrient-chart__bars {
+      display: grid;
+      gap: 11px;
+      margin-top: 16px;
+    }
+
+    body.public-site .nutrient-chart__canvas {
+      display: none;
+    }
+
+    /* Long product sheets: defer the heavy chapters below the fold and reserve
+       close to their real heights so the scrollbar does not jump on a swipe. */
+    body.public-site .product-detail-simple > section.section {
+      content-visibility: auto;
+      contain-intrinsic-size: auto 900px;
+    }
+
+    body.public-site .product-detail-simple > #parameters {
+      contain-intrinsic-size: auto 5300px;
+    }
+
+    body.public-site .product-detail-simple > #cases {
+      contain-intrinsic-size: auto 1560px;
     }
   }
 

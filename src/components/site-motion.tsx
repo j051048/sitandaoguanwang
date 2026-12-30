@@ -14,11 +14,21 @@ export function SiteMotion({ locale }: { locale: Locale }) {
 
   useEffect(() => {
     let raf = 0
+    let scrolled = false
+    let topVisible = false
     const syncScroll = () => {
       raf = 0
       const y = window.scrollY
-      document.documentElement.dataset.scrolled = y > 16 ? 'true' : 'false'
-      setShowTop(y > 480)
+      const nextScrolled = y > 16
+      if (nextScrolled !== scrolled) {
+        scrolled = nextScrolled
+        document.documentElement.dataset.scrolled = scrolled ? 'true' : 'false'
+      }
+      const nextTopVisible = y > 480
+      if (nextTopVisible !== topVisible) {
+        topVisible = nextTopVisible
+        setShowTop(nextTopVisible)
+      }
     }
     const onScroll = () => {
       if (!raf) raf = window.requestAnimationFrame(syncScroll)

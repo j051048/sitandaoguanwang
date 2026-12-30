@@ -10,8 +10,6 @@ export function ApplicationCarousel({ children, en }: { children: ReactNode; en:
   const [index, setIndex] = useState(0)
   const [tick, setTick] = useState(0)
   const [paused, setPaused] = useState(false)
-  const rootRef = useRef<HTMLDivElement>(null)
-  const pausedRef = useRef(false)
   const hoverRef = useRef(false)
   const focusRef = useRef(false)
   const touchRef = useRef(false)
@@ -28,44 +26,21 @@ export function ApplicationCarousel({ children, en }: { children: ReactNode; en:
 
   const syncPause = useCallback(() => {
     const next = hoverRef.current || focusRef.current || touchRef.current
-    pausedRef.current = next
     setPaused(next)
   }, [])
 
-  // 自动轮播与激活指示器进度共用一条 requestAnimationFrame 时间轴；
-  // 悬停、键盘聚焦、触摸或减少动效时冻结进度并暂停推进。
+  // 自动轮播使用单个定时器；指示器进度由 CSS animation 驱动（只动 transform），
+  // 不再每帧写 CSS 自定义属性，避免整棵轮播子树每秒被重新计算样式。
+  // 悬停、键盘聚焦、触摸或减少动效时暂停推进并重置进度。
   useEffect(() => {
-    const root = rootRef.current
-    if (!root) return
-    root.style.setProperty('--carousel-progress', '0')
-    if (slides.length < 2 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    let frame = 0
-    let elapsed = 0
-    let last = performance.now()
-    const step = (now: number) => {
-      const delta = Math.max(0, now - last)
-      last = now
-      if (!pausedRef.current) {
-        elapsed += delta
-        const progress = Math.min(1, elapsed / AUTOPLAY_MS)
-        root.style.setProperty('--carousel-progress', progress.toFixed(4))
-        if (elapsed >= AUTOPLAY_MS) {
-          goTo(active + 1)
-          return
-        }
-      }
-      frame = window.requestAnimationFrame(step)
-    }
-    frame = window.requestAnimationFrame(step)
-    return () => {
-      window.cancelAnimationFrame(frame)
-      root.style.setProperty('--carousel-progress', '0')
-    }
-  }, [active, tick, slides.length, goTo])
+    if (slides.length < 2 || paused) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const timer = window.setTimeout(() => goTo(active + 1), AUTOPLAY_MS)
+    return () => window.clearTimeout(timer)
+  }, [active, paused, slides.length, goTo])
 
   return (
     <div
-      ref={rootRef}
       className="application-carousel"
       role="region"
       aria-labelledby="industries-title"

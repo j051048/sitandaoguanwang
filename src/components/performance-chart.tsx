@@ -20,6 +20,9 @@ export function PerformanceChart({ rows, locale }: { rows: NutrientPerformanceRo
   useEffect(() => {
     const element = containerRef.current
     if (!element || rows.length === 0) return
+    // 手机 / 平板 / 触屏直接显示下方同源的静态条形图（服务端已输出），
+    // 不下载 ECharts、不初始化 Canvas，避免长任务与滚动掉帧。
+    if (window.matchMedia('(max-width: 700px), (hover: none) and (pointer: coarse)').matches) return
     let cancelled = false
     let chart: EChartsType | null = null
     let resizeObserver: ResizeObserver | null = null
@@ -133,6 +136,10 @@ export function PerformanceChart({ rows, locale }: { rows: NutrientPerformanceRo
     }
   }, [en, rows])
 
+  const orderedRows = [...rows].reverse()
+  const maxLod = Math.max(...rows.map(row => row.lod), 0.1)
+  const ariaLabel = rows.map(row => `${row.name} ${en ? 'detection limit' : '检出限'} ${row.lod} μg/L`).join('; ')
+
   return (
     <figure className="nutrient-chart">
       <figcaption className="nutrient-chart__head">
@@ -146,8 +153,19 @@ export function PerformanceChart({ rows, locale }: { rows: NutrientPerformanceRo
         ref={containerRef}
         className="nutrient-chart__canvas"
         role="img"
-        aria-label={rows.map(row => `${row.name} 检出限 ${row.lod} μg/L`).join('；')}
+        aria-label={ariaLabel}
       />
+      <div className="nutrient-chart__bars" role="img" aria-label={ariaLabel}>
+        {orderedRows.map(row => (
+          <div className="nutrient-bars__row" key={row.name}>
+            <span className="nutrient-bars__name">{row.name}</span>
+            <span className="nutrient-bars__track" aria-hidden="true">
+              <i style={{ width: `${Math.max(4, (row.lod / maxLod) * 100)}%` }} />
+            </span>
+            <strong>{row.lod} μg/L</strong>
+          </div>
+        ))}
+      </div>
       {status === 'error' && <p className="nutrient-chart__fallback" role="note">{en ? 'Chart unavailable. The full table is shown below.' : '图表暂不可用，完整参数表见下方。'}</p>}
     </figure>
   )
