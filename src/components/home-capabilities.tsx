@@ -2,6 +2,8 @@ import Link from 'next/link'
 import { ArrowUpRight } from 'lucide-react'
 import { localeHref, type Locale } from '@/lib/i18n'
 import { homePageDefaults, type HomePageContent } from '@/content/page-content'
+import { AnimatedNumber } from './animated-number'
+import { MotionStagger } from './motion-reveal'
 
 export function HomeCapabilities({ locale, content = homePageDefaults }: { locale: Locale; content?: HomePageContent }) {
   const en = locale === 'en'
@@ -16,7 +18,7 @@ export function HomeCapabilities({ locale, content = homePageDefaults }: { local
           <p className="home-school__intro">
             {en ? content.capabilitiesIntroEn : content.capabilitiesIntroZh}
           </p>
-          <ol className="home-school__steps">
+          <MotionStagger as="ol" className="home-school__steps" stagger={0.07}>
             {content.milestones.map(milestone => (
               <li key={milestone.year}>
                 <time dateTime={milestone.year}>{milestone.year}</time>
@@ -24,7 +26,7 @@ export function HomeCapabilities({ locale, content = homePageDefaults }: { local
                 <span>{en ? milestone.detailEn : milestone.detailZh}</span>
               </li>
             ))}
-          </ol>
+          </MotionStagger>
           <Link className="text-link" href={localeHref('/about#history', locale)}>
             {en ? 'Read our history' : '了解发展历程'} <ArrowUpRight size={17} />
           </Link>
@@ -37,17 +39,17 @@ export function HomeCapabilities({ locale, content = homePageDefaults }: { local
             </Link>
           </div>
         </div>
-        <div className="capability-stat-grid">
+        <MotionStagger className="capability-stat-grid" stagger={0.09}>
           {content.strengths.map((item, index) => (
             <article className="capability-stat-card" key={`${item.valueEn}-${index}`}>
               <p className="capability-stat-card__value">
-                <strong>{en ? item.valueEn : item.valueZh}</strong>
+                <strong><AnimatedNumber value={en ? item.valueEn : item.valueZh} /></strong>
                 <span>{en ? item.titleEn : item.titleZh}</span>
               </p>
               <p className="capability-stat-card__detail">{en ? item.detailEn : item.detailZh}</p>
             </article>
           ))}
-        </div>
+        </MotionStagger>
       </div>
     </section>
   )

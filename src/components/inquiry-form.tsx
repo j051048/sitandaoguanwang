@@ -1,7 +1,8 @@
 'use client'
 import { useEffect, useRef, useState, useSyncExternalStore, type FormEvent } from 'react'
 import Link from 'next/link'
-import { ArrowUpRight, CheckCircle2, LoaderCircle } from 'lucide-react'
+import { ArrowUpRight, CheckCircle2, FileUp, LoaderCircle } from 'lucide-react'
+import { useDropzone } from 'react-dropzone'
 import { Button } from './ui/button'
 import { createInquiryRequestId, inquiryModeNeedsName, normalizeInquiryMode, type InquiryMode } from '@/lib/inquiry-modes'
 import { dict, localeHref, type Locale } from '@/lib/i18n'
@@ -81,6 +82,49 @@ export function InquiryForm({ subject = '', intent = 'solution', mode = 'general
   const requestId = useRef('')
   const formRef = useRef<HTMLFormElement>(null)
   const successRef = useRef<HTMLHeadingElement>(null)
+  const messageRef = useRef<HTMLTextAreaElement>(null)
+  const [fileNotice, setFileNotice] = useState<{ kind: 'ok' | 'error'; text: string } | null>(null)
+
+  // react-dropzone 只负责本地读取文本需求：不上传服务器、不改变提交校验，
+  // 用户可在导入后继续编辑，正式提交仍走原有 /api/inquiry 流程。
+  const { getRootProps, getInputProps, open: openFilePicker, isDragActive } = useDropzone({
+    noClick: true,
+    noKeyboard: true,
+    multiple: false,
+    maxSize: 256 * 1024,
+    accept: {
+      'text/plain': ['.txt', '.md', '.csv'],
+      'text/markdown': ['.md'],
+      'text/csv': ['.csv'],
+    },
+    onDropAccepted: async (acceptedFiles) => {
+      const file = acceptedFiles[0]
+      if (!file) return
+      try {
+        const raw = (await file.text()).replace(/^\uFEFF/, '').trim()
+        if (!raw) {
+          setFileNotice({ kind: 'error', text: en ? 'That file is empty. Paste your notes below instead.' : '文件内容为空，请直接把需求粘贴到下方文本框。' })
+          return
+        }
+        const current = messageRef.current?.value.trim() || ''
+        const separator = current ? '\n\n' : ''
+        const combined = `${current}${separator}${raw}`
+        const truncated = combined.length > 3000
+        if (messageRef.current) messageRef.current.value = combined.slice(0, 3000)
+        setFileNotice({
+          kind: 'ok',
+          text: truncated
+            ? (en ? `Imported “${file.name}” (first 3,000 characters kept). Edit the text below if needed.` : `已导入「${file.name}」，超出部分已截断为 3,000 字以内，可在下方继续编辑。`)
+            : (en ? `Imported “${file.name}” into the notes field. You can edit it before sending.` : `已把「${file.name}」的内容填入下方文本框，发送前可继续修改。`),
+        })
+      } catch {
+        setFileNotice({ kind: 'error', text: en ? 'Could not read that file. Please paste the text instead.' : '文件读取失败，请改用粘贴文本的方式。' })
+      }
+    },
+    onDropRejected: () => {
+      setFileNotice({ kind: 'error', text: en ? 'Use a .txt, .md or .csv file up to 256 KB.' : '仅支持 256 KB 以内的 .txt / .md / .csv 文本文件。' })
+    },
+  })
 
   useEffect(() => { if (reference) successRef.current?.focus() }, [reference])
 
@@ -229,10 +273,27 @@ export function InquiryForm({ subject = '', intent = 'solution', mode = 'general
         <input id="inquiry-subject" name="subject" aria-label={t.formSubject} aria-invalid={field('subject').invalid} aria-describedby={field('subject').describedBy} defaultValue={subject.slice(0, 200)} maxLength={200} placeholder={t.formSubjectPlaceholder} />
         {field('subject').error}
       </label>}
-      <label htmlFor="inquiry-message" className="wide">{activeMode === 'general' ? `${t.formMessage} *` : en ? 'Anything else? (optional)' : '补充说明（选填）'}
-        <textarea id="inquiry-message" name="message" aria-label={activeMode === 'general' ? `${t.formMessage} *` : (en ? 'Anything else? (optional)' : '补充说明（选填）')} aria-invalid={field('message').invalid} aria-describedby={field('message').describedBy} required={activeMode === 'general'} minLength={activeMode === 'general' ? 10 : undefined} maxLength={3000} rows={activeMode === 'device' ? 2 : 4} placeholder={activeMode === 'general' ? t.formMessagePlaceholder : en ? 'Optional details: quantity, site conditions, timing…' : '可以补充数量、现场条件、时间要求等（选填）。'} />
+      <div className="wide inquiry-message-field">
+        <label htmlFor="inquiry-message">{activeMode === 'general' ? `${t.formMessage} *` : en ? 'Anything else? (optional)' : '补充说明（选填）'}
+          <textarea ref={messageRef} id="inquiry-message" name="message" aria-label={activeMode === 'general' ? `${t.formMessage} *` : (en ? 'Anything else? (optional)' : '补充说明（选填）')} aria-invalid={field('message').invalid} aria-describedby={field('message').describedBy} required={activeMode === 'general'} minLength={activeMode === 'general' ? 10 : undefined} maxLength={3000} rows={activeMode === 'device' ? 2 : 4} placeholder={activeMode === 'general' ? t.formMessagePlaceholder : en ? 'Optional details: quantity, site conditions, timing…' : '可以补充数量、现场条件、时间要求等（选填）。'} />
+        </label>
         {field('message').error}
-      </label>
+        <div
+          {...getRootProps({ className: `inquiry-dropzone${isDragActive ? ' is-drag-active' : ''}` })}
+          aria-label={en ? 'Import a local text brief' : '导入本地文本需求'}
+        >
+          <input {...getInputProps()} />
+          <span className="inquiry-dropzone__icon" aria-hidden="true"><FileUp size={16} /></span>
+          <span className="inquiry-dropzone__copy">
+            <strong>{isDragActive ? (en ? 'Drop to import' : '松开即可导入') : (en ? 'Have a brief already?' : '已有需求文档？')}</strong>
+            <small>{en ? 'Drop a .txt, .md or .csv here, or choose a file — it fills the notes locally.' : '把 .txt / .md / .csv 拖到这里，或选择文件，自动填入上方「补充说明」。'}</small>
+          </span>
+          <button type="button" className="inquiry-dropzone__button" onClick={openFilePicker}>{en ? 'Choose file' : '选择文件'}</button>
+        </div>
+        {fileNotice && (
+          <p className={`inquiry-file-notice is-${fileNotice.kind}`} role={fileNotice.kind === 'error' ? 'alert' : 'status'}>{fileNotice.text}</p>
+        )}
+      </div>
       <label className="honeypot" aria-hidden="true">Website<input name="website" tabIndex={-1} autoComplete="off" /></label>
     </div>
     <label className="form-consent">

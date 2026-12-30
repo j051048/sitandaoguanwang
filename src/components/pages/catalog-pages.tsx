@@ -22,6 +22,8 @@ import { ProductDetailNav, ProductInquiryLink } from '../product-detail-nav'
 import { Button } from '../ui/button'
 import { RichContent, uniqueGalleryImages } from '../rich-content'
 import { CatalogTabs } from '../catalog-tabs'
+import { PerformanceChart } from '../performance-chart'
+import { extractNutrientPerformance } from '@/lib/nutrient-performance'
 import type { Product } from '@/payload-types'
 import type { SitandaoCase, SitandaoProduct, SitandaoSolution } from '@/lib/sitandao'
 
@@ -169,6 +171,7 @@ export async function ProductPage({ product: raw, locale = 'zh' }: { product: Pr
   const relatedSolutions = solutions.filter(solution => solutionIds.includes(solution.id)).slice(0, 3)
   const relatedCases = cases.filter(item => relationIds(item.solutions).some(id => solutionIds.includes(id))).slice(0, 3)
   const gallery = uniqueGalleryImages(p.gallery, p.contentHtml)
+  const performanceRows = extractNutrientPerformance(p.contentHtml)
   const cover = productImageOf(p)
   const contactHref = `${localeHref('/contact', locale)}?intent=product&mode=quote&subject=${encodeURIComponent(inquirySubject(p))}&from=${encodeURIComponent(localeHref(`/products/${p.slug}`, locale))}#inquiry-form`
   const specRequestHref = `${localeHref('/contact', locale)}?intent=product&mode=quote&subject=${encodeURIComponent((en ? 'Product information request: ' : '索取产品资料：') + p.title)}&from=${encodeURIComponent(localeHref(`/products/${p.slug}`, locale))}#inquiry-form`
@@ -212,6 +215,7 @@ export async function ProductPage({ product: raw, locale = 'zh' }: { product: Pr
     </div></section>}
     <section className="section" id="parameters"><div className="container detail-content">
       <h2 className="section-subtitle">{detailsLabel}</h2>
+      {performanceRows.length >= 3 && <PerformanceChart rows={performanceRows} locale={locale} />}
       <RichContent html={p.contentHtml} />
       {translationNote && <p className="sd-source-note" role="note">{translationNote}</p>}
       {gallery.length > 0 && <div className="sd-gallery">{gallery.map((image, index) => <figure key={`${image.src}-${index}`}><img src={image.src} alt={image.label || `${p.title} 产品图片`} loading="lazy" decoding="async" />{image.label && <figcaption>{image.label}</figcaption>}</figure>)}</div>}

@@ -1,13 +1,33 @@
 import { withImageDimensions } from '@/lib/rich-content-image'
 
 /**
+ * Some legacy product entries bundle their old page as full-page screenshots
+ * next to a structured `.spaq-doc`. Keep those plates available, but tuck
+ * them into a collapsed archive so the structured content leads the page.
+ */
+function foldDocumentPlates(html: string) {
+  if (!/class=["']spaq-doc["']/.test(html)) return html
+  const plates: string[] = []
+  const body = html.replace(/<p>\s*(<img\b[^>]*\bclass=["']spaq-richtext-img["'][^>]*>)\s*<\/p>/gi, (match, image: string) => {
+    const width = Number(image.match(/\bwidth=["']?(\d+)/i)?.[1] || 0)
+    const height = Number(image.match(/\bheight=["']?(\d+)/i)?.[1] || 0)
+    if (width < 1400 || height < 900) return match
+    plates.push(image)
+    return ''
+  })
+  if (!plates.length) return html
+  const archive = `<details class="sd-archive"><summary><span>原始资料图版</span><small>证书与历史参数表 · 点击展开查看</small></summary><div class="sd-archive__body">${plates.map(image => `<figure>${image}</figure>`).join('')}</div></details>`
+  return `${body}${archive}`
+}
+
+/**
  * Render the trusted, pre-built HTML captured from the official public site.
  * The catalogue is static (no arbitrary user input), so the markup is rendered
  * as-is apart from script tags and intrinsic image dimensions.
  */
 export function RichContent({ html, className, lang = 'zh-CN' }: { html?: string | null; className?: string; lang?: string }) {
   if (!html || !html.trim()) return null
-  const safe = withImageDimensions(html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, ''))
+  const safe = foldDocumentPlates(withImageDimensions(html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '')))
   return <div lang={lang} className={`sd-rich${className ? ` ${className}` : ''}`} dangerouslySetInnerHTML={{ __html: safe }} />
 }
 

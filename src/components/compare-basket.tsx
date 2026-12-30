@@ -3,7 +3,25 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useState } from 'react'
-import { ArrowRight, Check, Scale, X } from 'lucide-react'
+import { ArrowRight, Check, GripVertical, Scale, X } from 'lucide-react'
+import {
+  closestCenter,
+  DndContext,
+  KeyboardSensor,
+  PointerSensor,
+  useSensor,
+  useSensors,
+  type DragEndEvent,
+  type Modifier,
+} from '@dnd-kit/core'
+import {
+  arrayMove,
+  horizontalListSortingStrategy,
+  SortableContext,
+  sortableKeyboardCoordinates,
+  useSortable,
+} from '@dnd-kit/sortable'
+import { CSS } from '@dnd-kit/utilities'
 import { localeHref } from '@/lib/i18n'
 
 const STORAGE_KEY = 'zhz-compare-v1'
@@ -98,12 +116,58 @@ export function CompareToggle({
   )
 }
 
+const restrictToHorizontalAxis: Modifier = ({ transform }) => ({ ...transform, y: 0 })
+
+function SortableChip({
+  entry,
+  index,
+  en,
+  onRemove,
+}: {
+  entry: CompareEntry
+  index: number
+  en: boolean
+  onRemove: (slug: string) => void
+}) {
+  const { attributes, listeners, setNodeRef, setActivatorNodeRef, transform, transition, isDragging } = useSortable({ id: entry.slug })
+  return (
+    <li
+      ref={setNodeRef}
+      className={`compare-chip-item${isDragging ? ' is-dragging' : ''}`}
+      style={{ transform: CSS.Transform.toString(transform), transition }}
+    >
+      <div className="compare-chip">
+        <button
+          ref={setActivatorNodeRef}
+          type="button"
+          className="compare-chip__drag"
+          aria-label={en ? `Drag to reorder ${entry.label}` : `拖动调整 ${entry.label} 的对比顺序`}
+          {...attributes}
+          {...listeners}
+        >
+          <GripVertical size={13} aria-hidden="true" />
+        </button>
+        <span className="compare-chip__index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+        <span className="compare-chip__label">{entry.label}</span>
+        <button type="button" onClick={() => onRemove(entry.slug)} aria-label={`${en ? 'Remove' : '移除'} ${entry.label}`}>
+          <X size={12} aria-hidden="true" />
+        </button>
+      </div>
+    </li>
+  )
+}
+
 export function CompareBasket() {
   const entries = useEntries()
   const pathname = usePathname()
   const [limitNotice, setLimitNotice] = useState('')
+  const [announcement, setAnnouncement] = useState('')
   const locale = pathname.startsWith('/en') ? 'en' : 'zh'
   const hidden = pathname.includes('/compare') || entries.length === 0
+  const sensors = useSensors(
+    useSensor(PointerSensor, { activationConstraint: { distance: 6 } }),
+    useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates }),
+  )
 
   useEffect(() => {
     document.body.classList.toggle('has-compare-dock', !hidden)
@@ -135,6 +199,18 @@ export function CompareBasket() {
 
   const clear = () => syncCompareStorage([])
   const remove = (slug: string) => syncCompareStorage(entries.filter((entry) => entry.slug !== slug))
+  const reorder = (event: DragEndEvent) => {
+    const { active, over } = event
+    if (!over || active.id === over.id) return
+    const oldIndex = entries.findIndex((entry) => entry.slug === active.id)
+    const newIndex = entries.findIndex((entry) => entry.slug === over.id)
+    if (oldIndex < 0 || newIndex < 0) return
+    const next = arrayMove(entries, oldIndex, newIndex)
+    syncCompareStorage(next)
+    setAnnouncement(en
+      ? `${next[newIndex].label} moved to position ${newIndex + 1}.`
+      : `已将 ${next[newIndex].label} 调整到第 ${newIndex + 1} 位。`)
+  }
 
   const hintText = limitNotice
     || (ready
@@ -149,16 +225,15 @@ export function CompareBasket() {
           <strong>{en ? `Compare ${entries.length} / 3` : `已选 ${entries.length} / 3`}</strong>
           <span className={limitNotice ? 'compare-dock__warn' : undefined}>{hintText}</span>
         </div>
-        <div className="compare-dock__items">
-          {entries.map((entry) => (
-            <span className="compare-chip" key={entry.slug}>
-              {entry.label}
-              <button type="button" onClick={() => remove(entry.slug)} aria-label={`${en ? 'Remove' : '移除'} ${entry.label}`}>
-                <X size={12} />
-              </button>
-            </span>
-          ))}
-        </div>
+        <DndContext sensors={sensors} collisionDetection={closestCenter} modifiers={[restrictToHorizontalAxis]} onDragEnd={reorder}>
+          <SortableContext items={entries.map((entry) => entry.slug)} strategy={horizontalListSortingStrategy}>
+            <ol className="compare-dock__items" aria-label={en ? 'Selected products — drag to reorder' : '已选产品，可拖动调整对比顺序'}>
+              {entries.map((entry, index) => (
+                <SortableChip key={entry.slug} entry={entry} index={index} en={en} onRemove={remove} />
+              ))}
+            </ol>
+          </SortableContext>
+        </DndContext>
         <div className="compare-dock__actions">
           <button type="button" className="compare-dock__clear" onClick={clear}>{en ? 'Clear' : '清空'}</button>
           <Link className="button button-primary button-small" href={href}>
@@ -169,6 +244,7 @@ export function CompareBasket() {
           </Link>
         </div>
       </div>
+      <span className="sr-only" aria-live="polite">{announcement}</span>
     </aside>
   )
 }

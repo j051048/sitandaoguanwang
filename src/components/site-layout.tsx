@@ -6,6 +6,7 @@ import { Analytics } from './analytics'
 import { Rum } from './rum'
 import { SkipLink } from './skip-link'
 import { SiteMotion } from './site-motion'
+import { PointerGlow } from './pointer-glow'
 import { getCatalog, getSettings } from '@/lib/catalog'
 import { siteURL } from '@/lib/constants'
 import { organizationJsonLd, websiteJsonLd } from '@/lib/structured-data'
@@ -18,6 +19,7 @@ import './site-precision.css'
 import './selection-layout.css'
 import './catalog-updates.css'
 import '../app/(site)/sitandao-content.css'
+import './premium.css'
 
 export const siteMetadata: Metadata = {
   metadataBase: new URL(siteURL()),
@@ -38,7 +40,7 @@ export const siteMetadata: Metadata = {
 
 export async function SiteLayout({ children, locale }: { children: React.ReactNode; locale: Locale }) {
   const [settings, catalog] = await Promise.all([getSettings(), getCatalog()])
-  return <html lang={locale === 'en' ? 'en' : 'zh-CN'} data-scroll-behavior="smooth"><body>
+  return <html lang={locale === 'en' ? 'en' : 'zh-CN'} data-scroll-behavior="smooth"><body className="public-site">
     <SkipLink />
     <Suspense fallback={<div className="header-placeholder" />}><Header /></Suspense>
     {catalog.status === 'unavailable' && <div className="service-status" role="status">{locale === 'en' ? 'Product information is temporarily unavailable. Please try again shortly.' : '产品资料暂时无法加载，请稍后重试。'}</div>}
@@ -48,6 +50,7 @@ export async function SiteLayout({ children, locale }: { children: React.ReactNo
     <Footer settings={settings} locale={locale} />
     <Analytics />
     <Rum />
+    <PointerGlow />
     <Suspense fallback={null}><SiteMotion locale={locale} /></Suspense>
   </body></html>
 }

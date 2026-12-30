@@ -10,6 +10,8 @@ import { targetDocuments } from '@/lib/sitandao'
 import { Button } from './ui/button'
 import { ApplicationCarousel } from './application-carousel'
 import { SolutionIcon } from './site'
+import { GlassTelemetry } from './glass-telemetry'
+import { MotionStagger } from './motion-reveal'
 
 function contentHref(href: string | null | undefined, locale: Locale, fallback: string) {
   const target = href || fallback
@@ -31,6 +33,7 @@ export function HomeHero({ locale, content = homePageDefaults }: { locale: Local
       />
       <div className="hero-shade" />
       <div className="container hero-content">
+        <div className="hero-copy">
         <p className="hero-trust-pill">
           <i aria-hidden="true" />
           <span>{en ? content.heroTrustEn : content.heroTrustZh}</span>
@@ -62,6 +65,8 @@ export function HomeHero({ locale, content = homePageDefaults }: { locale: Local
           </span>
           <ArrowUpRight size={16} aria-hidden="true" />
         </Link>
+        </div>
+        <GlassTelemetry locale={locale} />
       </div>
     </section>
   )
@@ -78,6 +83,7 @@ export function HomeFlagship({ product, locale }: { product: Product; locale: Lo
       <div className="container">
         <div className="home-flagship__card">
           <div className="home-flagship__copy">
+            <MotionStagger className="home-flagship__reveal">
             <p className="home-flagship__eyebrow">
               <span className="home-flagship__badge">{en ? 'FLAGSHIP PRODUCT' : '重点产品'}</span>
               <span className="home-flagship__model">iSEA · STD 900</span>
@@ -111,6 +117,7 @@ export function HomeFlagship({ product, locale }: { product: Product; locale: Lo
                 <span>{en ? `Product brochure · ${document.fileLabel} · DOCX` : `产品资料 · ${document.fileLabel} · DOCX`}</span>
               </p>
             )}
+            </MotionStagger>
           </div>
           <figure className="home-flagship__media">
             <Image
@@ -193,7 +200,7 @@ export function HomeApplications({ highlights = [], locale, content = homePageDe
         </ApplicationCarousel>
         <nav aria-label={en ? 'Solutions by application' : '按应用浏览方案'} className="home-industry-nav">
           <h3>{en ? content.applicationsBrowseHeadingEn : content.applicationsBrowseHeadingZh}</h3>
-          <div className="industry-grid home-industry-links">
+          <MotionStagger className="industry-grid home-industry-links">
             {industrySlugs.map(slug => {
               const meta = industryLabels[slug]
               return (
@@ -206,7 +213,7 @@ export function HomeApplications({ highlights = [], locale, content = homePageDe
                 </Link>
               )
             })}
-          </div>
+          </MotionStagger>
         </nav>
       </div>
     </section>
