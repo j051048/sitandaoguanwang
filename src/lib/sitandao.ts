@@ -5,6 +5,7 @@ import newsJson from '@/data/spaq/news.json'
 import homeJson from '@/data/spaq/home.json'
 import materialsJson from '@/data/spaq/materials.json'
 import categoriesJson from '@/data/spaq/categories.json'
+import { categories as localizedCategories } from './constants'
 import type { Article, Case, HomeHighlight, Product, Resource, Solution } from '@/payload-types'
 
 export type SitandaoImage = { src: string; thumb?: string; label?: string }
@@ -150,14 +151,17 @@ export const targetDocuments = (materialsJson as { documents: SitandaoDocument[]
 
 const STAMP = '2026-09-16T00:00:00.000Z'
 
-export const sitandaoCategories = targetCategories.map((category, index) => ({
-  slug: category.slug,
-  name: category.label,
-  nameEn: category.label,
-  description: category.subcategories.length > 0 ? `${category.label}（含 ${category.subcategories.length} 个系列）` : category.label,
-  descriptionEn: category.label,
-  order: index,
-}))
+export const sitandaoCategories = targetCategories.map((category, index) => {
+  const en = localizedCategories.find(item => item.slug === category.slug)
+  return {
+    slug: category.slug,
+    name: category.label,
+    nameEn: en?.nameEn || category.label,
+    description: category.subcategories.length > 0 ? `${category.label}（含 ${category.subcategories.length} 个系列）` : category.label,
+    descriptionEn: en?.descriptionEn || category.label,
+    order: index,
+  }
+})
 
 export const sitandaoSolutionGroups = Array.from(
   new Map(targetSolutions.map(item => [item.groupSlug, { slug: item.groupSlug, title: item.group }])).values(),

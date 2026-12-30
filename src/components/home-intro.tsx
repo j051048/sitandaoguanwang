@@ -12,6 +12,8 @@ import { ApplicationCarousel } from './application-carousel'
 import { SolutionIcon } from './site'
 import { GlassTelemetry } from './glass-telemetry'
 import { MotionStagger } from './motion-reveal'
+import { localizeProduct, localizeSolution } from '@/lib/content-i18n'
+import { enText } from '@/lib/english-ui'
 
 function contentHref(href: string | null | undefined, locale: Locale, fallback: string) {
   const target = href || fallback
@@ -74,6 +76,7 @@ export function HomeHero({ locale, content = homePageDefaults }: { locale: Local
 
 export function HomeFlagship({ product, locale }: { product: Product; locale: Locale }) {
   const en = locale === 'en'
+  const localizedProduct = localizeProduct(product, locale)
   const document = targetDocuments.find(item => item.slug === 'isea-nutrient-analyzer')
   const points = en
     ? ['5 nutrient parameters in one run', 'Underway and laboratory use', 'Automatic filtration and QC']
@@ -88,18 +91,18 @@ export function HomeFlagship({ product, locale }: { product: Product; locale: Lo
               <span className="home-flagship__badge">{en ? 'FLAGSHIP PRODUCT' : '重点产品'}</span>
               <span className="home-flagship__model">iSEA · STD 900</span>
             </p>
-            <h2 id="home-flagship-title"><span lang={en ? 'zh-CN' : undefined}>{product.title}</span></h2>
+            <h2 id="home-flagship-title"><span>{localizedProduct.title}</span></h2>
             <p className="home-flagship__lead">
               {en
                 ? 'iSEA STD 900 measures five seawater nutrient parameters simultaneously for research vessels, coastal and estuary underway monitoring, and laboratory analysis.'
-                : product.description}
+                : localizedProduct.description}
             </p>
             <ul className="home-flagship__points">
               {points.map(point => <li key={point}>{point}</li>)}
             </ul>
             <div className="home-flagship__actions">
               <Button asChild>
-                <Link href={localeHref(`/products/${product.slug}`, locale)}>
+                <Link href={localeHref(`/products/${localizedProduct.slug}`, locale)}>
                   {en ? 'View product details' : '查看产品详情'} <ArrowRight size={17} />
                 </Link>
               </Button>
@@ -114,15 +117,15 @@ export function HomeFlagship({ product, locale }: { product: Product; locale: Lo
             {document && (
               <p className="home-flagship__meta">
                 <FileText size={14} aria-hidden="true" />
-                <span>{en ? `Product brochure · ${document.fileLabel} · DOCX` : `产品资料 · ${document.fileLabel} · DOCX`}</span>
+                <span>{en ? 'Product brochure · DOCX document' : `产品资料 · ${document.fileLabel} · DOCX`}</span>
               </p>
             )}
             </MotionStagger>
           </div>
           <figure className="home-flagship__media">
             <Image
-              src={productCardImageOf(product)}
-              alt={product.title}
+              src={productCardImageOf(localizedProduct)}
+              alt={localizedProduct.title}
               fill
               sizes="(max-width: 900px) 100vw, 46vw"
             />
@@ -155,8 +158,13 @@ function customKicker(href: string | null | undefined, en: boolean) {
 function HomeHighlightCard({ item, locale }: { item: HomeHighlight; locale: Locale }) {
   const en = locale === 'en'
   const src = imageOf(item, '')
-  const solution = typeof item.solution === 'object' && item.solution ? item.solution as Solution : null
-  const product = typeof item.product === 'object' && item.product ? item.product as Product : null
+  const rawSolution = typeof item.solution === 'object' && item.solution ? item.solution as Solution : null
+  const rawProduct = typeof item.product === 'object' && item.product ? item.product as Product : null
+  const solution = rawSolution ? localizeSolution(rawSolution, locale) : null
+  const product = rawProduct ? localizeProduct(rawProduct, locale) : null
+  const title = en ? enText(item.title) : item.title
+  const description = en ? enText(item.description) : item.description
+  const imageAlt = en ? enText(item.imageAlt || item.title) : (item.imageAlt || item.title)
   const kicker = item.linkType === 'custom'
     ? customKicker(item.customHref, en)
     : item.linkType === 'product'
@@ -172,11 +180,11 @@ function HomeHighlightCard({ item, locale }: { item: HomeHighlight; locale: Loca
         ? (en ? 'View solution' : '查看解决方案')
         : (en ? 'Learn more' : '了解详情')
   return <article className="home-case-feature">
-    {src ? <figure className="home-case-image"><Image src={src} alt={item.imageAlt || item.title} fill sizes="(max-width:760px) 100vw, (max-width:1350px) 55vw, 700px" /></figure> : null}
+    {src ? <figure className="home-case-image"><Image src={src} alt={imageAlt} fill sizes="(max-width:760px) 100vw, (max-width:1350px) 55vw, 700px" /></figure> : null}
     <div className="home-case-copy">
       <p className="home-case-location">{kicker}</p>
-      <h3>{item.title}</h3>
-      <p>{item.description}</p>
+      <h3>{title}</h3>
+      <p>{description}</p>
       <Link className="text-link" href={highlightHref(item, locale)}>{cta} <ArrowUpRight size={18} /></Link>
     </div>
   </article>

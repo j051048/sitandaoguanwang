@@ -9,6 +9,7 @@ import { Button } from '../ui/button'
 import { InquiryForm } from '../inquiry-form'
 import { value, type Query } from './catalog-pages'
 import { localizeProduct } from '@/lib/content-i18n'
+import { enText, localizeTextFields } from '@/lib/english-ui'
 import { settingsForLocale } from '@/lib/settings-presentation'
 import { inquiryConfigured } from '@/lib/inquiry-config'
 import { normalizeInquiryMode } from '@/lib/inquiry-modes'
@@ -19,6 +20,7 @@ import { resourceFileURL } from '@/lib/sitandao-cms'
 export async function AboutPage({ locale = 'zh' }: { locale?: Locale }) {
   const t = dict(locale)
   const en = locale === 'en'
+  const tx = (text: string) => en ? enText(text) : text
   const [settings, about] = await Promise.all([getSettings(), getAboutPageContent()])
   const s = settingsForLocale(settings, locale)
   const profile = en ? about.profileEn : about.profileZh
@@ -31,7 +33,6 @@ export async function AboutPage({ locale = 'zh' }: { locale?: Locale }) {
   return (
     <div className="about-simple">
       <PageHeading locale={locale} label="ABOUT US" title={t.aboutTitle} description={t.aboutDescription} />
-      {en && <div className="container"><p className="translation-note">{t.localeNotice}</p></div>}
       <section className="section">
         <div className="container about-intro">
           <Image src={about.profileImage} alt={en ? about.profileImageAltEn : about.profileImageAltZh} width={900} height={600} priority />
@@ -54,7 +55,7 @@ export async function AboutPage({ locale = 'zh' }: { locale?: Locale }) {
             {capabilities.map((item, index) => <div className="service-item" key={`${item.titleZh}-${index}`}>
               <span className="badge">{en ? 'BUSINESS AREA' : businessBadges[index] || '业务方向'}</span>
               <h3 className="pillar-title">{en ? item.titleEn : item.titleZh}</h3>
-              <p className="pillar-copy">{item.text}</p>
+              <p className="pillar-copy">{tx(item.text)}</p>
               <Link className="text-link pillar-link" href={localeHref(item.href, locale)}>{en ? item.linkEn : item.linkZh} <ArrowUpRight size={17} /></Link>
             </div>)}
           </div>
@@ -65,7 +66,7 @@ export async function AboutPage({ locale = 'zh' }: { locale?: Locale }) {
         <div className="container">
           <SectionHeading label="CULTURE & MISSION" title={en ? about.cultureTitleEn : about.cultureTitleZh} description={en ? about.cultureDescriptionEn : about.cultureDescriptionZh} />
           <div className="process">
-            {culture.map((item, i) => <div key={`${item.title}-${i}`}><span>0{i + 1}</span><h3>{item.title}</h3><p>{item.text}</p></div>)}
+            {culture.map((item, i) => <div key={`${item.title}-${i}`}><span>0{i + 1}</span><h3>{tx(item.title)}</h3><p>{tx(item.text)}</p></div>)}
           </div>
         </div>
       </section>
@@ -77,7 +78,7 @@ export async function AboutPage({ locale = 'zh' }: { locale?: Locale }) {
             {history.map(item => <div className="service-item" key={item.period}>
               <span className="badge">MILESTONE</span>
               <h3 className="pillar-title">{item.period}</h3>
-              <p className="pillar-copy">{item.text}</p>
+              <p className="pillar-copy">{tx(item.text)}</p>
             </div>)}
           </div>
         </div>
@@ -89,7 +90,7 @@ export async function AboutPage({ locale = 'zh' }: { locale?: Locale }) {
           <div className="service-grid">
             {partners.map((partner, index) => <div className="service-item" key={`${partner.nameZh}-${index}`}>
               <h3>{en ? partner.nameEn : partner.nameZh}</h3>
-              <p className="partner-copy">{partner.text}</p>
+              <p className="partner-copy">{tx(partner.text)}</p>
             </div>)}
           </div>
         </div>
@@ -119,18 +120,18 @@ export async function AboutPage({ locale = 'zh' }: { locale?: Locale }) {
 export async function QualificationsPage({ locale = 'zh' }: { locale?: Locale }) {
   const t = dict(locale)
   const en = locale === 'en'
+  const tx = (text: string) => en ? enText(text) : text
   const about = await getAboutPageContent()
   return (
     <>
       <PageHeading locale={locale} label="HONORS & QUALIFICATIONS" title={t.qualificationsTitle} description={t.qualificationsDescription} crumbs={[{ label: t.breadcrumbAbout, href: localeHref('/about', locale) }, { label: t.qualificationsTitle }]} />
-      {en && <div className="container"><p className="translation-note">{t.localeNotice}</p></div>}
       <section className="section">
         <div className="container">
           <SectionHeading label="HONORS" title={en ? about.honorsTitleEn : about.honorsTitleZh} description={en ? about.honorsDescriptionEn : about.honorsDescriptionZh} />
           <div className="service-grid">
             {about.honors.map((honor, index) => <div className="service-item" key={`${honor.title}-${index}`}>
-              <Image src={honor.image} alt={honor.title} width={640} height={420} style={{ width: '100%', height: 190, objectFit: 'contain', marginBottom: 16 }} />
-              <h3 style={{ fontSize: 17 }}>{honor.title}</h3>
+              <Image src={honor.image} alt={tx(honor.title)} width={640} height={420} style={{ width: '100%', height: 190, objectFit: 'contain', marginBottom: 16 }} />
+              <h3 style={{ fontSize: 17 }}>{tx(honor.title)}</h3>
             </div>)}
           </div>
           <p className="source-note">{en ? about.honorsSourceNoteEn : about.honorsSourceNoteZh}</p>
@@ -142,7 +143,7 @@ export async function QualificationsPage({ locale = 'zh' }: { locale?: Locale })
           <div className="service-grid">
             {about.partners.map((partner, index) => <div className="service-item" key={`${partner.nameZh}-${index}`}>
               <h3>{en ? partner.nameEn : partner.nameZh}</h3>
-              <p className="partner-copy">{partner.text}</p>
+              <p className="partner-copy">{tx(partner.text)}</p>
             </div>)}
           </div>
           <div className="button-row qualification-actions">
@@ -158,12 +159,12 @@ export async function QualificationsPage({ locale = 'zh' }: { locale?: Locale })
 export async function ResearchPage({ locale = 'zh' }: { locale?: Locale }) {
   const t = dict(locale)
   const en = locale === 'en'
+  const tx = (text: string) => en ? enText(text) : text
   const research = await getResearchPageContent()
   const icons = { flask: FlaskConical, workflow: Workflow, 'map-pin': MapPin }
   return (
     <>
       <PageHeading locale={locale} label="RESEARCH & ENGINEERING" title={t.researchTitle} description={t.researchDescription} />
-      {en && <div className="container"><p className="translation-note">{t.localeNotice}</p></div>}
       <section className="section">
         <div className="container">
           <SectionHeading label="FOUR RESEARCH DIRECTIONS" title={en ? research.directionsTitleEn : research.directionsTitleZh} description={en ? research.directionsDescriptionEn : research.directionsDescriptionZh} />
@@ -173,10 +174,10 @@ export async function ResearchPage({ locale = 'zh' }: { locale?: Locale }) {
               return <div className="service-item" key={title}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                 <Icon size={28} strokeWidth={1.4} color="#0d7d6c" />
-                <span className="badge">{badge}</span>
+                <span className="badge">{tx(badge)}</span>
               </div>
-              <h3 style={{ marginTop: 14 }}>{title}</h3>
-              <p style={{ marginTop: 10, lineHeight: 1.7 }}>{text}</p>
+              <h3 style={{ marginTop: 14 }}>{tx(title)}</h3>
+              <p style={{ marginTop: 10, lineHeight: 1.7 }}>{tx(text)}</p>
             </div>})}
           </div>
         </div>
@@ -196,7 +197,7 @@ export async function ResearchPage({ locale = 'zh' }: { locale?: Locale }) {
         <div className="container">
           <SectionHeading label="FROM RESEARCH TO APPLICATION" title={en ? research.processTitleEn : research.processTitleZh} description={en ? research.processDescriptionEn : research.processDescriptionZh} />
           <div className="process">
-            {research.process.map((item, i) => <div key={item.title}><span>0{i + 1}</span><h3>{item.title}</h3><p>{item.text}</p></div>)}
+            {research.process.map((item, i) => <div key={item.title}><span>0{i + 1}</span><h3>{tx(item.title)}</h3><p>{tx(item.text)}</p></div>)}
           </div>
         </div>
       </section>
@@ -208,12 +209,14 @@ export async function ResearchPage({ locale = 'zh' }: { locale?: Locale }) {
 export async function SupportPage({ query, locale = 'zh' }: { query: Query; locale?: Locale }) {
   const t = dict(locale)
   const en = locale === 'en'
+  const tx = (text: string) => en ? enText(text) : text
   const [support, catalog] = await Promise.all([getSupportPageContent(), getCatalog()])
   const { products: rawProducts, resources } = catalog
   const products = rawProducts.map(p => localizeProduct(p, locale))
   const term = value(query, 'q').trim().toLowerCase()
   const productRows = products.filter(p => !term || `${p.title} ${p.model || ''}`.toLowerCase().includes(term))
   const docs = resources
+    .map(doc => localizeTextFields(doc, locale))
     .map(doc => ({ doc, url: resourceFileURL(doc) }))
     .filter(({ doc }) => !term || `${doc.title} ${doc.description || ''} ${doc.fileLabel || ''}`.toLowerCase().includes(term))
   const documentCount = productRows.length + docs.length
@@ -223,12 +226,12 @@ export async function SupportPage({ query, locale = 'zh' }: { query: Query; loca
       <PageHeading locale={locale} label="PROFESSIONAL SERVICES & SUPPORT" title={t.supportTitle} description={t.supportDescription} />
       <section className="section">
         <div className="container">
-          <SectionHeading label="SERVICE NETWORK" title={en ? support.networkTitleEn : support.networkTitleZh} description={en ? support.networkDescriptionEn : support.networkDescriptionZh} />
+          <SectionHeading label="SERVICE NETWORK" title={tx(en ? support.networkTitleEn : support.networkTitleZh)} description={tx(en ? support.networkDescriptionEn : support.networkDescriptionZh)} />
           <div className="service-grid">
             {support.cards.map(card => <div className="service-item" key={card.title}>
-              <h3>{card.title}</h3>
-              <p className="support-copy">{card.text}</p>
-              {card.href.startsWith('tel:') ? <a className="text-link support-link" href={card.href}>{card.link} <ArrowUpRight size={17} /></a> : <Link className="text-link support-link" href={localeHref(card.href, locale)}>{card.link} <ArrowUpRight size={17} /></Link>}
+              <h3>{tx(card.title)}</h3>
+              <p className="support-copy">{tx(card.text)}</p>
+              {card.href.startsWith('tel:') ? <a className="text-link support-link" href={card.href}>{tx(card.link)} <ArrowUpRight size={17} /></a> : <Link className="text-link support-link" href={localeHref(card.href, locale)}>{tx(card.link)} <ArrowUpRight size={17} /></Link>}
             </div>)}
           </div>
           <figure className="support-flow"><Image src={support.flowImage} alt={en ? support.flowImageAltEn : support.flowImageAltZh} width={1919} height={738} style={{ width: '100%', height: 'auto' }} /></figure>
@@ -289,7 +292,7 @@ export async function ContactPage({ query, locale = 'zh' }: { query: Promise<Que
     <section className="section"><div className="container contact-layout">
       <div className="contact-details">
         <h2>{s.companyName}</h2>
-        {s.partnerName && <p className="source-note" lang={en ? 'zh-CN' : undefined}>{s.partnerName}</p>}
+        {s.partnerName && <p className="source-note">{en ? enText(s.partnerName) : s.partnerName}</p>}
         {s.phone && <div className="contact-method"><Phone size={23} /><div><strong>{t.contactPhone}</strong><a href={`tel:${s.phone}`}>{s.phone}</a></div></div>}
         {s.salesPhone && <div className="contact-method"><Phone size={23} /><div><strong>{en ? 'Sales hotline' : '销售热线'}</strong><a href={`tel:${s.salesPhone}`}>{s.salesPhone}</a></div></div>}
         {s.fax && <div className="contact-method"><Printer size={23} /><div><strong>{en ? 'Fax' : '传真'}</strong><span>{s.fax}</span></div></div>}

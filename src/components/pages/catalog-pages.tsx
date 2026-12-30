@@ -14,6 +14,7 @@ import { ProductCardImage } from '../product-card-image'
 import { JsonLd } from '../json-ld'
 import { productJsonLd } from '@/lib/structured-data'
 import { missingTranslationNote } from '@/lib/seo-fields'
+import { englishPrice } from '@/lib/english-ui'
 import { ProductComparison } from '../product-comparison'
 import '../product-tools.css'
 import { Breadcrumbs, Empty, PageHeading, ProductCard, SectionHeading } from '../site'
@@ -189,7 +190,7 @@ export async function ProductPage({ product: raw, locale = 'zh' }: { product: Pr
         <div className="detail-copy">
           <h1>{productName(p)}</h1>
           <span className="detail-model">{categoryLabel}</span>
-          {p.price && <span className="detail-price">{p.price}</span>}
+          {p.price && <span className="detail-price">{en ? englishPrice(p.price) : p.price}</span>}
           <p className="detail-lead">{p.description}</p>
           <div className="button-row">
             <ProductInquiryLink contactHref={contactHref} askLabel={t.askProduct} />
@@ -211,14 +212,14 @@ export async function ProductPage({ product: raw, locale = 'zh' }: { product: Pr
     />
     {p.introHtml && <section className="section light-section" id="introduction"><div className="container detail-content">
       <h2 className="section-subtitle">{t.productIntro}</h2>
-      <RichContent html={p.introHtml} />
+      <RichContent html={p.introHtml} lang={en ? 'en' : 'zh-CN'} />
     </div></section>}
     <section className="section" id="parameters"><div className="container detail-content">
       <h2 className="section-subtitle">{detailsLabel}</h2>
       {performanceRows.length >= 3 && <PerformanceChart rows={performanceRows} locale={locale} />}
-      <RichContent html={p.contentHtml} />
+      <RichContent html={p.contentHtml} lang={en ? 'en' : 'zh-CN'} />
       {translationNote && <p className="sd-source-note" role="note">{translationNote}</p>}
-      {gallery.length > 0 && <div className="sd-gallery">{gallery.map((image, index) => <figure key={`${image.src}-${index}`}><img src={image.src} alt={image.label || `${p.title} 产品图片`} loading="lazy" decoding="async" />{image.label && <figcaption>{image.label}</figcaption>}</figure>)}</div>}
+      {gallery.length > 0 && <div className="sd-gallery">{gallery.map((image, index) => <figure key={`${image.src}-${index}`}><img src={image.src} alt={image.label || (en ? `${p.title} product image` : `${p.title} 产品图片`)} loading="lazy" decoding="async" />{image.label && <figcaption>{image.label}</figcaption>}</figure>)}</div>}
       {p.sourceUrl && <p className="sd-source-note">{en ? 'Source: ' : '资料来源：'}<a href={p.sourceUrl} target="_blank" rel="noreferrer">{en ? 'official website' : '公司官网'}</a></p>}
       <div className="spec-consult-banner">
         <div className="spec-consult-banner__copy">

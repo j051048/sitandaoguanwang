@@ -32,6 +32,8 @@ test('published empty collections and database outages never resurrect seeds', a
   assert.deepEqual(await loadPublishedData({ ...base, usable: async () => false }), { products: [], status: 'unavailable' })
   assert.deepEqual(await loadPublishedData({ ...base, load: async () => { throw new Error('offline') } }), { products: [], status: 'unavailable' })
   assert.deepEqual(await loadPublishedData({ ...base, configured: false }), { products: ['withdrawn'], status: 'static' })
+  assert.deepEqual(await loadPublishedData({ ...base, fallback: true, usable: async () => false }), { products: ['withdrawn'], status: 'static' })
+  assert.deepEqual(await loadPublishedData({ ...base, fallback: true, load: async () => { throw new Error('offline') } }), { products: ['withdrawn'], status: 'static' })
 })
 
 test('replacing a media file changes its cached public URL without losing query or hash', () => {

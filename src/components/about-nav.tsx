@@ -17,7 +17,7 @@ export function AboutNav() {
   const path = usePathname()
   const navRef = useRef<HTMLDivElement>(null)
   const locale: Locale = path.startsWith('/en') ? 'en' : 'zh'
-  const items = aboutNavigation.map(item => ({ ...item, href: localeHref(item.href, locale) }))
+  const items = aboutNavigation.map(item => ({ ...item, href: localeHref(item.href, locale), englishLabel: labelsEn[item.href] }))
   const onSection = items.some(item => path === item.href || path.startsWith(`${item.href}/`))
 
   // On narrow screens the section rail scrolls horizontally: keep the active
@@ -46,7 +46,7 @@ export function AboutNav() {
               href={href}
               aria-current={path === href || (href !== base && path.startsWith(`${href}/`)) ? 'page' : undefined}
             >
-              {locale === 'en' ? labelsEn[n.href] || n.label : n.label}
+              {locale === 'en' ? n.englishLabel || n.label : n.label}
             </Link>
           )
         })}

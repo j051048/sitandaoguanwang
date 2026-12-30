@@ -1,13 +1,48 @@
 import type { Locale } from './i18n'
 import type { ParameterRowLike } from './english-merge'
 import { localizeParameters } from './parameter-i18n'
+import { categories } from './constants'
+import englishContent from './english-content.json'
+import { enText, englishGroupLabel } from './english-ui'
+
+type EnglishCollection = 'products' | 'solutions' | 'cases' | 'articles'
+type EnglishEntry = { plain?: Record<string, string>; html?: Record<string, string> }
+const catalogCopy = englishContent as unknown as Record<EnglishCollection, Record<string, EnglishEntry>>
 
 /**
- * 英文内容只取 CMS 中编辑录入的 english* 字段；未录入时保留中文原文，
- * 不在代码里维护旧站 slug 翻译表。
+ * English pages use the reviewed translation bundle for the published catalogue,
+ * while CMS-entered english* fields still take precedence when editors provide them.
  */
-function withEnglishDraft<T extends { slug?: string | null }>(doc: T): T {
+function withEnglishDraft<T extends { slug?: string | null }>(doc: T, collection: EnglishCollection): T {
   const merged: Record<string, unknown> = { ...doc }
+  const slug = doc.slug ? String(doc.slug) : ''
+  const entry = slug ? catalogCopy[collection]?.[slug] : undefined
+  if (entry) {
+    for (const [field, value] of Object.entries(entry.plain || {})) {
+      if (value) merged[field] = value
+    }
+    for (const [field, value] of Object.entries(entry.html || {})) {
+      if (value) merged[field] = value
+    }
+  }
+
+  if (typeof merged.category === 'string') {
+    const category = categories.find(item => item.slug === merged.category)
+    if (category) {
+      merged.categoryLabel = category.nameEn
+      merged.categoryName = category.nameEn
+    }
+  }
+  if (typeof merged.categoryLabel === 'string') merged.categoryLabel = enText(merged.categoryLabel)
+  if (typeof merged.categoryName === 'string') merged.categoryName = enText(merged.categoryName)
+  if (merged.subcategory && typeof merged.subcategory === 'object') {
+    const subcategory = merged.subcategory as { label?: string }
+    if (subcategory.label) merged.subcategory = { ...subcategory, label: enText(subcategory.label) }
+  }
+  if (typeof merged.group === 'string' && typeof merged.groupSlug === 'string') {
+    merged.group = englishGroupLabel(merged.groupSlug, merged.group)
+  }
+
   const title = String(merged.englishTitle || '').trim()
   const description = String(merged.englishDescription || '').trim()
   const body = String(merged.englishBody || '').trim()
@@ -34,20 +69,20 @@ export function localizeProduct<T extends { slug?: string | null }>(doc: T, loca
     merged.parameters = localized.rows.map((row) => ({ label: row.label, value: row.value }))
     merged.parametersMissing = localized.missing
   }
-  return withEnglishDraft(merged as T)
+  return withEnglishDraft(merged as T, 'products')
 }
 
 export function localizeSolution<T extends { slug?: string | null }>(doc: T, locale: Locale): T {
   if (locale === 'zh' || !doc.slug) return doc
-  return withEnglishDraft(doc)
+  return withEnglishDraft(doc, 'solutions')
 }
 
 export function localizeCase<T extends { slug?: string | null }>(doc: T, locale: Locale): T {
   if (locale === 'zh' || !doc.slug) return doc
-  return withEnglishDraft(doc)
+  return withEnglishDraft(doc, 'cases')
 }
 
 export function localizeArticle<T extends { slug?: string | null }>(doc: T, locale: Locale): T {
   if (locale === 'zh' || !doc.slug) return doc
-  return withEnglishDraft(doc)
+  return withEnglishDraft(doc, 'articles')
 }

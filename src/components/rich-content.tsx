@@ -5,7 +5,7 @@ import { withImageDimensions } from '@/lib/rich-content-image'
  * next to a structured `.spaq-doc`. Keep those plates available, but tuck
  * them into a collapsed archive so the structured content leads the page.
  */
-function foldDocumentPlates(html: string) {
+function foldDocumentPlates(html: string, lang: string) {
   if (!/class=["']spaq-doc["']/.test(html)) return html
   const plates: string[] = []
   const body = html.replace(/<p>\s*(<img\b[^>]*\bclass=["']spaq-richtext-img["'][^>]*>)\s*<\/p>/gi, (match, image: string) => {
@@ -16,7 +16,10 @@ function foldDocumentPlates(html: string) {
     return ''
   })
   if (!plates.length) return html
-  const archive = `<details class="sd-archive"><summary><span>原始资料图版</span><small>证书与历史参数表 · 点击展开查看</small></summary><div class="sd-archive__body">${plates.map(image => `<figure>${image}</figure>`).join('')}</div></details>`
+  const english = lang.toLowerCase().startsWith('en')
+  const title = english ? 'Original reference plates' : '原始资料图版'
+  const hint = english ? 'Certificates and legacy specification tables · select to expand' : '证书与历史参数表 · 点击展开查看'
+  const archive = `<details class="sd-archive"><summary><span>${title}</span><small>${hint}</small></summary><div class="sd-archive__body">${plates.map(image => `<figure>${image}</figure>`).join('')}</div></details>`
   return `${body}${archive}`
 }
 
@@ -27,7 +30,7 @@ function foldDocumentPlates(html: string) {
  */
 export function RichContent({ html, className, lang = 'zh-CN' }: { html?: string | null; className?: string; lang?: string }) {
   if (!html || !html.trim()) return null
-  const safe = foldDocumentPlates(withImageDimensions(html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '')))
+  const safe = foldDocumentPlates(withImageDimensions(html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '')), lang)
   return <div lang={lang} className={`sd-rich${className ? ` ${className}` : ''}`} dangerouslySetInnerHTML={{ __html: safe }} />
 }
 

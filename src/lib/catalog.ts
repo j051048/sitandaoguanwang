@@ -60,7 +60,7 @@ const emptyCatalog = (): CatalogData => ({ products: [], solutions: [], cases: [
 function reportDatabaseFailure() {
   signal('catalog_unavailable', true)
   database.markUnavailable()
-  console.warn('[catalog] CMS 暂不可用，已隐藏动态目录与联系信息；30 秒后重试。')
+  console.warn('[catalog] CMS 暂不可用，已切换至内置发布快照；30 秒后重试。')
 }
 
 const baseSelect = { title: true, slug: true, description: true, image: true, imagePath: true,
@@ -173,6 +173,7 @@ export async function getCatalog(view: View = 'cards'): Promise<Catalog> {
     seeds: staticCatalog,
     empty: emptyCatalog,
     onFailure: reportDatabaseFailure,
+    fallback: true,
   })
 }
 
@@ -189,6 +190,7 @@ export async function getDetail<K extends Section>(collection: K, slug: string):
     seeds: () => ({ doc: staticCatalog()[collection].find(page => page.slug === slug) ?? null }),
     empty: () => ({ doc: null }),
     onFailure: reportDatabaseFailure,
+    fallback: true,
   })
   return result.doc
 }
@@ -211,6 +213,7 @@ export async function getHomeHighlights(): Promise<HomeHighlightsResult> {
     seeds: (): HomeHighlightsResult => ({ configured: true, items: sitandaoHomeHighlights }),
     empty: (): HomeHighlightsResult => ({ configured: false, items: [] }),
     onFailure: reportDatabaseFailure,
+    fallback: true,
   })
   return { configured: result.configured, items: result.items }
 }
@@ -264,6 +267,7 @@ export async function getSettings(): Promise<SiteSettings> {
     seeds: staticSettings,
     empty: staticSettings,
     onFailure: reportDatabaseFailure,
+    fallback: true,
   })
 }
 

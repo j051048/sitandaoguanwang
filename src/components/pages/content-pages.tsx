@@ -17,6 +17,7 @@ import { sitandaoCaseGroups, sitandaoSolutionGroups } from '@/lib/sitandao'
 import type { SitandaoArticle, SitandaoCase, SitandaoSolution } from '@/lib/sitandao'
 import { RichContent, uniqueGalleryImages } from '../rich-content'
 import { CatalogTabs } from '../catalog-tabs'
+import { englishGroupLabel } from '@/lib/english-ui'
 
 const groupIcons: Record<string, string> = {
   ocean: 'Activity',
@@ -34,7 +35,11 @@ export async function SolutionsPage({ locale = 'zh' }: { locale?: Locale }) {
   const solutions = catalog.solutions.map(item => localizeSolution(item, locale) as unknown as SitandaoSolution)
   const products = catalog.products.map(item => localizeProduct(item, locale))
   const groups = sitandaoSolutionGroups
-    .map(group => ({ ...group, items: solutions.filter(solution => solution.groupSlug === group.slug) }))
+    .map(group => ({
+      ...group,
+      title: locale === 'en' ? englishGroupLabel(group.slug, group.title) : group.title,
+      items: solutions.filter(solution => solution.groupSlug === group.slug),
+    }))
     .filter(group => group.items.length > 0)
   const slides: SolutionCinemaSlide[] = solutions.slice(0, 5).map(solution => {
     const related = products.filter(product => relationIds(product.solutions).includes(solution.id)).slice(0, 3)
@@ -101,7 +106,7 @@ export async function SolutionPage({ solution: raw, locale = 'zh' }: { solution:
           <p className="lead">{s.description}</p>
           <p className="source-note">{locale === 'en' ? 'A solution from the official product portfolio.' : '斯坦道官网公开解决方案资料。'}</p>
           <Button asChild><Link href={`${localeHref('/contact', locale)}?subject=${encodeURIComponent(s.title)}#inquiry-form`}>{t.solutionConsult} <ArrowUpRight size={17} /></Link></Button>
-          {related.length > 0 && <p className="source-note more-note">{locale === 'en' ? 'Related instruments' : '相关产品'}：{related.slice(0, 3).map((product, index) => <span key={product.id}>{index > 0 && ' / '}<Link href={localeHref(`/products/${product.slug}`, locale)}>{product.title}</Link></span>)}</p>}
+          {related.length > 0 && <p className="source-note more-note">{locale === 'en' ? 'Related instruments: ' : '相关产品：'}{related.slice(0, 3).map((product, index) => <span key={product.id}>{index > 0 && ' / '}<Link href={localeHref(`/products/${product.slug}`, locale)}>{product.title}</Link></span>)}</p>}
         </div>
         <div className="visual"><Image src={imageOf(s)} alt={(locale === 'en' ? s.coverAltEn : s.coverAlt)?.trim() || s.title} fill sizes="(max-width:700px) 100vw, 50vw" priority /></div>
       </div>
@@ -109,8 +114,8 @@ export async function SolutionPage({ solution: raw, locale = 'zh' }: { solution:
     <section className="section light-section"><div className="container">
       <div className="sd-detail-content">
         <h2 className="section-subtitle">{locale === 'en' ? 'Solution overview' : '方案介绍'}</h2>
-        <RichContent html={s.contentHtml} />
-        {gallery.length > 0 && <div className="sd-gallery">{gallery.map((image, index) => <figure key={`${image.src}-${index}`}><img src={image.src} alt={image.label || `${s.title} 方案图片`} loading="lazy" decoding="async" />{image.label && <figcaption>{image.label}</figcaption>}</figure>)}</div>}
+        <RichContent html={s.contentHtml} lang={locale === 'en' ? 'en' : 'zh-CN'} />
+        {gallery.length > 0 && <div className="sd-gallery">{gallery.map((image, index) => <figure key={`${image.src}-${index}`}><img src={image.src} alt={image.label || (locale === 'en' ? `${s.title} solution image` : `${s.title} 方案图片`)} loading="lazy" decoding="async" />{image.label && <figcaption>{image.label}</figcaption>}</figure>)}</div>}
         {s.sourceUrl && <p className="sd-source-note">{locale === 'en' ? 'Source: ' : '资料来源：'}<a href={s.sourceUrl} target="_blank" rel="noreferrer">{locale === 'en' ? 'official website' : '公司官网'}</a></p>}
       </div>
     </div></section>
@@ -132,7 +137,7 @@ export async function StoriesPage({ type, query, locale = 'zh' }: { type: 'cases
   const docs = isCases
     ? casesList.filter(item => !filter || item.groupSlug === filter)
     : articlesList.filter(item => !filter || item.category === filter)
-  const caseTabs: [string, string][] = [['', t.contentAll], ...sitandaoCaseGroups.map(group => [group.slug, group.title] as [string, string])]
+  const caseTabs: [string, string][] = [['', t.contentAll], ...sitandaoCaseGroups.map(group => [group.slug, locale === 'en' ? englishGroupLabel(group.slug, group.title) : group.title] as [string, string])]
   const insightCounts = new Map<string, number>()
   for (const article of articlesList) insightCounts.set(article.category, (insightCounts.get(article.category) || 0) + 1)
   const allInsightTabs: [string, string][] = [['', t.contentAll], ['technology', t.contentTechnology], ['company', t.contentCompany], ['industry', t.contentIndustry]]
@@ -178,7 +183,7 @@ export async function StoryPage({ doc: rawDoc, type, locale = 'zh' }: { doc: Art
       <div className="article-meta">{meta}</div>
     </header>
     <Image className="article-image" src={imageOf(doc)} alt={(locale === 'en' ? doc.coverAltEn : doc.coverAlt)?.trim() || doc.title} width={1100} height={580} priority />
-    <RichContent html={doc.contentHtml} />
+    <RichContent html={doc.contentHtml} lang={locale === 'en' ? 'en' : 'zh-CN'} />
     {gallery.length > 0 && <><h2 className="section-subtitle">{t.photoGallery}</h2><div className="case-gallery">{gallery.map((item, index) => <figure key={`${item.src}-${index}`}><img src={item.src} alt={item.label || doc.title} loading="lazy" decoding="async" />{item.label && <figcaption>{item.label}</figcaption>}</figure>)}</div></>}
     {doc.sourceUrl && <p className="source-note">{t.sourceNotePrefix}<a href={doc.sourceUrl} target="_blank" rel="noreferrer">{t.sourceNoteLink}</a>{t.sourceNoteSuffix}</p>}
     {related.length > 0 && <><h2 className="section-subtitle">{t.relatedSolutionHeading}</h2><div className="related-links">{related.map(solution => <Link key={solution.id} href={localeHref(`/solutions/${solution.slug}`, locale)}>{solution.title}<ArrowUpRight size={17} /></Link>)}</div></>}

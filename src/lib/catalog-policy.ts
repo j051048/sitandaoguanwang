@@ -5,7 +5,11 @@ export function highlightsConfigured(publishedCount: number, pastPublications: n
 
 export type ContentStatus = 'static' | 'live' | 'unavailable'
 
-/** Seeds are a deliberate static-site mode, never an outage recovery source. */
+/**
+ * Seeds remain a deliberate static-site mode by default. Public pages can opt
+ * into `fallback` so a CMS outage serves the published snapshot instead of an
+ * empty catalogue; health-critical callers keep the fail-closed default.
+ */
 export async function loadPublishedData<T>(options: {
   configured: boolean
   usable: () => Promise<boolean>
@@ -13,6 +17,7 @@ export async function loadPublishedData<T>(options: {
   seeds: () => T
   empty: () => T
   onFailure: () => void
+  fallback?: boolean
 }): Promise<T & { status: ContentStatus }> {
   if (!options.configured) return { ...options.seeds(), status: 'static' }
   try {
@@ -21,5 +26,6 @@ export async function loadPublishedData<T>(options: {
     console.error('[catalog] CMS load failed:', error)
     options.onFailure()
   }
+  if (options.fallback) return { ...options.seeds(), status: 'static' }
   return { ...options.empty(), status: 'unavailable' }
 }
